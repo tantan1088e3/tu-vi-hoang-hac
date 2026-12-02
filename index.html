@@ -2884,12 +2884,7 @@ function filterKienThuc(cat, btn) {
                 saoStr = "<span style='color:#d32f2f; font-weight:bold; font-size:12px;'>🔒 VIP</span>";
             } else {
                 let soSao = parseFloat(dv.phan_tich_sau.sao_dai_van) || 0;
-                let fullStars = Math.floor(soSao);
-                let hasHalf = (soSao - fullStars) >= 0.5;
-                let halfStarHtml = hasHalf
-                    ? `<span style="display:inline-block; width:0.55em; overflow:hidden; vertical-align:bottom;">⭐</span>`
-                    : "";
-                saoStr = `<span style="color:#f57c00; font-size:12px;">${"⭐".repeat(fullStars)}${halfStarHtml}</span>`;
+                saoStr = `<span style="display:inline-flex; align-items:center;">${renderStarsSVG(soSao)}</span>`;
             }
         }
 
@@ -4762,6 +4757,21 @@ function openTabFromHash() {
     if (btn) {
         switchMainTab(topic, btn);
     }
+}
+
+// Đặt hàm này bên ngoài vòng lặp daiVanList.forEach
+function renderStarsSVG(soSao) {
+    const full = Math.floor(soSao);
+    const hasHalf = (soSao - full) >= 0.5;
+    const starPath = "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z";
+    
+    const fullSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="#e69900" style="vertical-align:-2px; margin-right:1px;"><path d="${starPath}"/></svg>`;
+    const halfSvg = `<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px; margin-right:1px;">
+        <defs><linearGradient id="halfStar"><stop offset="50%" stop-color="#e69900"/><stop offset="50%" stop-color="#e0e0e0"/></linearGradient></defs>
+        <path fill="url(#halfStar)" d="${starPath}"/>
+    </svg>`;
+
+    return fullSvg.repeat(full) + (hasHalf ? halfSvg : "");
 }
 
 window.addEventListener('DOMContentLoaded', openTabFromHash);
