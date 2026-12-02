@@ -2883,8 +2883,13 @@ function filterKienThuc(cat, btn) {
             if (dv.phan_tich_sau.sao_dai_van === "🔒") {
                 saoStr = "<span style='color:#d32f2f; font-weight:bold; font-size:12px;'>🔒 VIP</span>";
             } else {
-                let soSao = parseInt(dv.phan_tich_sau.sao_dai_van) || 0;
-                saoStr = `<span style="color:#f57c00; font-size:12px;">${"⭐".repeat(soSao)}</span>`;
+                let soSao = parseFloat(dv.phan_tich_sau.sao_dai_van) || 0;
+                let fullStars = Math.floor(soSao);
+                let hasHalf = (soSao - fullStars) >= 0.5;
+                let halfStarHtml = hasHalf
+                    ? `<span style="display:inline-block; width:0.55em; overflow:hidden; vertical-align:bottom;">⭐</span>`
+                    : "";
+                saoStr = `<span style="color:#f57c00; font-size:12px;">${"⭐".repeat(fullStars)}${halfStarHtml}</span>`;
             }
         }
 
