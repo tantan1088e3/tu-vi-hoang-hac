@@ -2925,7 +2925,7 @@ function switchResultMode(mode, skipAutoFetch = false) {
         btnTuVi?.classList.remove("active");
         btnTuTru?.classList.add("active");
         if (viewTuVi) viewTuVi.style.display = "none";
-        if (viewTuTru) viewTuTru.style.display = "block";
+        if (viewTuTru) viewTuTru.style.display = "";
         if (yearBox) yearBox.style.display = "none";
 
         // Nếu nãy lập từ Tử Vi sang mà chưa gọi API Tứ Trụ cho người này -> tự gọi luôn
