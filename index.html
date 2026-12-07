@@ -1994,8 +1994,7 @@ a.hl-link:hover {
 
 <nav class="main-nav">
     <div class="main-menu-list">
-        <button class="main-tab" onclick="switchMainTab('tuvi', this)">LẬP LÁ SỐ TỬ VI</button>
-        <button class="main-tab active" onclick="switchMainTab('congcu', this)">LẬP LÁ SỐ BÁT TỰ</button>
+        <button class="main-tab active" onclick="switchMainTab('congcu', this)">LẬP LÁ SỐ TỬ VI & TỨ TRỤ</button>
         <button class="main-tab" onclick="switchMainTab('kienthuc', this)">KIẾN THỨC</button>
         <button class="main-tab" onclick="switchMainTab('app', this)">TẢI APP</button>
         <button class="main-tab" onclick="switchMainTab('tuvan', this)">TƯ VẤN ★</button>
@@ -2006,14 +2005,24 @@ a.hl-link:hover {
 
     <div id="section-tools" class="tool-section active">
         <div class="bazi-layout-wrapper">
-    
             <!-- CỘT 1: KHU VỰC TRỐNG BÊN TRÁI -->
             <div class="empty-col"></div>
                 
             <!-- KHUNG 1A: FORM NHẬP THÔNG TIN -->
             <div class="form-card" id="bazi-form-container">
-            <h2>LẬP LÁ SỐ TỨ TRỤ</h2>
+            <h2>LẬP LÁ SỐ TỬ VI & TỨ TRỤ</h2>
             <p class="subtitle">Nhập thông tin ngày giờ sinh dương lịch để thiết lập lá số</p>
+            <!-- NÚT GẠT CHỌN MÔN NGAY TRONG FORM -->
+            <div style="text-align: center; margin-bottom: 18px;">
+                <div class="mode-switch-group">
+                    <button type="button" class="mode-btn active" id="form-mode-tuvi" onclick="setFormMode('tuvi')">
+                        Lá Số Tử Vi
+                    </button>
+                    <button type="button" class="mode-btn" id="form-mode-tutru" onclick="setFormMode('tutru')">
+                        Lá Số Tứ Trụ
+                    </button>
+                </div>
+            </div>
             <form id="bazi-form" onsubmit="handleBaziSubmit(event)">
                 <div class="form-group">
                     <label for="name">Họ và tên đương số</label>
@@ -2052,42 +2061,6 @@ a.hl-link:hover {
                         </select>
                     </div>
                 </div>
-        
-                <!-- Khối tùy chọn: Câu hỏi trực diện & Email nhận bài luận -->
-                 <!--<div class="optional-ai-box">
-                    <div class="form-group" style="margin-bottom: 12px;">
-                        <div class="label-flex" style="margin-bottom: 6px;">
-                            <label for="input-cau-hoi" style="margin: 0;">
-                                Câu hỏi muốn luận trực diện <small class="opt-tag">(Miễn phí 1 câu/ngày)</small>
-                            </label>
-                            <div style="display: flex; align-items: center; gap: 6px;">
-                                <select id="input-nam-hoi" class="form-control"
-                                        style="width: auto; padding: 2px 8px; height: 28px; font-size: 12.5px;">
-                                </select>
-                                <small id="cau-hoi-count" class="char-count">0/250</small>
-                            </div>
-                        </div>
-                        <textarea class="form-control" id="input-cau-hoi" rows="2" maxlength="250"
-                            placeholder="Nhập vấn đề bạn quan tâm nhất (Hệ thống hỗ trợ miễn phí 1 câu hỏi mỗi ngày)"
-                            oninput="updateCauHoiCount(this)"
-                            style="resize: none; font-family: inherit; line-height: 1.45;"></textarea>
-        
-                        <div class="quick-q-wrap">
-                            <button type="button" class="quick-q-btn" onclick="chonCauHoiNhanh('Công việc và tài lộc năm nay có biến động gì đáng chú ý không?')">+ Công việc & Tài lộc</button>
-                            <button type="button" class="quick-q-btn" onclick="chonCauHoiNhanh('Chuyện tình duyên, gia đạo trong vận hiện tại thế nào?')">+ Tình duyên</button>
-                            <button type="button" class="quick-q-btn" onclick="chonCauHoiNhanh('Vận hạn năm nay cần lưu ý phòng tránh điều gì nhất?')">+ Hạn năm nay</button>
-                        </div>
-                    </div>
-        
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="input-email-notify">
-                            Email nhận link bài luận AI <small class="opt-tag">(Tùy chọn — hoặc chọn Telegram sau khi lập)</small>
-                        </label>
-                        <input type="email" class="form-control" id="input-email-notify"
-                               placeholder="Nhập email để hệ thống tự gửi link ngay khi giải xong...">
-                    </div>
-                </div>-->
-        
                 <button type="submit" class="btn-submit" style="margin-top: 18px;">BẤM ĐỂ LẬP LÁ SỐ</button>
             </form>
         </div>
@@ -2353,80 +2326,6 @@ a.hl-link:hover {
                 </div>
             </div>
         </div>
-<!-- ==================== TAB 2: TU VI ==================== -->
-
-<div id="section-tuvi" class="main-page-section" style="display: none;">
-  <div class="tv-wrap">
-    <div class="tv-input-card">
-      <h2 class="tv-input-title">LẬP LÁ SỐ TỬ VI</h2>
-      <p class="tv-input-sub">Nhập thông tin ngày giờ sinh dương lịch để thiết lập lá số</p>
-
-      <div class="tv-row-full">
-        <div class="tv-field">
-          <label for="tv-ten">Họ và tên đương số</label>
-          <input type="text" id="tv-ten" placeholder="Ví dụ: Nguyễn Văn A">
-        </div>
-      </div>
-
-      <div class="tv-row-3">
-        <div class="tv-field">
-          <label for="tv-ngay">Ngày</label>
-          <select id="tv-ngay"></select>
-        </div>
-        <div class="tv-field">
-          <label for="tv-thang">Tháng</label>
-          <select id="tv-thang"></select>
-        </div>
-        <div class="tv-field">
-          <label for="tv-nam">Năm</label>
-          <select id="tv-nam"></select>
-        </div>
-      </div>
-
-      <div class="tv-row-3">
-        <div class="tv-field">
-          <label for="tv-gio">Giờ sinh</label>
-          <select id="tv-gio">
-            <option value="0">Tý (23h - 01h)</option>
-            <option value="2">Sửu (01h - 03h)</option>
-            <option value="4">Dần (03h - 05h)</option>
-            <option value="6">Mão (05h - 07h)</option>
-            <option value="8" selected>Thìn (07h - 09h)</option>
-            <option value="10">Tỵ (09h - 11h)</option>
-            <option value="12">Ngọ (11h - 13h)</option>
-            <option value="14">Mùi (13h - 15h)</option>
-            <option value="16">Thân (15h - 17h)</option>
-            <option value="18">Dậu (17h - 19h)</option>
-            <option value="20">Tuất (19h - 21h)</option>
-            <option value="22">Hợi (21h - 23h)</option>
-          </select>
-        </div>
-        <div class="tv-field">
-          <label for="tv-gioitinh">Giới tính</label>
-          <select id="tv-gioitinh">
-            <option value="1" selected>Nam</option>
-            <option value="-1">Nữ</option>
-          </select>
-        </div>
-        <div class="tv-field">
-          <label for="tv-namxem">Năm xem hạn</label>
-          <select id="tv-namxem"></select>
-        </div>
-      </div>
-
-      <button type="button" class="tv-btn-submit" id="tv-btn-submit" onclick="lapLaSoTuVi()">BẤM ĐỂ LẬP LÁ SỐ</button>
-    </div>
-
-    <div class="tv-laso-box" id="tv-laso-box" style="display:none;">
-      <svg id="tv-tptc-svg"></svg>
-      <div class="tv-grid" id="tv-grid"></div>
-    </div>
-
-    <div class="tv-detail-panel" id="tv-detail-panel"></div>
-  </div>
-</div>
-    
-    
 
 <!-- ==================== TAB 2: KIẾN THỨC ==================== -->
 <div id="section-kienthuc" class="main-page-section" style="display: none; max-width: 960px; margin: 0 auto 40px; padding: 0 16px;">
@@ -2830,6 +2729,169 @@ function filterKienThuc(cat, btn) {
         }
         return { can: "", chi: "", god: "" };
     }
+
+    const TV_API_URL = "https://api.tuvihoanghac.id.vn/api/lap-tu-vi";
+const TV_API_KEY = "HoangHac_Web_Public_2026";
+
+let _formMode = "tuvi";     // Mặc định chọn Tử Vi trên form
+let _tvLastKey = "";        // Cache tránh gọi lại API Tử Vi khi gạt qua lại
+let _baziLastKey = "";      // Cache kiểm tra xem Tứ Trụ đã gọi cho người này chưa
+
+// Đổ danh sách năm xem hạn (2020 - 2040, mặc định 2026)
+(function initTuViYearInline() {
+    const sel = document.getElementById("tv-namxem-inline");
+    if (!sel) return;
+    for (let y = 2020; y <= 2040; y++) {
+        sel.add(new Option(y, y, y === 2026, y === 2026));
+    }
+})();
+
+function getCurrentFormKey() {
+    const ten   = (document.getElementById("name")?.value || "").trim() || "Vô Danh Khách";
+    const ngay  = document.getElementById("birth_day")?.value;
+    const thang = document.getElementById("birth_month")?.value;
+    const nam   = document.getElementById("birth_year")?.value;
+    const gio   = document.getElementById("birth_hour")?.value;
+    const phut  = document.getElementById("birth_minute")?.value;
+    const gt    = document.getElementById("gender")?.value;
+    return `${ten}|${ngay}-${thang}-${nam}-${gio}:${phut}-${gt}`;
+}
+
+function setFormMode(mode) {
+    _formMode = mode;
+    document.getElementById("form-mode-tuvi")?.classList.toggle("active", mode === "tuvi");
+    document.getElementById("form-mode-tutru")?.classList.toggle("active", mode === "tutru");
+}
+
+// Hàm thay thế cho onsubmit của #bazi-form
+async function handleUnifiedSubmit(event) {
+    event.preventDefault();
+    if (_formMode === "tuvi") {
+        await submitTuViDirectly();
+    } else {
+        _baziLastKey = getCurrentFormKey();
+        switchResultMode("tutru", true);
+        await handleBaziSubmit(event);
+    }
+}
+
+// Chạy khi bấm "BẤM ĐỂ LẬP LÁ SỐ" ở chế độ Tử Vi
+async function submitTuViDirectly() {
+    let name = (document.getElementById("name")?.value || "").trim();
+    if (name === "") name = "Vô Danh Khách";
+    const day    = parseInt(document.getElementById("birth_day").value, 10);
+    const month  = parseInt(document.getElementById("birth_month").value, 10);
+    const year   = parseInt(document.getElementById("birth_year").value, 10);
+    const hour   = parseInt(document.getElementById("birth_hour").value, 10);
+    const minute = parseInt(document.getElementById("birth_minute").value, 10);
+    const gender = document.getElementById("gender").value;
+    const genderInt = gender === "Nam" ? 1 : 0;
+
+    // Lưu chung vào Lịch Sử Lá Số giống Tứ Trụ
+    if (typeof ChartStorage !== "undefined") {
+        ChartStorage.save({ name, gender: genderInt, year, month, day, hour, minute, cauHoi: "" });
+        if (typeof renderHistoryList === "function") renderHistoryList();
+    }
+
+    // Ẩn form & lịch sử khớp y hệt handleBaziSubmit để nút "← Lập lá số khác" hoạt động bình thường
+    document.getElementById("bazi-form-container").style.display = "none";
+    document.getElementById("bazi-history-container").style.display = "none";
+    const historyCol = document.querySelector(".history-col");
+    if (historyCol) historyCol.style.display = "none";
+    const emptyCol = document.querySelector(".empty-col");
+    if (emptyCol) emptyCol.style.display = "none";
+
+    document.getElementById("bazi-result-container").style.display = "block";
+    const btnTop = document.getElementById("btnBackToTop");
+    if (btnTop) btnTop.style.display = "block";
+
+    switchResultMode("tuvi");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Nút gạt chuyển qua lại giữa Tử Vi và Tứ Trụ trên màn hình kết quả
+function switchResultMode(mode, skipAutoFetch = false) {
+    const btnTuTru  = document.getElementById("btn-mode-tutru");
+    const btnTuVi   = document.getElementById("btn-mode-tuvi");
+    const viewTuTru = document.getElementById("view-tutru-wrapper");
+    const viewTuVi  = document.getElementById("view-tuvi-wrapper");
+    const yearBox   = document.getElementById("tv-year-inline");
+
+    if (mode === "tuvi") {
+        btnTuTru?.classList.remove("active");
+        btnTuVi?.classList.add("active");
+        if (viewTuTru) viewTuTru.style.display = "none";
+        if (viewTuVi) viewTuVi.style.display = "block";
+        if (yearBox) yearBox.style.display = "flex";
+
+        if (!skipAutoFetch) lapLaSoTuViTuForm(false);
+    } else {
+        btnTuVi?.classList.remove("active");
+        btnTuTru?.classList.add("active");
+        if (viewTuVi) viewTuVi.style.display = "none";
+        if (viewTuTru) viewTuTru.style.display = "block";
+        if (yearBox) yearBox.style.display = "none";
+
+        // Nếu nãy lập từ Tử Vi sang mà chưa gọi API Tứ Trụ cho người này -> tự gọi luôn
+        if (!skipAutoFetch && _baziLastKey !== getCurrentFormKey()) {
+            _baziLastKey = getCurrentFormKey();
+            handleBaziSubmit({ preventDefault: () => {} });
+        }
+    }
+}
+
+async function lapLaSoTuViTuForm(forceReload = false) {
+    const ten     = (document.getElementById("name")?.value || "").trim() || "Vô Danh Khách";
+    const ngay    = parseInt(document.getElementById("birth_day")?.value, 10);
+    const thang   = parseInt(document.getElementById("birth_month")?.value, 10);
+    const nam     = parseInt(document.getElementById("birth_year")?.value, 10);
+    const gio     = parseInt(document.getElementById("birth_hour")?.value, 10);
+    const gtRaw   = document.getElementById("gender")?.value || "Nam";
+    const gioi_tinh = gtRaw === "Nam" ? 1 : -1;
+    const nam_xem = parseInt(document.getElementById("tv-namxem-inline")?.value, 10) || 2026;
+
+    const key = `${ten}|${ngay}-${thang}-${nam}-${gio}-${gioi_tinh}-${nam_xem}`;
+    if (!forceReload && _tvLastKey === key && _tvCurrentData) {
+        if (_tvSelectedCung) setTimeout(() => drawTamPhuongTuChinh(_tvSelectedCung), 30);
+        return;
+    }
+
+    const loadingScreen = document.getElementById("loadingOverlay");
+    if (loadingScreen) loadingScreen.style.display = "flex";
+
+    try {
+        const headers = {
+            "Content-Type": "application/json",
+            "x-api-key": TV_API_KEY
+        };
+        const savedAdminKey = localStorage.getItem("hh_ak");
+        if (savedAdminKey) headers["x-admin-key"] = savedAdminKey;
+
+        const res = await fetch(TV_API_URL, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+                ten, ngay, thang, nam, gio, gioi_tinh,
+                duong_lich: true,
+                nam_xem
+            })
+        });
+        const data = await res.json();
+        if (data.status !== "ok") {
+            alert("Lỗi an sao Tử Vi: " + (data.message || JSON.stringify(data)));
+            return;
+        }
+        _tvCurrentData = data;
+        _tvSelectedCung = null;
+        _tvLastKey = key;
+        renderLaSoTuVi(data);
+    } catch (err) {
+        console.error("Lỗi Tử Vi:", err);
+        alert("Không kết nối được API Tử Vi. Vui lòng kiểm tra lại mạng hoặc VPS.");
+    } finally {
+        if (loadingScreen) loadingScreen.style.display = "none";
+    }
+}
 
     async function handleBaziSubmit(event) {
     event.preventDefault(); 
