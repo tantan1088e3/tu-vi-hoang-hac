@@ -1977,10 +1977,10 @@ a.hl-link:hover {
 }
 .mode-switch-group {
   display: inline-flex;
-  background: #f0ece1;
+  background: #eaf2ee;
   padding: 4px;
   border-radius: 10px;
-  border: 1px solid #d5cfc2;
+  border: 1px solid #c5d9ce;
   gap: 4px;
 }
 .mode-btn {
@@ -1988,7 +1988,7 @@ a.hl-link:hover {
   border: none;
   border-radius: 7px;
   background: transparent;
-  color: #374151;
+  color: #14452f;
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 700;
@@ -1996,12 +1996,12 @@ a.hl-link:hover {
   transition: all 0.18s ease;
 }
 .mode-btn:hover {
-  color: #14452f;
+  background: #dceae2;
 }
 .mode-btn.active {
   background: #14452f;
-  color: #f0d78c;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(20, 69, 47, 0.22);
 }
 .tv-year-inline {
   display: flex;
@@ -2075,11 +2075,11 @@ a.hl-link:hover {
             <!-- NÚT GẠT CHỌN MÔN NGAY TRONG FORM -->
             <div style="text-align: center; margin-bottom: 18px;">
                 <div class="mode-switch-group">
-                    <button type="button" class="mode-btn active" id="form-mode-tuvi" onclick="setFormMode('tuvi')">
-                        Lá Số Tử Vi
-                    </button>
-                    <button type="button" class="mode-btn" id="form-mode-tutru" onclick="setFormMode('tutru')">
+                    <button type="button" class="mode-btn active" id="form-mode-tutru" onclick="setFormMode('tutru')">
                         Lá Số Tứ Trụ
+                    </button>
+                    <button type="button" class="mode-btn" id="form-mode-tuvi" onclick="setFormMode('tuvi')">
+                        Lá Số Tử Vi
                     </button>
                 </div>
             </div>
@@ -2793,7 +2793,7 @@ function filterKienThuc(cat, btn) {
     const TV_API_URL = "https://api.tuvihoanghac.id.vn/api/lap-tu-vi";
 const TV_API_KEY = "HoangHac_Web_Public_2026";
 
-let _formMode = "tuvi";     // Mặc định chọn Tử Vi trên form
+let _formMode = "tutru";     // Mặc định chọn Tử Vi trên form
 let _tvLastKey = "";        // Cache tránh gọi lại API Tử Vi khi gạt qua lại
 let _baziLastKey = "";      // Cache kiểm tra xem Tứ Trụ đã gọi cho người này chưa
 
