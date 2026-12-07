@@ -1780,25 +1780,93 @@ a.hl-link:hover {
 </style>
 
 <style>
-    /* === TỬ VI 4x4 & DÂY TAM PHƯƠNG TỨ CHÍNH === */
+ /* === TỬ VI 4x4 & DÂY TAM PHƯƠNG TỨ CHÍNH === */
 .tv-wrap { max-width: 1140px; margin: 0 auto; padding: 12px; }
-.tv-form {
-  background: #fff; border: 1px solid #d5cfc2; border-radius: 12px;
-  padding: 14px; margin-bottom: 16px;
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
-}
-.tv-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 115px; }
-.tv-field label { font-size: 12px; font-weight: 600; color: #1f3d2b; }
-.tv-field input, .tv-field select {
-  padding: 8px 10px; border: 1px solid #d5cfc2; border-radius: 8px;
-  font-size: 14px; background: #fff; width: 100%;
-}
-.tv-btn {
-  padding: 9px 20px; background: #1f3d2b; color: #fff; border: none;
-  border-radius: 8px; font-weight: 600; cursor: pointer; height: 37px;
-}
-.tv-btn:hover { background: #2e593f; }
 
+/* Khung nhập đồng bộ phong cách Lập Lá Số Tứ Trụ */
+.tv-input-card {
+  max-width: 720px;
+  margin: 12px auto 22px;
+  background: #ffffff;
+  border: 1px solid #d5cfc2;
+  border-radius: 12px;
+  padding: 26px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.tv-input-title {
+  text-align: center;
+  margin: 0 0 6px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #14452f;
+  letter-spacing: 0.5px;
+}
+.tv-input-sub {
+  text-align: center;
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  color: #6b7280;
+}
+.tv-row-full {
+  margin-bottom: 14px;
+}
+.tv-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.tv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tv-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.tv-field input,
+.tv-field select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+.tv-field input:focus,
+.tv-field select:focus {
+  outline: none;
+  border-color: #14452f;
+  box-shadow: 0 0 0 2px rgba(20, 69, 47, 0.12);
+}
+.tv-btn-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  background: #14452f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.tv-btn-submit:hover {
+  background: #1e5c40;
+}
+.tv-btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Khung Lá Số 4x4 */
 .tv-laso-box {
   position: relative; background: #fff; border: 2px solid #1f3d2b;
   border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
@@ -1894,6 +1962,7 @@ a.hl-link:hover {
 .tv-detail-panel h4 { margin: 0 0 6px; color: #1f3d2b; font-size: 15px; }
 .tv-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: 13px; }
 
+/* Responsive Mobile */
 @media (max-width: 768px) {
   .tv-grid { grid-template-rows: repeat(4, minmax(145px, auto)); }
   .tv-cung { padding: 4px; }
@@ -1902,6 +1971,10 @@ a.hl-link:hover {
   .tv-thienban { padding: 8px; }
   .tv-tb-title h3 { font-size: 14px; }
   .tv-tb-rows { grid-template-columns: 1fr; font-size: 11px; gap: 3px; }
+}
+@media (max-width: 600px) {
+  .tv-input-card { padding: 18px 16px; }
+  .tv-row-3 { grid-template-columns: 1fr; gap: 10px; }
 }
 </style>
 </head>
@@ -2281,58 +2354,71 @@ a.hl-link:hover {
 
 <div id="section-tuvi" class="main-page-section" style="display: none;">
   <div class="tv-wrap">
-    <div class="tv-form">
-      <div class="tv-field" style="flex: 1.5 1 160px;">
-        <label>Họ và tên</label>
-        <input type="text" id="tv-ten" value="Vô Danh Khách" placeholder="Nhập họ tên...">
+    <div class="tv-input-card">
+      <h2 class="tv-input-title">LẬP LÁ SỐ TỬ VI</h2>
+      <p class="tv-input-sub">Nhập thông tin ngày giờ sinh dương lịch để thiết lập lá số</p>
+
+      <div class="tv-row-full">
+        <div class="tv-field">
+          <label for="tv-ten">Họ và tên đương số</label>
+          <input type="text" id="tv-ten" placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
       </div>
-      <div class="tv-field">
-        <label>Ngày sinh (DL)</label>
-        <input type="number" id="tv-ngay" min="1" max="31" value="22">
+
+      <div class="tv-row-3">
+        <div class="tv-field">
+          <label for="tv-ngay">Ngày</label>
+          <select id="tv-ngay"></select>
+        </div>
+        <div class="tv-field">
+          <label for="tv-thang">Tháng</label>
+          <select id="tv-thang"></select>
+        </div>
+        <div class="tv-field">
+          <label for="tv-nam">Năm</label>
+          <select id="tv-nam"></select>
+        </div>
       </div>
-      <div class="tv-field">
-        <label>Tháng sinh</label>
-        <input type="number" id="tv-thang" min="1" max="12" value="10">
+
+      <div class="tv-row-3">
+        <div class="tv-field">
+          <label for="tv-gio">Giờ sinh</label>
+          <select id="tv-gio">
+            <option value="0">Tý (23h - 01h)</option>
+            <option value="2">Sửu (01h - 03h)</option>
+            <option value="4">Dần (03h - 05h)</option>
+            <option value="6">Mão (05h - 07h)</option>
+            <option value="8" selected>Thìn (07h - 09h)</option>
+            <option value="10">Tỵ (09h - 11h)</option>
+            <option value="12">Ngọ (11h - 13h)</option>
+            <option value="14">Mùi (13h - 15h)</option>
+            <option value="16">Thân (15h - 17h)</option>
+            <option value="18">Dậu (17h - 19h)</option>
+            <option value="20">Tuất (19h - 21h)</option>
+            <option value="22">Hợi (21h - 23h)</option>
+          </select>
+        </div>
+        <div class="tv-field">
+          <label for="tv-gioitinh">Giới tính</label>
+          <select id="tv-gioitinh">
+            <option value="1" selected>Nam</option>
+            <option value="-1">Nữ</option>
+          </select>
+        </div>
+        <div class="tv-field">
+          <label for="tv-namxem">Năm xem hạn</label>
+          <select id="tv-namxem"></select>
+        </div>
       </div>
-      <div class="tv-field">
-        <label>Năm sinh</label>
-        <input type="number" id="tv-nam" min="1920" max="2050" value="1987">
-      </div>
-      <div class="tv-field">
-        <label>Giờ sinh</label>
-        <select id="tv-gio">
-          <option value="0">Tý (23h - 01h)</option>
-          <option value="2">Sửu (01h - 03h)</option>
-          <option value="4">Dần (03h - 05h)</option>
-          <option value="6">Mão (05h - 07h)</option>
-          <option value="8" selected>Thìn (07h - 09h)</option>
-          <option value="10">Tỵ (09h - 11h)</option>
-          <option value="12">Ngọ (11h - 13h)</option>
-          <option value="14">Mùi (13h - 15h)</option>
-          <option value="16">Thân (15h - 17h)</option>
-          <option value="18">Dậu (17h - 19h)</option>
-          <option value="20">Tuất (19h - 21h)</option>
-          <option value="22">Hợi (21h - 23h)</option>
-        </select>
-      </div>
-      <div class="tv-field">
-        <label>Giới tính</label>
-        <select id="tv-gioitinh">
-          <option value="1" selected>Nam</option>
-          <option value="-1">Nữ</option>
-        </select>
-      </div>
-      <div class="tv-field">
-        <label>Năm xem hạn</label>
-        <input type="number" id="tv-namxem" min="1950" max="2060" value="2026">
-      </div>
-      <button class="tv-btn" id="tv-btn-submit" onclick="lapLaSoTuVi()">Lập Lá Số</button>
+
+      <button type="button" class="tv-btn-submit" id="tv-btn-submit" onclick="lapLaSoTuVi()">BẤM ĐỂ LẬP LÁ SỐ</button>
     </div>
 
     <div class="tv-laso-box" id="tv-laso-box" style="display:none;">
       <svg id="tv-tptc-svg"></svg>
       <div class="tv-grid" id="tv-grid"></div>
     </div>
+
     <div class="tv-detail-panel" id="tv-detail-panel"></div>
   </div>
 </div>
@@ -5306,6 +5392,30 @@ window.addEventListener("resize", () => {
   if (_tvSelectedCung) drawTamPhuongTuChinh(_tvSelectedCung);
 });
 
+(function initTuViSelects() {
+  const elNgay = document.getElementById("tv-ngay");
+  const elThang = document.getElementById("tv-thang");
+  const elNam = document.getElementById("tv-nam");
+  const elNamXem = document.getElementById("tv-namxem");
+  if (!elNgay || !elThang || !elNam || !elNamXem) return;
+
+  for (let d = 1; d <= 31; d++) {
+    const opt = new Option(String(d).padStart(2, "0"), d, d === 22, d === 22);
+    elNgay.add(opt);
+  }
+  for (let m = 1; m <= 12; m++) {
+    const opt = new Option(String(m).padStart(2, "0"), m, m === 10, m === 10);
+    elThang.add(opt);
+  }
+  for (let y = 2030; y >= 1930; y--) {
+    const opt = new Option(y, y, y === 1987, y === 1987);
+    elNam.add(opt);
+  }
+  for (let y = 2020; y <= 2040; y++) {
+    const opt = new Option(y, y, y === 2026, y === 2026);
+    elNamXem.add(opt);
+  }
+})();
 </script>
 </body>
 </html>
