@@ -1778,6 +1778,132 @@ a.hl-link:hover {
     }
 }
 </style>
+
+<style>
+    /* === TỬ VI 4x4 & DÂY TAM PHƯƠNG TỨ CHÍNH === */
+.tv-wrap { max-width: 1140px; margin: 0 auto; padding: 12px; }
+.tv-form {
+  background: #fff; border: 1px solid #d5cfc2; border-radius: 12px;
+  padding: 14px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+}
+.tv-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 115px; }
+.tv-field label { font-size: 12px; font-weight: 600; color: #1f3d2b; }
+.tv-field input, .tv-field select {
+  padding: 8px 10px; border: 1px solid #d5cfc2; border-radius: 8px;
+  font-size: 14px; background: #fff; width: 100%;
+}
+.tv-btn {
+  padding: 9px 20px; background: #1f3d2b; color: #fff; border: none;
+  border-radius: 8px; font-weight: 600; cursor: pointer; height: 37px;
+}
+.tv-btn:hover { background: #2e593f; }
+
+.tv-laso-box {
+  position: relative; background: #fff; border: 2px solid #1f3d2b;
+  border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(190px, auto));
+}
+#tv-tptc-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 4;
+}
+
+/* Ô Cung */
+.tv-cung {
+  border: 1px solid #d5cfc2; padding: 6px 7px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; cursor: pointer; background: #fff;
+  transition: background 0.15s ease;
+}
+.tv-cung:hover { background: #faf8f2; }
+.tv-cung.hl-main { background: #fef9c3 !important; box-shadow: inset 0 0 0 2px #ca8a04; }
+.tv-cung.hl-tamhop { background: #ecfdf5 !important; box-shadow: inset 0 0 0 2px #16a34a; }
+.tv-cung.hl-xungchieu { background: #fef2f2 !important; box-shadow: inset 0 0 0 2px #dc2626; }
+
+.tv-head {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px dashed #e5e7eb; padding-bottom: 3px; margin-bottom: 4px; gap: 3px;
+}
+.tv-canchi { font-size: 11px; color: #6b7280; font-weight: 600; }
+.tv-ten-cung { font-size: 12px; font-weight: 700; color: #1f3d2b; text-transform: uppercase; text-align: center; }
+.tv-than-tag {
+  background: #991b1b; color: #fff; font-size: 9px; padding: 1px 4px;
+  border-radius: 3px; margin-left: 3px; vertical-align: middle;
+}
+.tv-daivan { font-size: 11px; font-weight: 700; color: #374151; }
+.tv-daivan.active-han { background: #1f3d2b; color: #fff; padding: 1px 5px; border-radius: 4px; }
+
+/* Chính tinh & Phụ tinh */
+.tv-chinhtinh { text-align: center; margin: 3px 0 5px; min-height: 20px; }
+.tv-ct-item { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+.tv-phutinh { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex: 1; font-size: 11.5px; line-height: 1.32; }
+.tv-col-tot { text-align: left; }
+.tv-col-xau { text-align: right; }
+.tv-sao-luu { font-style: italic; opacity: 0.92; }
+.tv-tuhoa-badge {
+  display: inline-block; padding: 0 3px; border-radius: 3px;
+  border: 1px solid currentColor; font-weight: 600; font-size: 10.5px;
+}
+
+/* Đáy cung & Tuần Triệt */
+.tv-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px dashed #e5e7eb; padding-top: 3px; margin-top: 4px;
+  font-size: 10.5px; color: #4b5563;
+}
+.tv-tieu-han.active-han {
+  background: #dc2626; color: #fff; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+}
+.tv-tuan-triet {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #111827; color: #fef08a; font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 3px; letter-spacing: 0.5px; z-index: 3;
+}
+
+/* Thiên Bàn (4 ô giữa) */
+.tv-thienban {
+  grid-row: 2 / 4; grid-column: 2 / 4;
+  border: 1px solid #d5cfc2; background: #fcfbf7;
+  padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; z-index: 2;
+}
+.tv-tb-title { text-align: center; border-bottom: 1px solid #e5e0d5; padding-bottom: 8px; }
+.tv-tb-title h3 { margin: 0; color: #1f3d2b; font-size: 18px; letter-spacing: 0.5px; }
+.tv-tb-title p { margin: 4px 0 0; font-size: 12.5px; color: #6b7280; }
+.tv-tb-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12.5px; margin: 8px 0; }
+.tv-tb-rows div span { color: #6b7280; }
+.tv-tb-note { font-size: 11.5px; color: #6b7280; text-align: center; }
+
+/* Ngũ Hành */
+.hanh-K { color: #64748b; }
+.hanh-M { color: #15803d; }
+.hanh-T { color: #1d4ed8; }
+.hanh-H { color: #dc2626; }
+.hanh-O { color: #b45309; }
+
+/* Khung chi tiết cung khi click (hỗ trợ đọc rõ trên Mobile) */
+.tv-detail-panel {
+  margin-top: 12px; background: #fff; border: 1px solid #d5cfc2;
+  border-radius: 10px; padding: 12px 14px; display: none;
+}
+.tv-detail-panel h4 { margin: 0 0 6px; color: #1f3d2b; font-size: 15px; }
+.tv-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; font-size: 13px; }
+
+@media (max-width: 768px) {
+  .tv-grid { grid-template-rows: repeat(4, minmax(145px, auto)); }
+  .tv-cung { padding: 4px; }
+  .tv-ct-item { font-size: 11.5px; }
+  .tv-phutinh { font-size: 10px; gap: 2px; }
+  .tv-thienban { padding: 8px; }
+  .tv-tb-title h3 { font-size: 14px; }
+  .tv-tb-rows { grid-template-columns: 1fr; font-size: 11px; gap: 3px; }
+}
+</style>
 </head>
 <body>
 <!-- Màn hình Loading ẩn -->
@@ -1792,7 +1918,8 @@ a.hl-link:hover {
 
 <nav class="main-nav">
     <div class="main-menu-list">
-        <button class="main-tab active" onclick="switchMainTab('congcu', this)">LẬP LÁ SỐ</button>
+        <button class="main-tab" onclick="switchMainTab('tuvi', this)">LẬP LÁ SỐ TỬ VI</button>
+        <button class="main-tab active" onclick="switchMainTab('congcu', this)">LẬP LÁ SỐ BÁT TỰ</button>
         <button class="main-tab" onclick="switchMainTab('kienthuc', this)">KIẾN THỨC</button>
         <button class="main-tab" onclick="switchMainTab('app', this)">TẢI APP</button>
         <button class="main-tab" onclick="switchMainTab('tuvan', this)">TƯ VẤN ★</button>
@@ -1800,7 +1927,7 @@ a.hl-link:hover {
 </nav>
 
 <div class="container">
-    
+
     <div id="section-tools" class="tool-section active">
         <div class="bazi-layout-wrapper">
     
@@ -2150,7 +2277,68 @@ a.hl-link:hover {
                 </div>
             </div>
         </div>
-     <!-- ==================== TAB 2: KIẾN THỨC (KIỂU MỤC LỤC CỔ) ==================== -->
+<!-- ==================== TAB 2: TU VI ==================== -->
+
+<div id="section-tuvi" class="main-page-section" style="display: none;">
+  <div class="tv-wrap">
+    <div class="tv-form">
+      <div class="tv-field" style="flex: 1.5 1 160px;">
+        <label>Họ và tên</label>
+        <input type="text" id="tv-ten" value="Vô Danh Khách" placeholder="Nhập họ tên...">
+      </div>
+      <div class="tv-field">
+        <label>Ngày sinh (DL)</label>
+        <input type="number" id="tv-ngay" min="1" max="31" value="22">
+      </div>
+      <div class="tv-field">
+        <label>Tháng sinh</label>
+        <input type="number" id="tv-thang" min="1" max="12" value="10">
+      </div>
+      <div class="tv-field">
+        <label>Năm sinh</label>
+        <input type="number" id="tv-nam" min="1920" max="2050" value="1987">
+      </div>
+      <div class="tv-field">
+        <label>Giờ sinh</label>
+        <select id="tv-gio">
+          <option value="0">Tý (23h - 01h)</option>
+          <option value="2">Sửu (01h - 03h)</option>
+          <option value="4">Dần (03h - 05h)</option>
+          <option value="6">Mão (05h - 07h)</option>
+          <option value="8" selected>Thìn (07h - 09h)</option>
+          <option value="10">Tỵ (09h - 11h)</option>
+          <option value="12">Ngọ (11h - 13h)</option>
+          <option value="14">Mùi (13h - 15h)</option>
+          <option value="16">Thân (15h - 17h)</option>
+          <option value="18">Dậu (17h - 19h)</option>
+          <option value="20">Tuất (19h - 21h)</option>
+          <option value="22">Hợi (21h - 23h)</option>
+        </select>
+      </div>
+      <div class="tv-field">
+        <label>Giới tính</label>
+        <select id="tv-gioitinh">
+          <option value="1" selected>Nam</option>
+          <option value="-1">Nữ</option>
+        </select>
+      </div>
+      <div class="tv-field">
+        <label>Năm xem hạn</label>
+        <input type="number" id="tv-namxem" min="1950" max="2060" value="2026">
+      </div>
+      <button class="tv-btn" id="tv-btn-submit" onclick="lapLaSoTuVi()">Lập Lá Số</button>
+    </div>
+
+    <div class="tv-laso-box" id="tv-laso-box" style="display:none;">
+      <svg id="tv-tptc-svg"></svg>
+      <div class="tv-grid" id="tv-grid"></div>
+    </div>
+    <div class="tv-detail-panel" id="tv-detail-panel"></div>
+  </div>
+</div>
+    
+    
+
 <!-- ==================== TAB 2: KIẾN THỨC ==================== -->
 <div id="section-kienthuc" class="main-page-section" style="display: none; max-width: 960px; margin: 0 auto 40px; padding: 0 16px;">
     <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 36px 40px; box-shadow: 0 15px 35px rgba(30, 77, 43, 0.06); position: relative; overflow: hidden; font-family: 'Lora', serif;">
@@ -2442,7 +2630,7 @@ function switchMainTab(topic, element) {
         _wasShowingAI = !!(aiBox && window.getComputedStyle(aiBox).display !== 'none');
     }
 
-    // Ẩn tất cả các tab phụ (Kiến thức, Tải App, Tư vấn)
+    // Ẩn tất cả các tab phụ (Tử Vi, Kiến thức, Tải App, Tư vấn)
     document.querySelectorAll('.main-page-section').forEach(sec => {
         sec.style.display = 'none';
     });
@@ -2463,6 +2651,11 @@ function switchMainTab(topic, element) {
 
         const target = document.getElementById('section-' + topic);
         if (target) target.style.display = 'block';
+
+        // Căn lại tọa độ dây Tam Phương Tứ Chính khi quay lại tab Tử Vi
+        if (topic === 'tuvi' && typeof _tvSelectedCung !== 'undefined' && _tvSelectedCung) {
+            setTimeout(() => drawTamPhuongTuChinh(_tvSelectedCung), 30);
+        }
     }
 }
 
@@ -4853,6 +5046,266 @@ window.addEventListener('DOMContentLoaded', openTabFromHash);
 window.addEventListener('hashchange', openTabFromHash);
 
 document.addEventListener('DOMContentLoaded', loadAffiliateData);
+
+const TV_API_URL = "https://YOUR_HTTPS_DOMAIN/api/lap-tu-vi"; // Đổi sang domain proxy của bạn
+const TV_API_KEY = "BuiQuangTan_Secret_Key_2026";
+
+let _tvCurrentData = null;
+let _tvSelectedCung = null;
+
+// Vị trí (row, col) của 12 cung trên lưới 4x4 (1: Tý ... 12: Hợi)
+const CUNG_GRID_POS = {
+  6: [1, 1], 7: [1, 2], 8: [1, 3], 9: [1, 4],
+  5: [2, 1],                       10: [2, 4],
+  4: [3, 1],                       11: [3, 4],
+  3: [4, 1], 2: [4, 2], 1: [4, 3], 12: [4, 4]
+};
+
+async function lapLaSoTuVi() {
+  const btn = document.getElementById("tv-btn-submit");
+  btn.disabled = true;
+  btn.textContent = "Đang an sao...";
+
+  const payload = {
+    ten: document.getElementById("tv-ten").value.trim() || "Vô Danh Khách",
+    ngay: parseInt(document.getElementById("tv-ngay").value, 10),
+    thang: parseInt(document.getElementById("tv-thang").value, 10),
+    nam: parseInt(document.getElementById("tv-nam").value, 10),
+    gio: parseInt(document.getElementById("tv-gio").value, 10),
+    gioi_tinh: parseInt(document.getElementById("tv-gioitinh").value, 10),
+    duong_lich: true,
+    nam_xem: parseInt(document.getElementById("tv-namxem").value, 10) || 2026
+  };
+
+  try {
+    const res = await fetch(TV_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": TV_API_KEY
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.status !== "ok") {
+      alert("Lỗi an sao: " + (data.message || "Không xác định"));
+      return;
+    }
+    _tvCurrentData = data;
+    _tvSelectedCung = null;
+    renderLaSoTuVi(data);
+  } catch (err) {
+    alert("Không kết nối được server Tử Vi: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Lập Lá Số";
+  }
+}
+
+function formatSao(s, isLuu = false) {
+  const clsHanh = `hanh-${s.ngu_hanh || "O"}`;
+  const dacTinh = s.dac_tinh ? ` (${s.dac_tinh})` : "";
+  const isTuHoa = s.nhom === "tu_hoa" || ["Hóa lộc", "Hóa quyền", "Hóa khoa", "Hóa kỵ"].includes(s.ten);
+  const inner = isTuHoa
+    ? `<span class="tv-tuhoa-badge">${s.ten}${dacTinh}</span>`
+    : `${s.ten}${dacTinh}`;
+  return `<div class="${clsHanh} ${isLuu ? "tv-sao-luu" : ""}">${inner}</div>`;
+}
+
+function renderLaSoTuVi(data) {
+  const box = document.getElementById("tv-laso-box");
+  const grid = document.getElementById("tv-grid");
+  box.style.display = "block";
+  document.getElementById("tv-tptc-svg").innerHTML = "";
+  document.getElementById("tv-detail-panel").style.display = "none";
+
+  const tb = data.thien_ban;
+  let html = "";
+
+  // 1. Render 12 cung
+  data.thap_nhi_cung.forEach(c => {
+    const [r, col] = CUNG_GRID_POS[c.cung_so];
+    const ctHtml = c.chinh_tinh.length
+      ? c.chinh_tinh.map(s => `<span class="tv-ct-item hanh-${s.ngu_hanh}">${s.ten}${s.dac_tinh ? ` (${s.dac_tinh})` : ""}</span>`).join("")
+      : `<span class="tv-ct-item" style="color:#9ca3af;font-weight:400;">(Vô Chính Diệu)</span>`;
+
+    const luuTot = (c.sao_luu || []).filter(s => s.nhom !== "xau");
+    const luuXau = (c.sao_luu || []).filter(s => s.nhom === "xau");
+
+    const totHtml = [
+      ...c.phu_tinh_tot.map(s => formatSao(s, false)),
+      ...luuTot.map(s => formatSao(s, true))
+    ].join("");
+
+    const xauHtml = [
+      ...c.phu_tinh_xau.map(s => formatSao(s, false)),
+      ...luuXau.map(s => formatSao(s, true))
+    ].join("");
+
+    let tuanTrietText = "";
+    if (c.tuan && c.triet) tuanTrietText = "TUẦN - TRIỆT";
+    else if (c.tuan) tuanTrietText = "TUẦN";
+    else if (c.triet) tuanTrietText = "TRIỆT";
+
+    html += `
+      <div class="tv-cung" id="tv-cung-${c.cung_so}" data-cung="${c.cung_so}"
+           style="grid-row:${r}; grid-column:${col};"
+           onclick="toggleTamPhuongTuChinh(${c.cung_so})">
+        <div>
+          <div class="tv-head">
+            <span class="tv-canchi">${c.can_chi_cung}</span>
+            <span class="tv-ten-cung">${c.ten_cung}${c.la_cung_than ? '<span class="tv-than-tag">THÂN</span>' : ''}</span>
+            <span class="tv-daivan ${c.la_dai_van_hien_tai ? 'active-han' : ''}" title="Đại vận">${c.dai_van}</span>
+          </div>
+          <div class="tv-chinhtinh">${ctHtml}</div>
+          <div class="tv-phutinh">
+            <div class="tv-col-tot">${totHtml}</div>
+            <div class="tv-col-xau">${xauHtml}</div>
+          </div>
+        </div>
+        ${tuanTrietText ? `<div class="tv-tuan-triet">${tuanTrietText}</div>` : ""}
+        <div class="tv-foot">
+          <span>${c.trang_sinh}</span>
+          <span class="tv-tieu-han ${c.la_tieu_han_hien_tai ? 'active-han' : ''}">TH: ${c.tieu_han}</span>
+          <span>${c.nguyet_han}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  // 2. Render Thiên Bàn ở giữa (4 ô trung tâm)
+  html += `
+    <div class="tv-thienban" onclick="clearTamPhuongTuChinh()">
+      <div class="tv-tb-title">
+        <h3>TỬ VI MỆNH BÀN</h3>
+        <p><strong>${tb.ten}</strong> (${tb.gioi_tinh}) — ${tb.am_duong_menh}</p>
+      </div>
+      <div class="tv-tb-rows">
+        <div><span>Dương lịch:</span> ${tb.duong_lich.ngay}/${tb.duong_lich.thang}/${tb.duong_lich.nam} (${tb.duong_lich.gio}h)</div>
+        <div><span>Âm lịch:</span> ${tb.am_lich.ngay}/${tb.am_lich.thang}/${tb.am_lich.nam}${tb.am_lich.thang_nhuan ? " (Nhuận)" : ""}</div>
+        <div><span>Năm sinh:</span> <strong>${tb.am_lich.can_chi_nam}</strong></div>
+        <div><span>Tháng / Ngày:</span> ${tb.am_lich.can_chi_thang} / ${tb.am_lich.can_chi_ngay}</div>
+        <div><span>Bản mệnh:</span> <strong>${tb.ban_menh}</strong></div>
+        <div><span>Cục:</span> <strong>${tb.cuc}</strong> (${tb.sinh_khac})</div>
+        <div><span>Mệnh chủ:</span> ${tb.chu_menh}</div>
+        <div><span>Thân chủ:</span> ${tb.chu_than}</div>
+        <div><span>Năm xem:</span> <strong>${tb.nam_xem} (${tb.can_chi_nam_xem})</strong></div>
+        <div><span>Tuổi âm:</span> <strong>${tb.tuoi_am} tuổi</strong></div>
+      </div>
+      <div class="tv-tb-note">💡 Bấm vào bất kỳ cung nào để nối dây Tam Phương Tứ Chính</div>
+    </div>
+  `;
+
+  grid.innerHTML = html;
+
+  // Mặc định nối dây sẵn cho cung Mệnh khi vừa lập xong
+  const cungMenh = data.thap_nhi_cung.find(c => c.ten_cung === "Mệnh");
+  if (cungMenh) {
+    toggleTamPhuongTuChinh(cungMenh.cung_so);
+  }
+}
+
+function getTamPhuongTuChinh(cungSo) {
+  const th1 = ((cungSo - 1 + 4) % 12) + 1;
+  const th2 = ((cungSo - 1 + 8) % 12) + 1;
+  const xc  = ((cungSo - 1 + 6) % 12) + 1;
+  return { main: cungSo, th1, th2, xc };
+}
+
+function clearTamPhuongTuChinh() {
+  _tvSelectedCung = null;
+  document.querySelectorAll(".tv-cung").forEach(el => {
+    el.classList.remove("hl-main", "hl-tamhop", "hl-xungchieu");
+  });
+  const svg = document.getElementById("tv-tptc-svg");
+  if (svg) svg.innerHTML = "";
+  const panel = document.getElementById("tv-detail-panel");
+  if (panel) panel.style.display = "none";
+}
+
+function toggleTamPhuongTuChinh(cungSo) {
+  if (_tvSelectedCung === cungSo) {
+    clearTamPhuongTuChinh();
+    return;
+  }
+  _tvSelectedCung = cungSo;
+  drawTamPhuongTuChinh(cungSo);
+}
+
+function drawTamPhuongTuChinh(cungSo) {
+  const box = document.getElementById("tv-laso-box");
+  const svg = document.getElementById("tv-tptc-svg");
+  if (!box || !svg || !_tvCurrentData) return;
+
+  document.querySelectorAll(".tv-cung").forEach(el => {
+    el.classList.remove("hl-main", "hl-tamhop", "hl-xungchieu");
+  });
+
+  const { main, th1, th2, xc } = getTamPhuongTuChinh(cungSo);
+  const elMain = document.getElementById(`tv-cung-${main}`);
+  const elTh1  = document.getElementById(`tv-cung-${th1}`);
+  const elTh2  = document.getElementById(`tv-cung-${th2}`);
+  const elXc   = document.getElementById(`tv-cung-${xc}`);
+  if (!elMain || !elTh1 || !elTh2 || !elXc) return;
+
+  elMain.classList.add("hl-main");
+  elTh1.classList.add("hl-tamhop");
+  elTh2.classList.add("hl-tamhop");
+  elXc.classList.add("hl-xungchieu");
+
+  const boxRect = box.getBoundingClientRect();
+  if (boxRect.width === 0) return;
+
+  const getCenter = (el) => {
+    const r = el.getBoundingClientRect();
+    return {
+      x: r.left - boxRect.left + r.width / 2,
+      y: r.top - boxRect.top + r.height / 2
+    };
+  };
+
+  const pMain = getCenter(elMain);
+  const pTh1  = getCenter(elTh1);
+  const pTh2  = getCenter(elTh2);
+  const pXc   = getCenter(elXc);
+
+  // Vẽ tam giác Tam Hợp (nét liền xanh) + trục Xung Chiếu (nét đứt đỏ)
+  svg.innerHTML = `
+    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
+    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
+    <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1.5" stroke-opacity="0.35" />
+    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pXc.x}"  y2="${pXc.y}"  stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" stroke-opacity="0.6" />
+    <circle cx="${pMain.x}" cy="${pMain.y}" r="5" fill="#ca8a04" />
+    <circle cx="${pTh1.x}"  cy="${pTh1.y}"  r="4" fill="#16a34a" />
+    <circle cx="${pTh2.x}"  cy="${pTh2.y}"  r="4" fill="#16a34a" />
+    <circle cx="${pXc.x}"   cy="${pXc.y}"   r="4" fill="#dc2626" />
+  `;
+
+  // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
+  const cObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === main);
+  const cXcObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === xc);
+  const panel = document.getElementById("tv-detail-panel");
+  if (cObj && panel) {
+    const ct = cObj.chinh_tinh.map(s => `${s.ten}${s.dac_tinh ? ` (${s.dac_tinh})` : ""}`).join(", ") || "Vô Chính Diệu";
+    const ptTot = [...cObj.phu_tinh_tot, ...(cObj.sao_luu || []).filter(s => s.nhom !== "xau")].map(s => s.ten).join(", ") || "Không";
+    const ptXau = [...cObj.phu_tinh_xau, ...(cObj.sao_luu || []).filter(s => s.nhom === "xau")].map(s => s.ten).join(", ") || "Không";
+    panel.style.display = "block";
+    panel.innerHTML = `
+      <h4>Cung ${cObj.ten_cung.toUpperCase()} (${cObj.can_chi_cung}) — Đại vận ${cObj.dai_van} | Xung chiếu: ${cXcObj.ten_cung} (${cXcObj.can_chi_cung})</h4>
+      <div class="tv-detail-grid">
+        <div><strong>Chính tinh:</strong> ${ct}</div>
+        <div><strong>Cát tinh & Lưu tốt:</strong> ${ptTot}</div>
+        <div><strong>Sát/Bại tinh & Lưu xấu:</strong> ${ptXau}</div>
+      </div>
+    `;
+  }
+}
+
+// Tự vẽ lại dây SVG khi đổi tab hoặc kéo co màn hình
+window.addEventListener("resize", () => {
+  if (_tvSelectedCung) drawTamPhuongTuChinh(_tvSelectedCung);
+});
+
 </script>
 </body>
 </html>
