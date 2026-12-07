@@ -2146,7 +2146,24 @@ a.hl-link:hover {
         
         <!-- KHUNG 1B: KẾT QUẢ LÁ SỐ & LUẬN GIẢI (3 CỘT) -->
         <div id="bazi-result-container" style="display: none;">
-            <div class="main-layout-wrapper">
+            <!-- THANH NÚT GẠT CHUYỂN ĐỔI TỨ TRỤ / TỬ VI -->
+            <div class="mode-switch-bar">
+                <div class="mode-switch-group">
+                    <button type="button" class="mode-btn active" id="btn-mode-tutru" onclick="switchResultMode('tutru')">
+                        Lá Số Tứ Trụ
+                    </button>
+                    <button type="button" class="mode-btn" id="btn-mode-tuvi" onclick="switchResultMode('tuvi')">
+                        Lá Số Tử Vi
+                    </button>
+                </div>
+        
+                <div class="tv-year-inline" id="tv-year-inline" style="display: none;">
+                    <label for="tv-namxem-inline">Năm xem hạn:</label>
+                    <select id="tv-namxem-inline" onchange="lapLaSoTuViTuForm(true)"></select>
+                </div>
+            </div>
+
+            <div class="main-layout-wrapper" id="view-tutru-wrapper">
                 
                 <!-- CỘT 1: Chống lề trái -->
                 <div class="spacer-left">
@@ -2382,6 +2399,24 @@ a.hl-link:hover {
                             📚 TỦ SÁCH MỆNH LÝ & TRIẾT HỌC
                         </div>
                         <div id="aff-books-list" style="padding:10px; display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
+                </div>
+
+                <!-- KHỐI 2: KẾT QUẢ TỬ VI (Đứng ngoài 3 cột nên tự động ẩn sạch 2 cột bên cạnh) -->
+                <div id="view-tuvi-wrapper" style="display: none;">
+                    <div class="tv-wrap">
+                        <div id="tv-loading-msg" style="display:none; text-align:center; padding:40px; font-weight:600; color:#14452f;">
+                            Đang an sao Tử Vi...
+                        </div>
+                        <div class="tv-laso-box" id="tv-laso-box" style="display:none;">
+                            <svg id="tv-tptc-svg"></svg>
+                            <div class="tv-grid" id="tv-grid"></div>
+                        </div>
+                        <div class="tv-detail-panel" id="tv-detail-panel"></div>
+    
+                        <div style="text-align: center; margin-top: 18px;">
+                            <button type="button" class="btn-back-form" onclick="resetBaziForm()">← Lập lá số khác</button>
+                        </div>
                     </div>
                 </div>
             </div>
