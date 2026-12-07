@@ -2914,7 +2914,6 @@ async function submitTuViDirectly() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Nút gạt chuyển qua lại giữa Tử Vi và Tứ Trụ trên màn hình kết quả
 function switchResultMode(mode, skipAutoFetch = false) {
     const btnTuTru  = document.getElementById("btn-mode-tutru");
     const btnTuVi   = document.getElementById("btn-mode-tuvi");
@@ -2925,7 +2924,8 @@ function switchResultMode(mode, skipAutoFetch = false) {
     if (mode === "tuvi") {
         btnTuTru?.classList.remove("active");
         btnTuVi?.classList.add("active");
-        if (viewTuTru) viewTuTru.style.display = "none";
+        viewTuTru?.classList.add("hh-force-hide");
+        viewTuVi?.classList.remove("hh-force-hide");
         if (viewTuVi) viewTuVi.style.display = "block";
         if (yearBox) yearBox.style.display = "flex";
 
@@ -2933,11 +2933,11 @@ function switchResultMode(mode, skipAutoFetch = false) {
     } else {
         btnTuVi?.classList.remove("active");
         btnTuTru?.classList.add("active");
-        if (viewTuVi) viewTuVi.style.display = "none";
+        viewTuVi?.classList.add("hh-force-hide");
+        viewTuTru?.classList.remove("hh-force-hide");
         if (viewTuTru) viewTuTru.style.display = "";
         if (yearBox) yearBox.style.display = "none";
 
-        // Nếu nãy lập từ Tử Vi sang mà chưa gọi API Tứ Trụ cho người này -> tự gọi luôn
         if (!skipAutoFetch && _baziLastKey !== getCurrentFormKey()) {
             _baziLastKey = getCurrentFormKey();
             handleBaziSubmit({ preventDefault: () => {} });
