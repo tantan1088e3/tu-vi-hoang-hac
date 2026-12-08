@@ -2034,6 +2034,36 @@ a.hl-link:hover {
   white-space: nowrap;
 }
 
+/* Tăng cỡ chữ lá số Tử Vi cho cả Web & Mobile */
+#tv-grid {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  font-size: 13.5px !important;
+}
+#tv-grid .tv-cung {
+  padding: 5px 6px !important;
+  box-sizing: border-box !important;
+}
+#tv-grid .tv-cung-header,
+#tv-grid .tv-cung-title {
+  font-size: 13.5px !important;
+}
+#tv-grid .tv-chinh-tinh {
+  font-size: 14.5px !important;
+  line-height: 1.3 !important;
+}
+#tv-grid .tv-phu-tinh,
+#tv-grid .tv-sao {
+  font-size: 12.5px !important;
+  line-height: 1.32 !important;
+}
+#tv-grid .tv-center {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+/* Chống cắt mép phải tuyệt đối trên Mobile */
 @media (max-width: 768px) {
   #view-tuvi-wrapper {
     width: 100% !important;
@@ -2044,12 +2074,17 @@ a.hl-link:hover {
   }
   #view-tuvi-wrapper .tv-wrap {
     width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
     overflow: hidden !important;
-    padding-bottom: 10px !important;
+    box-sizing: border-box !important;
   }
   #view-tuvi-wrapper .tv-laso-box {
-    width: 780px !important;
-    min-width: 780px !important;
+    width: 720px !important;
+    min-width: 720px !important;
+    max-width: 720px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
     transform-origin: top left !important;
   }
 }
@@ -5607,11 +5642,11 @@ function fitTuViChartToMobile() {
 
     if (window.innerWidth <= 768) {
         box.style.transform = "none";
-        const availW = wrap.clientWidth - 2;
+        const availW = wrap.getBoundingClientRect().width - 4;
         const realW  = Math.max(box.offsetWidth, box.scrollWidth);
         const scale  = Math.min(1, availW / realW);
         box.style.transform = `scale(${scale})`;
-        box.style.marginBottom = `-${box.offsetHeight * (1 - scale)}px`;
+        box.style.marginBottom = `-${Math.ceil(box.offsetHeight * (1 - scale))}px`;
     } else {
         box.style.transform = "";
         box.style.marginBottom = "";
