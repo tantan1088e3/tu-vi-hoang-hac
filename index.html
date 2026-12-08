@@ -5494,69 +5494,79 @@ function toggleTamPhuongTuChinh(cungSo) {
 function drawTamPhuongTuChinh(cungSo) {
   const box = document.getElementById("tv-laso-box");
   const svg = document.getElementById("tv-tptc-svg");
-  if (!box || !svg || !_tvCurrentData) return;
+  if (!box || !svg) return;
 
-  document.querySelectorAll(".tv-cung").forEach(el => {
-    el.classList.remove("hl-main", "hl-tamhop", "hl-xungchieu");
-  });
+  const prevTransform = box.style.transform || "";
+  box.style.transform = "none";
 
-  const { main, th1, th2, xc } = getTamPhuongTuChinh(cungSo);
-  const elMain = document.getElementById(`tv-cung-${main}`);
-  const elTh1  = document.getElementById(`tv-cung-${th1}`);
-  const elTh2  = document.getElementById(`tv-cung-${th2}`);
-  const elXc   = document.getElementById(`tv-cung-${xc}`);
-  if (!elMain || !elTh1 || !elTh2 || !elXc) return;
+  try {
+    document.querySelectorAll(".tv-cung").forEach(el => {
+      el.classList.remove("hl-main", "hl-tamhop", "hl-xungchieu");
+    });
 
-  elMain.classList.add("hl-main");
-  elTh1.classList.add("hl-tamhop");
-  elTh2.classList.add("hl-tamhop");
-  elXc.classList.add("hl-xungchieu");
+    const { main, th1, th2, xc } = getTamPhuongTuChinh(cungSo);
+    const elMain = document.getElementById(`tv-cung-${main}`);
+    const elTh1  = document.getElementById(`tv-cung-${th1}`);
+    const elTh2  = document.getElementById(`tv-cung-${th2}`);
+    const elXc   = document.getElementById(`tv-cung-${xc}`);
+    if (!elMain || !elTh1 || !elTh2 || !elXc) return;
 
-  const boxRect = box.getBoundingClientRect();
-  if (boxRect.width === 0) return;
+    elMain.classList.add("hl-main");
+    elTh1.classList.add("hl-tamhop");
+    elTh2.classList.add("hl-tamhop");
+    elXc.classList.add("hl-xungchieu");
 
-  const getCenter = (el) => {
-    const r = el.getBoundingClientRect();
-    return {
-      x: r.left - boxRect.left + r.width / 2,
-      y: r.top - boxRect.top + r.height / 2
+    const boxRect = box.getBoundingClientRect();
+    if (boxRect.width === 0) return;
+
+    const getCenter = (el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left - boxRect.left + r.width / 2,
+        y: r.top - boxRect.top + r.height / 2
+      };
     };
-  };
 
-  const pMain = getCenter(elMain);
-  const pTh1  = getCenter(elTh1);
-  const pTh2  = getCenter(elTh2);
-  const pXc   = getCenter(elXc);
+    const pMain = getCenter(elMain);
+    const pTh1  = getCenter(elTh1);
+    const pTh2  = getCenter(elTh2);
+    const pXc   = getCenter(elXc);
 
-  // Vẽ tam giác Tam Hợp (nét liền xanh) + trục Xung Chiếu (nét đứt đỏ)
-  svg.innerHTML = `
-    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
-    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
-    <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1.5" stroke-opacity="0.35" />
-    <line x1="${pMain.x}" y1="${pMain.y}" x2="${pXc.x}"  y2="${pXc.y}"  stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" stroke-opacity="0.6" />
-    <circle cx="${pMain.x}" cy="${pMain.y}" r="5" fill="#ca8a04" />
-    <circle cx="${pTh1.x}"  cy="${pTh1.y}"  r="4" fill="#16a34a" />
-    <circle cx="${pTh2.x}"  cy="${pTh2.y}"  r="4" fill="#16a34a" />
-    <circle cx="${pXc.x}"   cy="${pXc.y}"   r="4" fill="#dc2626" />
-  `;
-
-  // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
-  const cObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === main);
-  const cXcObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === xc);
-  const panel = document.getElementById("tv-detail-panel");
-  if (cObj && panel) {
-    const ct = cObj.chinh_tinh.map(s => `${s.ten}${s.dac_tinh ? ` (${s.dac_tinh})` : ""}`).join(", ") || "Vô Chính Diệu";
-    const ptTot = [...cObj.phu_tinh_tot, ...(cObj.sao_luu || []).filter(s => s.nhom !== "xau")].map(s => s.ten).join(", ") || "Không";
-    const ptXau = [...cObj.phu_tinh_xau, ...(cObj.sao_luu || []).filter(s => s.nhom === "xau")].map(s => s.ten).join(", ") || "Không";
-    panel.style.display = "block";
-    panel.innerHTML = `
-      <h4>Cung ${cObj.ten_cung.toUpperCase()} (${cObj.can_chi_cung}) — Đại vận ${cObj.dai_van} | Xung chiếu: ${cXcObj.ten_cung} (${cXcObj.can_chi_cung})</h4>
-      <div class="tv-detail-grid">
-        <div><strong>Chính tinh:</strong> ${ct}</div>
-        <div><strong>Cát tinh & Lưu tốt:</strong> ${ptTot}</div>
-        <div><strong>Sát/Bại tinh & Lưu xấu:</strong> ${ptXau}</div>
-      </div>
+    // Vẽ tam giác Tam Hợp (nét liền xanh) + trục Xung Chiếu (nét đứt đỏ)
+    svg.innerHTML = `
+      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
+      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
+      <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1.5" stroke-opacity="0.35" />
+      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pXc.x}"  y2="${pXc.y}"  stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" stroke-opacity="0.6" />
+      <circle cx="${pMain.x}" cy="${pMain.y}" r="5" fill="#ca8a04" />
+      <circle cx="${pTh1.x}"  cy="${pTh1.y}"  r="4" fill="#16a34a" />
+      <circle cx="${pTh2.x}"  cy="${pTh2.y}"  r="4" fill="#16a34a" />
+      <circle cx="${pXc.x}"   cy="${pXc.y}"   r="4" fill="#dc2626" />
     `;
+
+    // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
+    const cObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === main);
+    const cXcObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === xc);
+    const panel = document.getElementById("tv-detail-panel");
+    if (cObj && panel) {
+      const ct = cObj.chinh_tinh.map(s => `${s.ten}${s.dac_tinh ? ` (${s.dac_tinh})` : ""}`).join(", ") || "Vô Chính Diệu";
+      const ptTot = [...cObj.phu_tinh_tot, ...(cObj.sao_luu || []).filter(s => s.nhom !== "xau")].map(s => s.ten).join(", ") || "Không";
+      const ptXau = [...cObj.phu_tinh_xau, ...(cObj.sao_luu || []).filter(s => s.nhom === "xau")].map(s => s.ten).join(", ") || "Không";
+      panel.style.display = "block";
+      panel.innerHTML = `
+        <h4>Cung ${cObj.ten_cung.toUpperCase()} (${cObj.can_chi_cung}) — Đại vận ${cObj.dai_van} | Xung chiếu: ${cXcObj.ten_cung} (${cXcObj.can_chi_cung})</h4>
+        <div class="tv-detail-grid">
+          <div><strong>Chính tinh:</strong> ${ct}</div>
+          <div><strong>Cát tinh & Lưu tốt:</strong> ${ptTot}</div>
+          <div><strong>Sát/Bại tinh & Lưu xấu:</strong> ${ptXau}</div>
+        </div>
+      `;
+    }
+  } finally {
+    box.style.transform = prevTransform;
+    if (typeof fitTuViChartToMobile === "function") {
+      fitTuViChartToMobile();
+    }
   }
 }
 
@@ -5597,10 +5607,10 @@ function fitTuViChartToMobile() {
 
     if (window.innerWidth <= 768) {
         box.style.transform = "none";
-        const availW = wrap.clientWidth;
-        const scale = Math.min(1, availW / 780);
+        const availW = wrap.clientWidth - 2;
+        const realW  = Math.max(box.offsetWidth, box.scrollWidth);
+        const scale  = Math.min(1, availW / realW);
         box.style.transform = `scale(${scale})`;
-        // Giảm khoảng trắng thừa phía dưới sau khi thu nhỏ
         box.style.marginBottom = `-${box.offsetHeight * (1 - scale)}px`;
     } else {
         box.style.transform = "";
