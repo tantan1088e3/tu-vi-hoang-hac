@@ -1992,12 +1992,19 @@ a.hl-link:hover {
   color: #374151;
 }
 .tv-tieu-han.active-han {
-  background: #dc2626;
-  color: #fff;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 4px;
+  background: #111827 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 9.5px !important;
+  padding: 1px 5px !important;
+  border-radius: 3px !important;
+  white-space: nowrap !important;
 }
+    
+.tv-tieu-han.active-han::before {
+  content: "Tiểu vận · ";
+}
+    
 .tv-tuan-triet {
   background: #111827 !important;
   color: #ffffff !important;
@@ -2172,24 +2179,6 @@ a.hl-link:hover {
   }
 }
 
-/* Đánh dấu toàn bộ ô cung Tiểu Vận */
-.tv-cung:has(.tv-tieu-han.active-han) {
-  background: #fdf2f0 !important; /* Nền hồng phấn rất nhẹ, dịu mắt */
-  outline: 1.5px dashed #dc2626;  /* Viền nét đứt đỏ tách biệt hẳn với viền xanh Tam Hợp */
-  outline-offset: -3px;
-}
-
-/* Làm nổi bật dải đáy và nhãn Tiểu Vận */
-.tv-cung:has(.tv-tieu-han.active-han) .tv-foot {
-  background: rgba(220, 38, 38, 0.08);
-  margin: 4px -6px -5px;
-  padding: 3px 6px 4px;
-  border-top: 1px solid rgba(220, 38, 38, 0.25);
-}
-
-.tv-tieu-han.active-han::before {
-  content: "★ ";
-}
 </style>
 </head>
 <body>
