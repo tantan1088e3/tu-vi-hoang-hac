@@ -5502,7 +5502,7 @@ function renderLaSoTuVi(data) {
         <div><span>Năm xem:</span> <strong>${tb.nam_xem} (${tb.can_chi_nam_xem})</strong></div>
         <div><span>Tuổi âm:</span> <strong>${tb.tuoi_am} tuổi</strong></div>
       </div>
-      <div class="tv-tb-note">💡 Bấm vào bất kỳ cung nào để nối dây Tam Phương Tứ Chính</div>
+      <div class="tv-tb-note">💡 Bấm vào bất kỳ cung nào để nối dây Tam Phương</div>
     </div>
   `;
 
@@ -5565,7 +5565,7 @@ function drawTamPhuongTuChinh(cungSo) {
     elMain.classList.add("hl-main");
     elTh1.classList.add("hl-tamhop");
     elTh2.classList.add("hl-tamhop");
-    elXc.classList.add("hl-xungchieu");
+    //elXc.classList.add("hl-xungchieu");
 
     const boxRect = box.getBoundingClientRect();
     if (boxRect.width === 0) return;
@@ -5588,11 +5588,9 @@ function drawTamPhuongTuChinh(cungSo) {
       <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
       <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
       <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1.5" stroke-opacity="0.35" />
-      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pXc.x}"  y2="${pXc.y}"  stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" stroke-opacity="0.6" />
       <circle cx="${pMain.x}" cy="${pMain.y}" r="5" fill="#ca8a04" />
       <circle cx="${pTh1.x}"  cy="${pTh1.y}"  r="4" fill="#16a34a" />
       <circle cx="${pTh2.x}"  cy="${pTh2.y}"  r="4" fill="#16a34a" />
-      <circle cx="${pXc.x}"   cy="${pXc.y}"   r="4" fill="#dc2626" />
     `;
 
     // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
