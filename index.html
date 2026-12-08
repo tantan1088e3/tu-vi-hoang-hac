@@ -2171,6 +2171,25 @@ a.hl-link:hover {
     margin: 14px auto 0 !important;
   }
 }
+
+/* Đánh dấu toàn bộ ô cung Tiểu Vận */
+.tv-cung:has(.tv-tieu-han.active-han) {
+  background: #fdf2f0 !important; /* Nền hồng phấn rất nhẹ, dịu mắt */
+  outline: 1.5px dashed #dc2626;  /* Viền nét đứt đỏ tách biệt hẳn với viền xanh Tam Hợp */
+  outline-offset: -3px;
+}
+
+/* Làm nổi bật dải đáy và nhãn Tiểu Vận */
+.tv-cung:has(.tv-tieu-han.active-han) .tv-foot {
+  background: rgba(220, 38, 38, 0.08);
+  margin: 4px -6px -5px;
+  padding: 3px 6px 4px;
+  border-top: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.tv-tieu-han.active-han::before {
+  content: "★ ";
+}
 </style>
 </head>
 <body>
