@@ -2104,33 +2104,34 @@ a.hl-link:hover {
     transform-origin: top left !important;
   }
 }
-}
+</style>
+<style>
+  @media (min-width: 769px) {
+    #view-tuvi-wrapper .tv-wrap,
+    #tv-laso-box {
+      width: 680px !important;
+      max-width: 680px !important;
+      min-width: 0 !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
 
-@media (min-width: 769px) {
-  #view-tuvi-wrapper .tv-wrap,
-  #view-tuvi-wrapper .tv-laso-box {
-    width: 680px !important;
-    max-width: 680px !important;
-    min-width: 0 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
+    #tv-grid {
+      width: 100% !important;
+      min-width: 0 !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
 
-  #tv-grid {
-    width: 100% !important;
-    min-width: 0 !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-  }
+    #tv-grid .tv-cung {
+      min-height: 235px !important;
+    }
 
-  #tv-grid .tv-cung {
-    min-height: 235px !important;
+    #tv-detail-panel {
+      width: 680px !important;
+      max-width: 680px !important;
+      margin: 14px auto 0 !important;
+    }
   }
-
-  #tv-detail-panel {
-    max-width: 680px !important;
-    margin: 14px auto 0 !important;
-  }
-}
 </style>
 </head>
 <body>
