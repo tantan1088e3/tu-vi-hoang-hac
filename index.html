@@ -2106,20 +2106,29 @@ a.hl-link:hover {
 }
 }
 
-/* Tạo dáng khổ dọc thon gọn chuẩn A4 cho lá số Tử Vi trên Desktop */
 @media (min-width: 769px) {
-  #view-tuvi-wrapper .tv-wrap {
-    max-width: 780px !important;
-    margin: 0 auto !important;
+  #view-tuvi-wrapper .tv-wrap,
+  #view-tuvi-wrapper .tv-laso-box {
+    width: 680px !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #tv-grid {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(4, 1fr) !important;
   }
 
   #tv-grid .tv-cung {
-    min-height: 215px !important;
+    min-height: 235px !important;
   }
 
   #tv-detail-panel {
-    max-width: 780px;
-    margin: 14px auto 0;
+    max-width: 680px !important;
+    margin: 14px auto 0 !important;
   }
 }
 </style>
