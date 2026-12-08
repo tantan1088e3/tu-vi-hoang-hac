@@ -2132,6 +2132,26 @@ a.hl-link:hover {
       margin: 14px auto 0 !important;
     }
   }
+
+/* Màu chuẩn Ngũ Hành độ tương phản cao trên nền trắng */
+.hanh-kim  { color: #475569 !important; } /* Xám chì đậm (Kim) */
+.hanh-moc  { color: #15803d !important; } /* Xanh lá đậm (Mộc) */
+.hanh-thuy { color: #1e293b !important; } /* Đen xanh mực (Thủy) - hoặc #1d4ed8 nếu muốn xanh dương */
+.hanh-hoa  { color: #dc2626 !important; } /* Đỏ tươi đậm (Hỏa) */
+.hanh-tho  { color: #b45309 !important; } /* Nâu vàng đất (Thổ) */
+
+/* Làm sắc nét chữ sao */
+#tv-grid .tv-chinh-tinh {
+  font-weight: 700 !important;
+}
+#tv-grid .tv-phu-tinh,
+#tv-grid .tv-sao {
+  font-weight: 600 !important;
+}
+#tv-grid .sao-luu {
+  font-style: italic !important;
+}
+
 </style>
 </head>
 <body>
@@ -5695,6 +5715,64 @@ function fitTuViChartToMobile() {
 }
 
 window.addEventListener("resize", fitTuViChartToMobile);
+
+const SAO_NGU_HANH = {
+  // === 14 CHÍNH TINH ===
+  "tử vi": "tho", "thiên phủ": "tho",
+  "thiên cơ": "moc", "thiên lương": "moc",
+  "thái dương": "hoa", "liêm trinh": "hoa",
+  "vũ khúc": "kim", "thất sát": "kim",
+  "thiên đồng": "thuy", "thái âm": "thuy", "tham lang": "thuy",
+  "cự môn": "thuy", "thiên tướng": "thuy", "phá quân": "thuy",
+
+  // === TỨ HÓA ===
+  "hóa lộc": "moc", "hóa quyền": "moc", "hóa khoa": "moc", "hóa kỵ": "thuy",
+
+  // === PHỤ TINH HÀNH KIM ===
+  "văn xương": "kim", "kình dương": "kim", "đà la": "kim", "bạch hổ": "kim",
+  "thiên khốc": "kim", "hoa cái": "kim", "tấu thư": "kim", "thai phụ": "kim",
+  "thiên la": "kim", "địa võng": "kim", "thiên thương": "kim", "thiên sứ": "kim",
+
+  // === PHỤ TINH HÀNH MỘC ===
+  "đào hoa": "moc", "tang môn": "moc", "thiên hư": "moc", "giải thần": "moc",
+  "phượng các": "moc", "thiên quan": "moc", "ân quang": "moc", "thiên quý": "moc",
+  "thiên trù": "moc", "tam thai": "moc", "bát tọa": "moc", "đường phù": "moc",
+  "trực phù": "moc",
+
+  // === PHỤ TINH HÀNH THỦY ===
+  "văn khúc": "thuy", "hữu bật": "thuy", "long trì": "thuy", "thanh long": "thuy",
+  "hồng loan": "thuy", "thiên hỷ": "thuy", "thiên đức": "thuy", "nguyệt đức": "thuy",
+  "thiên tài": "thuy", "bác sĩ": "thuy", "lưu hà": "thuy", "thiên riêu": "thuy",
+  "thiên diêu": "thuy", "thiếu âm": "thuy", "kiếp sát": "thuy",
+
+  // === PHỤ TINH HÀNH HỎA ===
+  "thiên khôi": "hoa", "thiên việt": "hoa", "thiên mã": "hoa", "hỏa tinh": "hoa",
+  "linh tinh": "hoa", "địa không": "hoa", "địa kiếp": "hoa", "thiên hình": "hoa",
+  "thái tuế": "hoa", "thiếu dương": "hoa", "thiên phúc": "hoa", "hỷ thần": "hoa",
+  "văn tinh": "hoa", "thiên giải": "hoa", "địa giải": "hoa", "đại hao": "hoa",
+  "tiểu hao": "hoa", "phục binh": "hoa", "lực sĩ": "hoa", "phi liêm": "hoa",
+  "điếu khách": "hoa", "quan phù": "hoa", "quan phủ": "hoa", "tử phù": "hoa",
+  "tuế phá": "hoa", "thiên không": "hoa", "đẩu quân": "hoa", "phá toái": "hoa",
+  "tướng quân": "hoa",
+
+  // === PHỤ TINH HÀNH THỔ ===
+  "lộc tồn": "tho", "tả phù": "tho", "quốc ấn": "tho", "phong cáo": "tho",
+  "phúc đức": "tho", "long đức": "tho", "thiên thọ": "tho", "bệnh phù": "tho",
+  "cô thần": "tho", "quả tú": "tho"
+};
+
+function getClassNguHanh(tenSao) {
+  if (!tenSao) return "hanh-thuy";
+  // Bỏ "L.", bỏ "(V)/(M)/(H)/(Đ)", đưa về chữ thường
+  const clean = tenSao
+    .replace(/^L\.\s*/i, "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim()
+    .toLowerCase();
+  const hanh = SAO_NGU_HANH[clean] || "thuy";
+  return `hanh-${hanh}`;
+}
+    
 </script>
 </body>
 </html>
