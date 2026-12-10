@@ -2183,43 +2183,53 @@ a.hl-link:hover {
 
 <style>
 /* =========================================
-   1. BỐ CỤC 3 CỘT & THANH CUỘN 2 BÊN
+   1. BỐ CỤC 3 CỘT BẰNG NHAU TUYỆT ĐỐI & SCROLL FULL
    ========================================= */
 .bazi-layout-wrapper {
-    display: flex;
-    align-items: stretch; /* Ép 3 cột cao bằng nhau tự động */
-    justify-content: center;
+    display: flex !important;
+    align-items: stretch !important; /* Ép 2 cột bên cao bằng đúng Form ở giữa */
+    justify-content: center !important;
     max-width: 1400px;
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
 }
 
-/* Cột trái (Quan tâm) và Cột phải (Lịch sử) đối xứng 280px */
 .favorite-col,
 .history-col {
-    flex: 0 0 280px;
-    width: 280px;
-    display: flex;
-    flex-direction: column;
+    flex: 0 0 280px !important;
+    width: 280px !important;
+    position: relative !important; /* Làm mốc cho .history-card bám theo */
 }
 
-/* Khung card tự giãn cao bằng Form, khóa trần để bật thanh cuộn */
 .history-card {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    max-height: 540px; /* Khóa trần chiều cao tránh kéo dãn form */
+    position: absolute !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: hidden !important;
 }
 
-/* Vùng danh sách cuộn mượt */
+/* Vùng danh sách giãn hết phần trống và cuộn tới tận phần tử cuối */
 .history-list-scroll {
-    flex: 1;
-    min-height: 0;      /* Bắt buộc trong flex-column để kích hoạt scroll */
-    overflow-y: auto;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important; /* Gỡ bỏ giới hạn chiều cao cũ gây mất tên */
+    overflow-y: auto !important;
     padding-right: 4px;
+    padding-bottom: 12px; /* Chừa chút đệm đáy để mục cuối hiện rõ hoàn toàn */
+}
+
+/* Chống bóp méo từng dòng lá số khi danh sách quá dài */
+.history-item {
+    flex-shrink: 0 !important;
 }
 
 /* =========================================
@@ -2367,34 +2377,36 @@ a.hl-link:hover {
    ========================================= */
 @media (max-width: 992px) {
     .bazi-layout-wrapper {
-        flex-direction: column;
+        flex-direction: column !important;
         padding: 0 12px;
     }
 
     .form-card {
         order: 1;
-        flex: none;
-        margin: 0; /* Bỏ margin 2 bên để không bị tràn ngang */
+        flex: none !important;
+        margin: 0 !important;
         padding: 24px 16px;
     }
 
     .favorite-col {
         order: 2;
-        flex: none;
-        width: 100%;
+        flex: none !important;
+        width: 100% !important;
         margin-top: 16px;
     }
 
     .history-col {
         order: 3;
-        flex: none;
-        width: 100%;
+        flex: none !important;
+        width: 100% !important;
         margin-top: 16px;
     }
 
+    /* Trên mobile trả lại position bình thường để xếp dọc */
     .history-card {
-        height: auto;
-        max-height: 300px;
+        position: static !important;
+        height: auto !important;
+        max-height: 320px !important;
     }
 
     .home-seo-content {
