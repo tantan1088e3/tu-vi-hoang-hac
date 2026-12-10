@@ -2180,6 +2180,115 @@ a.hl-link:hover {
 }
 
 </style>
+
+<style>
+/* Khu vực nội dung SEO & Kiến thức dưới form */
+.home-seo-content {
+    max-width: 1100px;
+    margin: 32px auto 24px;
+    padding: 0 16px;
+}
+
+.intro-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    line-height: 1.65;
+    color: #374151;
+}
+
+.intro-box h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #111827;
+}
+
+.intro-box p {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+}
+
+.intro-box .intro-note {
+    margin-bottom: 0;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border-left: 3px solid #2e7d32;
+    border-radius: 4px;
+    font-size: 13.5px;
+}
+
+/* Danh sách bài viết */
+.knowledge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.knowledge-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #111827;
+}
+
+.view-all-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e7d32;
+    text-decoration: none;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.article-card {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.article-card:hover {
+    border-color: #2e7d32;
+    transform: translateY(-2px);
+}
+
+.article-card h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #111827;
+}
+
+.article-card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+/* Responsive trên mobile */
+@media (max-width: 768px) {
+    .home-seo-content {
+        margin-top: 24px;
+        padding: 0 10px;
+    }
+    .article-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+    
+</style>
 </head>
 <body>
 <!-- Màn hình Loading ẩn -->
@@ -2204,12 +2313,12 @@ a.hl-link:hover {
 <div class="container">
 
     <div id="section-tools" class="tool-section active">
-        <div class="bazi-layout-wrapper">
-            <!-- CỘT 1: KHU VỰC TRỐNG BÊN TRÁI -->
-            <div class="empty-col"></div>
-                
-            <!-- KHUNG 1A: FORM NHẬP THÔNG TIN -->
-            <div class="form-card" id="bazi-form-container">
+    <div class="bazi-layout-wrapper">
+        <!-- CỘT 1: KHU VỰC TRỐNG BÊN TRÁI -->
+        <div class="empty-col"></div>
+
+        <!-- KHUNG 1A: FORM NHẬP THÔNG TIN -->
+        <div class="form-card" id="bazi-form-container">
             <h2>LẬP LÁ SỐ TỬ VI & TỨ TRỤ</h2>
             <p class="subtitle">Nhập thông tin ngày giờ sinh dương lịch để thiết lập lá số</p>
             <!-- NÚT GẠT CHỌN MÔN NGAY TRONG FORM -->
@@ -2228,7 +2337,7 @@ a.hl-link:hover {
                     <label for="name">Họ và tên đương số</label>
                     <input type="text" class="form-control" id="name" placeholder="Ví dụ: Nguyễn Văn A">
                 </div>
-                
+
                 <div class="row-group">
                     <div class="form-group col-third">
                         <label for="birth_day">Ngày</label>
@@ -2243,7 +2352,7 @@ a.hl-link:hover {
                         <select class="form-control" id="birth_year" required></select>
                     </div>
                 </div>
-        
+
                 <div class="row-group">
                     <div class="form-group col-third">
                         <label for="birth_hour">Giờ</label>
@@ -2264,17 +2373,17 @@ a.hl-link:hover {
                 <button type="submit" class="btn-submit" style="margin-top: 18px;">BẤM ĐỂ LẬP LÁ SỐ</button>
             </form>
         </div>
-    
-            <!-- CỘT 3: KHU VỰC LỊCH SỬ BÊN PHẢI -->
-            <div class="history-col">
-               <div class="history-card" id="bazi-history-container">
+
+        <!-- CỘT 3: KHU VỰC LỊCH SỬ BÊN PHẢI -->
+        <div class="history-col">
+            <div class="history-card" id="bazi-history-container">
                 <h3 class="history-title">Lịch Sử Lá Số</h3>
-                
+
                 <!-- Ô tìm kiếm -->
                 <div class="search-box">
                     <input type="text" id="searchHistory" placeholder="🔍 Tìm tên đương số..." onkeyup="filterHistory()">
                 </div>
-                
+
                 <!-- Vùng chứa danh sách (Sẽ cuộn nếu quá dài) -->
                 <div id="historyList" class="history-list-scroll">
                     <!-- Javascript sẽ tự động nhét các lá số vào đây -->
@@ -2282,6 +2391,63 @@ a.hl-link:hover {
             </div>
         </div>
     </div>
+
+    <!-- PHẦN BỔ SUNG: NỘI DUNG TĨNH & KIẾN THỨC (PHỤC VỤ SEO + ADSENSE) -->
+    <section class="home-seo-content">
+        <!-- Khối 1: Giới thiệu công cụ -->
+        <div class="intro-box">
+            <h3>Công cụ Lập Lá Số Tử Vi & Tứ Trụ Chuyên Sâu</h3>
+            <p>
+                Hệ thống <strong>Tử Vi Hoàng Hạc</strong> hỗ trợ thiết lập nhanh và chính xác lá số <strong>Tứ Trụ (Bát Tự)</strong> cùng <strong>Tử Vi Đẩu Số</strong> dựa trên ngày giờ sinh dương lịch. Khác với các công cụ luận giải tự động chung chung, trang tập trung cung cấp đầy đủ dữ liệu nền tảng chuẩn xác nhất cho người nghiên cứu và tự học mệnh lý.
+            </p>
+            <p>
+                Với <strong>Lá Số Tứ Trụ</strong>, hệ thống tự động tính toán chi tiết Thiên Can hợp hóa, Địa Chi xung – hình – hợp – phá, phân tích mức độ vượng suy của Nhật chủ và hỗ trợ xác định Dụng thần, Hỷ thần. Với <strong>Lá Số Tử Vi</strong>, công cụ an đủ 12 cung, chính tinh, phụ tinh, vòng Tràng Sinh, Tuần – Triệt và các sao Lưu niên theo từng năm xem hạn.
+            </p>
+            <p class="intro-note">
+                <strong>Lưu ý khi nhập liệu:</strong> Nên nhập đúng giờ, phút sinh theo đồng hồ dương lịch. Nếu sinh vào khung giờ giao thời (từ 23h00 đến 00h59), hệ thống sẽ tự động đối chiếu quy tắc giờ Tý sớm/muộn để lập trụ ngày chính xác.
+            </p>
+        </div>
+
+        <!-- Khối 2: Danh sách bài viết kiến thức trỏ sang trang con -->
+        <div class="knowledge-box">
+            <div class="knowledge-header">
+                <h3>Kiến Thức Tử Vi & Tứ Trụ Nền Tảng</h3>
+                <a href="/kien-thuc" class="view-all-link">Xem tất cả →</a>
+            </div>
+
+            <div class="article-grid">
+                <a href="/kien-thuc/xung-hinh-hop-pha-tu-tru" class="article-card">
+                    <h4>Xung, Hình, Hợp, Phá trong Tứ Trụ là gì?</h4>
+                    <p>Tổng hợp quy tắc tương tác giữa 12 Địa Chi và cách nhận diện tác động thực tế trên lá số Bát Tự.</p>
+                </a>
+
+                <a href="/kien-thuc/thien-can-hop-hoa" class="article-card">
+                    <h4>Thiên Can Hợp Hóa & Điều kiện hóa khí</h4>
+                    <p>Phân biệt 5 cặp Thiên Can ngũ hợp, khi nào hợp mà không hóa và cách xem lực tương tác.</p>
+                </a>
+
+                <a href="/kien-thuc/cach-xem-vuong-suy-dung-than" class="article-card">
+                    <h4>Cách xác định Vượng Suy và Dụng Thần Bát Tự</h4>
+                    <p>Hướng dẫn từng bước đánh giá Đắc lệnh, Đắc địa, Đắc thế để tìm ra Dụng thần cân bằng ngũ hành.</p>
+                </a>
+
+                <a href="/kien-thuc/cach-doc-la-so-tu-vi-co-ban" class="article-card">
+                    <h4>Hướng dẫn đọc Lá Số Tử Vi cho người mới</h4>
+                    <p>Cách xem cục diện 12 cung, phân biệt Chính tinh miếu vượng hãm địa và tam phương tứ chính.</p>
+                </a>
+
+                <a href="/kien-thuc/y-nghia-tuan-triet-trong-tu-vi" class="article-card">
+                    <h4>Ý nghĩa Tuần Không và Triệt Lộ trên lá số</h4>
+                    <p>So sánh sự khác nhau giữa Tuần và Triệt, tác động khi đóng tại cung Mệnh, Thân và Tài Bạch.</p>
+                </a>
+
+                <a href="/kien-thuc/quy-tac-gio-ty-som-muon" class="article-card">
+                    <h4>Quy tắc tính giờ Tý (23h - 1h) khi lập lá số</h4>
+                    <p>Giải đáp thắc mắc phổ biến về việc chuyển ngày lúc 23h hay 0h trong Tử Vi và Tứ Trụ.</p>
+                </a>
+            </div>
+        </div>
+    </section>
 </div>
         
         <!-- KHUNG 1B: KẾT QUẢ LÁ SỐ & LUẬN GIẢI (3 CỘT) -->
