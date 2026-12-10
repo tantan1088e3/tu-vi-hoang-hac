@@ -2167,31 +2167,41 @@ a.hl-link:hover {
     min-width: 0 !important;
   }
 
-  /* Tiêu đề cung: hiện đủ Can Chi + Tên Cung + nhãn THÂN + Đại Vận */
   #view-tuvi-wrapper .tv-head {
-    gap: 1px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
     align-items: center !important;
-    margin-bottom: 1px !important;
-    letter-spacing: -0.4px !important;
+    row-gap: 1px !important;
+    margin-bottom: 2px !important;
   }
   #view-tuvi-wrapper .tv-canchi {
-    font-size: 8px !important;
+    order: 1;
+    font-size: 8.5px !important;
+    white-space: nowrap;
+  }
+  #view-tuvi-wrapper .tv-daivan {
+    order: 2;
+    font-size: 9px !important;
     white-space: nowrap;
   }
   #view-tuvi-wrapper .tv-ten-cung {
-    font-size: 9px !important;
-    white-space: nowrap;
+    order: 3;
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 11px !important;      /* To rõ hơn hẳn */
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 2px !important;
+    gap: 3px !important;
   }
   #view-tuvi-wrapper .tv-head span[class*="than"],
   #view-tuvi-wrapper .tv-ten-cung span {
-    font-size: 7px !important;
-    padding: 0 2px !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0 !important;
+    font-size: 8px !important;
+    padding: 0 3px !important;
   }
+    
   #view-tuvi-wrapper .tv-daivan {
     font-size: 8.5px !important;
     white-space: nowrap;
