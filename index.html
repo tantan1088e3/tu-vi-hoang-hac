@@ -2168,58 +2168,53 @@ a.hl-link:hover {
   }
 
   /* Tiêu đề cung */
+  /* 1. Ép gọn dòng tiêu đề để hiện đủ Can Chi + Tên Cung + nhãn THÂN + Đại Vận */
   #view-tuvi-wrapper .tv-head {
-    gap: 2px !important;
+    gap: 1px !important;
     align-items: center !important;
     margin-bottom: 1px !important;
+    letter-spacing: -0.4px !important;
   }
   #view-tuvi-wrapper .tv-canchi {
-    font-size: 9px !important;
-    letter-spacing: -0.3px;
+    font-size: 8.5px !important;
     white-space: nowrap;
   }
   #view-tuvi-wrapper .tv-ten-cung {
-    font-size: 10px !important;
-    letter-spacing: -0.3px;
-    white-space: nowrap;
-  }
-  #view-tuvi-wrapper .tv-daivan {
     font-size: 9.5px !important;
     white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+  /* Thu nhỏ riêng nhãn THÂN (đỏ) để không đẩy số Đại Vận ra ngoài */
+  #view-tuvi-wrapper .tv-head span[class*="than"],
+  #view-tuvi-wrapper .tv-ten-cung span {
+    font-size: 7.5px !important;
+    padding: 0 2px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+  }
+  #view-tuvi-wrapper .tv-daivan {
+    font-size: 9px !important;
+    white-space: nowrap;
   }
 
-  /* Chính tinh gọn dòng hơn */
+  /* 2. Tăng cỡ chữ Chính tinh & Phụ tinh lên thêm 1 nấc (giữ line-height gọn để không tràn màn hình) */
   #view-tuvi-wrapper .tv-ct-item {
-    font-size: 13.5px !important;
+    font-size: 14.5px !important;
     line-height: 1.15 !important;
   }
-
-  /* Phụ tinh 1 cột dọc, co giãn dòng vừa mắt để không tràn màn hình */
   #view-tuvi-wrapper .tv-phutinh {
     display: flex !important;
     flex-direction: column !important;
     gap: 0 !important;
-    font-size: 11px !important;
-    line-height: 1.18 !important;
-    letter-spacing: -0.2px !important;
+    font-size: 12px !important;      /* Tăng từ 11px lên 12px */
+    line-height: 1.16 !important;
+    letter-spacing: -0.25px !important;
     margin-top: 2px !important;
   }
-  #view-tuvi-wrapper .tv-phutinh > div {
-    width: 100% !important;
-    text-align: left !important;
-  }
-  /* Đường kẻ ngang mảnh phân tách Sao đẹp (trên) và Sao xấu (dưới) */
-  #view-tuvi-wrapper .tv-phutinh > div:nth-child(2):not(:empty) {
-    margin-top: 3px !important;
-    padding-top: 3px !important;
-    border-top: 1px dashed rgba(15, 76, 58, 0.28) !important;
-  }
-  #view-tuvi-wrapper .tv-phutinh div,
-  #view-tuvi-wrapper .tv-phutinh span {
-    white-space: nowrap !important;
-  }
   #view-tuvi-wrapper .tv-tuhoa-badge {
-    font-size: 10px !important;
+    font-size: 10.5px !important;
     padding: 0 2px !important;
     line-height: 1.1 !important;
   }
