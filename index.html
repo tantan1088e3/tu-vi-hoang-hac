@@ -6542,23 +6542,25 @@ function filterFavorites() {
 
 // Mở lá số khi bấm vào mục bên cột Quan Tâm
 function loadFavoriteChart(favId) {
-    // Nếu lá số vẫn còn trong ChartStorage thì gọi luôn hàm loadSavedChart sẵn có
     if (ChartStorage.getAll().some(c => c.id === favId)) {
         loadSavedChart(favId);
         return;
     }
-    // Nếu đã xóa bên Lịch sử hoặc lưu từ checkbox thì điền lại form và submit
     const item = getFavorites().find(f => f.id === favId);
     if (!item) return;
 
+    // Ưu tiên lấy trong request_payload (nếu ghim từ Lịch sử), không có thì lấy trực tiếp (nếu lưu từ Checkbox)
+    const p = item.request_payload || item;
+
     document.getElementById('name').value = item.name === 'Vô Danh Khách' ? '' : item.name;
-    document.getElementById('birth_day').value = item.day;
-    document.getElementById('birth_month').value = item.month;
-    document.getElementById('birth_year').value = item.year;
-    document.getElementById('birth_hour').value = item.hour;
-    document.getElementById('birth_minute').value = item.minute;
-    document.getElementById('gender').value = item.gender === 1 ? 'Nam' : 'Nu';
-    document.getElementById('bazi-form').dispatchEvent(new Event('submit'));
+    document.getElementById('birth_day').value = p.day;
+    document.getElementById('birth_month').value = p.month;
+    document.getElementById('birth_year').value = p.year;
+    document.getElementById('birth_hour').value = p.hour;
+    document.getElementById('birth_minute').value = p.minute;
+    document.getElementById('gender').value = (p.gender === 1 || p.gender === 'Nam') ? 'Nam' : 'Nu';
+
+    document.getElementById('bazi-form').dispatchEvent(new Event('submit', { cancelable: true }));
 }
 
 // Gọi render lần đầu khi load trang
