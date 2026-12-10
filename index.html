@@ -2148,66 +2148,75 @@ a.hl-link:hover {
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
+  /* Thu khung gốc xuống 480px để hệ số scale tăng lên ~0.8 (chữ nét & to hẳn) */
   #view-tuvi-wrapper .tv-laso-box {
-    width: 600px !important;
-    min-width: 600px !important;
-    max-width: 600px !important;
+    width: 480px !important;
+    min-width: 480px !important;
+    max-width: 480px !important;
     margin: 0 !important;
     box-sizing: border-box !important;
     transform-origin: top left !important;
   }
 
-  /* Kéo dài chiều cao từng cung & chặn tuyệt đối tràn chữ sang cung khác */
+  /* Cho phép các hàng tự giãn dài theo chiều dọc */
   #view-tuvi-wrapper .tv-grid {
-    grid-template-rows: repeat(4, minmax(240px, auto)) !important;
+    grid-template-rows: repeat(4, minmax(220px, auto)) !important;
   }
   #view-tuvi-wrapper .tv-cung {
-    padding: 4px 2px !important; /* Nới thêm 4px chiều ngang cho 2 cột phụ tinh */
+    padding: 5px 4px !important;
     overflow: hidden !important;
     min-width: 0 !important;
   }
 
-  /* Thu gọn dòng tiêu đề cung để đủ chỗ cho Can Chi + Tên Cung + Đại Vận */
+  /* Tiêu đề cung gọn gàng trong 120px */
   #view-tuvi-wrapper .tv-head {
     gap: 2px !important;
     align-items: center !important;
   }
   #view-tuvi-wrapper .tv-canchi {
-    font-size: 9.5px !important;
+    font-size: 9px !important;
     letter-spacing: -0.3px;
     white-space: nowrap;
   }
   #view-tuvi-wrapper .tv-ten-cung {
-    font-size: 10.5px !important;
+    font-size: 10px !important;
     letter-spacing: -0.3px;
     white-space: nowrap;
   }
   #view-tuvi-wrapper .tv-daivan {
-    font-size: 10px !important;
+    font-size: 9.5px !important;
     white-space: nowrap;
   }
 
-  /* Giữ nguyên Chính tinh & Phụ tinh to rõ */
+  /* Phóng to Chính tinh */
   #view-tuvi-wrapper .tv-ct-item {
-    font-size: 15px !important;
+    font-size: 15.5px !important;
     line-height: 1.3 !important;
   }
-  #view-tuvi-wrapper .tv-phutinh {
-    font-size: 10px !important;      /* Hạ từ 12px xuống 10px để vừa 1 dòng */
-    line-height: 1.38 !important;
-    gap: 1px !important;
-    letter-spacing: -0.35px !important;
-  }
 
+  /* Gộp Phụ tinh thành 1 cột dọc -> đủ chỗ cho chữ TO 13px không xuống dòng */
+  #view-tuvi-wrapper .tv-phutinh {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.2px !important;
+  }
+  #view-tuvi-wrapper .tv-phutinh > div {
+    width: 100% !important;
+    text-align: left !important;
+  }
   #view-tuvi-wrapper .tv-phutinh div,
   #view-tuvi-wrapper .tv-phutinh span {
-    white-space: nowrap !important;  /* Ép tuyệt đối không xuống dòng */
+    white-space: nowrap !important;
   }
-    
   #view-tuvi-wrapper .tv-tuhoa-badge {
-    font-size: 10.5px !important;
-    padding: 0 2px !important;
+    font-size: 11.5px !important;
+    padding: 0 3px !important;
   }
+
+  /* Chân cung */
   #view-tuvi-wrapper .tv-foot {
     font-size: 9.5px !important;
     letter-spacing: -0.2px;
@@ -2221,8 +2230,8 @@ a.hl-link:hover {
   #view-tuvi-wrapper .tv-tb-title p { font-size: 13px !important; }
   #view-tuvi-wrapper .tv-tb-rows {
     grid-template-columns: 1fr !important;
-    gap: 5px !important;
-    font-size: 13px !important;
+    gap: 6px !important;
+    font-size: 13.5px !important;
   }
   #view-tuvi-wrapper .tv-tb-note { font-size: 11.5px !important; }
 }
