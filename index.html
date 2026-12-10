@@ -2421,6 +2421,19 @@ a.hl-link:hover {
         gap: 12px;
     }
 }
+
+.history-item {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.hi-info {
+    flex: 1;
+    min-width: 0; /* Cho phép chữ tự xuống dòng/co gọn mà không bị nút bên phải đè */
+    overflow: hidden;
+}
 </style>
 </head>
 <body>
@@ -4351,7 +4364,7 @@ function renderHistoryList(searchTerm = "") {
                     <span class="hi-meta">(${chart.gender === 1 ? 'Nam' : 'Nữ'}) - ${chart.dob_string}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
-                    <button type="button" class="btn-star-fav ${isFav ? 'active' : ''}" title="${isFav ? 'Bỏ quan tâm' : 'Thêm vào Quan tâm'}" onclick="event.stopPropagation(); toggleFavoriteById('${chart.id}')">${isFav ? '★' : '☆'}</button>
+                    <button type="button" class="btn-star-fav ${isFav ? 'active' : ''}" title="${isFav ? 'Bỏ quan tâm' : 'Thêm vào Quan tâm'}" onclick="event.stopPropagation(); toggleFavoriteById('${chart.id}', this)">${isFav ? '★' : '☆'}</button>
                     <button type="button" class="btn-delete-hi" title="Xóa lá số" onclick="event.stopPropagation(); deleteSavedChart('${chart.id}')">×</button>
                 </div>
             </div>
@@ -6161,23 +6174,31 @@ function saveFavorites(list) {
     localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
 }
 
-// Bấm ngôi sao ở cột Lịch Sử để ghim / bỏ ghim
-function toggleFavoriteById(chartId) {
+function toggleFavoriteById(chartId, btnEl) {
     const chart = ChartStorage.getAll().find(c => c.id === chartId);
     if (!chart) return;
 
     const list = getFavorites();
     const existIdx = list.findIndex(f => f.id === chart.id || (f.name === chart.name && f.dob_string === chart.dob_string));
 
+    let isNowFav = false;
     if (existIdx !== -1) {
-        list.splice(existIdx, 1); // Đã có thì bỏ ghim
+        list.splice(existIdx, 1);
+        isNowFav = false;
     } else {
-        list.unshift(chart); // Chưa có thì ghim lên đầu
+        list.unshift(chart);
+        isNowFav = true;
     }
 
     saveFavorites(list);
     renderFavoriteList(document.getElementById('searchFavorite')?.value || "");
-    renderHistoryList(document.getElementById('searchHistory')?.value || "");
+
+    // Chỉ đổi đúng nút ngôi sao vừa bấm, giữ nguyên cột Lịch sử
+    if (btnEl) {
+        btnEl.textContent = isNowFav ? '★' : '☆';
+        btnEl.classList.toggle('active', isNowFav);
+        btnEl.title = isNowFav ? 'Bỏ quan tâm' : 'Thêm vào Quan tâm';
+    }
 }
 
 // Thêm trực tiếp từ Checkbox trong Form
