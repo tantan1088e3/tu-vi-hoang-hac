@@ -750,7 +750,7 @@
     width: 100%;
 }
 
-.empty-col {
+.favorite-col {
     flex: 1; /* Chiếm 1 phần không gian linh hoạt */
 }
 
@@ -1109,7 +1109,7 @@
         flex-direction: column;
         align-items: center;
     }
-    .empty-col { display: none; }
+    .favorite-col { display: none; }
     .form-card { flex: auto; max-width: 100%; margin: 0 0 20px 0; }
     .history-col { justify-content: center; width: 100%; max-width: 100%; }
     .history-card { max-width: 100%; }
@@ -3423,7 +3423,7 @@ function filterKienThuc(cat, btn) {
     }
 
     // 4. HIỆN LẠI CỘT TRỐNG BÊN TRÁI
-    const emptyCol = document.querySelector('.empty-col');
+    const emptyCol = document.querySelector('.favorite-col');
     if (emptyCol) {
         emptyCol.style.display = '';
     }
@@ -3552,7 +3552,7 @@ async function submitTuViDirectly() {
     document.getElementById("bazi-history-container").style.display = "none";
     const historyCol = document.querySelector(".history-col");
     if (historyCol) historyCol.style.display = "none";
-    const emptyCol = document.querySelector(".empty-col");
+    const emptyCol = document.querySelector(".favorite-col");
     if (emptyCol) emptyCol.style.display = "none";
 
     document.getElementById("bazi-result-container").style.display = "block";
@@ -3749,7 +3749,7 @@ async function lapLaSoTuViTuForm(forceReload = false) {
             const historyCol = document.querySelector('.history-col');
             if (historyCol) historyCol.style.display = 'none';
             
-            const emptyCol = document.querySelector('.empty-col');
+            const emptyCol = document.querySelector('.favorite-col');
             if (emptyCol) emptyCol.style.display = 'none';
 
             // Truyền thêm cauHoi và notifyEmail xuống renderBaziResult
