@@ -2184,7 +2184,7 @@ a.hl-link:hover {
 <style>
 /* Khu vực nội dung SEO & Kiến thức dưới form */
 .home-seo-content {
-    max-width: 1100px;
+    max-width: 800px;
     margin: 32px auto 24px;
     padding: 0 16px;
 }
@@ -2393,7 +2393,7 @@ a.hl-link:hover {
     </div>
 
     <!-- PHẦN BỔ SUNG: NỘI DUNG TĨNH & KIẾN THỨC (PHỤC VỤ SEO + ADSENSE) -->
-    <section class="home-seo-content">
+    <section class="home-seo-content" id="home-seo-content">
         <!-- Khối 1: Giới thiệu công cụ -->
         <div class="intro-box">
             <h3>Công cụ Lập Lá Số Tử Vi & Tứ Trụ Chuyên Sâu</h3>
@@ -3099,6 +3099,9 @@ function filterKienThuc(cat, btn) {
     if (emptyCol) {
         emptyCol.style.display = '';
     }
+
+    const seoContent = document.getElementById('home-seo-content');
+    if (seoContent) seoContent.style.display = 'block';
 }
 
     function scrollToAnalysis() {
@@ -3166,6 +3169,8 @@ function setFormMode(mode) {
 
 // Hàm thay thế cho onsubmit của #bazi-form
 async function handleUnifiedSubmit(event) {
+    const seoContent = document.getElementById('home-seo-content');
+    if (seoContent) seoContent.style.display = 'none';
     event.preventDefault();
     if (_formMode === "tuvi") {
         await submitTuViDirectly();
@@ -3174,6 +3179,7 @@ async function handleUnifiedSubmit(event) {
         switchResultMode("tutru", true);
         await handleBaziSubmit(event);
     }
+    
 }
 
 // Chạy khi bấm "BẤM ĐỂ LẬP LÁ SỐ" ở chế độ Tử Vi
