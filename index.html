@@ -2134,7 +2134,7 @@ a.hl-link:hover {
 .hh-force-hide { display: none !important; }
 
 @media (min-width: 769px) {
-  /* Ép căn giữa đối xứng sang 2 bên, triệt tiêu lỗi lệch phải khi khung cha hẹp hơn */
+  /* Căn giữa đối xứng sang 2 bên, triệt tiêu lỗi lệch phải */
   #view-tuvi-wrapper {
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -2160,14 +2160,15 @@ a.hl-link:hover {
     box-sizing: border-box !important;
   }
 
-  /* Khóa 4 cột đều nhau */
+  /* Khóa 4 cột đều nhau và co gọn chiều cao 4 hàng vừa 1 màn hình */
   #view-tuvi-wrapper .tv-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(4, minmax(150px, auto)) !important;
   }
   #view-tuvi-wrapper .tv-cung {
     min-width: 0 !important;
     overflow: hidden !important;
-    padding: 6px 5px !important;
+    padding: 4px 5px !important;
   }
 
   /* Tiêu đề cung to rõ */
@@ -2180,18 +2181,19 @@ a.hl-link:hover {
     font-weight: 700 !important;
   }
 
-  /* Chính tinh nổi bật */
+  /* Chính tinh nổi bật, gọn dòng */
   #view-tuvi-wrapper .tv-ct-item {
     font-size: 17.5px !important;
-    line-height: 1.3 !important;
+    line-height: 1.2 !important;
   }
 
-  /* Phụ tinh to 13.5px, vừa khít 2 cột trong ô 205px */
+  /* Phụ tinh to 13.5px, co line-height để vừa 1 màn hình */
   #view-tuvi-wrapper .tv-phutinh {
     font-size: 13.5px !important;
-    line-height: 1.4 !important;
+    line-height: 1.24 !important;
     letter-spacing: -0.35px !important;
     gap: 2px !important;
+    margin-top: 2px !important;
   }
   #view-tuvi-wrapper .tv-phutinh > div {
     min-width: 0 !important;
@@ -2208,12 +2210,20 @@ a.hl-link:hover {
   /* Chân cung */
   #view-tuvi-wrapper .tv-foot {
     font-size: 11.5px !important;
+    padding-top: 2px !important;
+    margin-top: 2px !important;
   }
 
-  /* Thiên Bàn ở giữa */
+  /* Thiên Bàn ở giữa gọn gàng */
+  #view-tuvi-wrapper .tv-thienban {
+    padding: 8px 10px !important;
+  }
   #view-tuvi-wrapper .tv-tb-title h3 { font-size: 22px !important; }
   #view-tuvi-wrapper .tv-tb-title p { font-size: 14.5px !important; }
-  #view-tuvi-wrapper .tv-tb-rows { font-size: 14.5px !important; line-height: 1.55 !important; }
+  #view-tuvi-wrapper .tv-tb-rows {
+    font-size: 14.5px !important;
+    line-height: 1.38 !important;
+  }
   #view-tuvi-wrapper .tv-tb-note { font-size: 12.5px !important; }
 }
     
