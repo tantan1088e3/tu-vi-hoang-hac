@@ -802,9 +802,11 @@
 }
 
 .history-list-scroll {
-    overflow-y: auto;
-    flex-grow: 1;
-    padding-right: 5px;
+    display: block !important; /* Bắt buộc dùng block để cuộn đủ 100% phần tử */
+    overflow-y: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding-bottom: 20px;
 }
 
 /* Sửa lỗi nút Xóa (x) bị rớt dòng */
