@@ -6559,12 +6559,12 @@ function fitTuViChartToMobile() {
     const scale = Math.min(1, availW / baseW);
 
     box.style.transform = `scale(${scale})`;
-    // Bù lại đúng phần chiều cao bị thừa sau khi scale để xóa khoảng trắng bên dưới
     const emptyGap = box.offsetHeight * (1 - scale);
-    box.style.marginBottom = `-${Math.round(emptyGap)}px`;
+    // Dùng setProperty với "important" để đè được margin: 0 !important trong CSS
+    box.style.setProperty("margin-bottom", `-${Math.round(emptyGap) - 8}px`, "important");
   } else {
     box.style.transform = "";
-    box.style.marginBottom = "";
+    box.style.removeProperty("margin-bottom");
   }
 }
 
