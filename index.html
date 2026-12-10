@@ -2555,21 +2555,20 @@ a.hl-link:hover {
     border-color: #1e4d2b !important;
 }
 
-/* Làm nổi khối từng ô lá số để không bị chìm */
 .history-card .history-item {
-    background: #f4f8f5 !important;
-    border: 1px solid #c9d8ce !important;
-    border-left: 3px solid #1e4d2b !important;
-    border-radius: 6px !important;
-    box-shadow: 0 2px 5px rgba(30, 77, 43, 0.06) !important;
-    transition: all 0.2s ease;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px dashed #d8e2dc !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 2px !important;
+    padding: 10px 6px !important;
+    transition: background 0.2s ease;
 }
 
 .history-card .history-item:hover {
-    background: #eaf2ec !important;
-    border-color: #1e4d2b !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(30, 77, 43, 0.12) !important;
+    background: #f4f8f5 !important;
+    border-radius: 6px !important;
 }
 
 /* Làm đậm tên đương số để tách bạch với ngày giờ sinh */
