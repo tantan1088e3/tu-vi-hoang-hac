@@ -2287,6 +2287,91 @@ a.hl-link:hover {
         gap: 12px;
     }
 }
+
+/* Cột trái đối xứng cột phải */
+.favorite-col {
+    width: 280px; /* Chỉnh lại cho bằng đúng width của .history-col hiện tại của bạn */
+    flex-shrink: 0;
+}
+
+/* Ô checkbox trong form */
+.favorite-checkbox-wrap {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.favorite-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #374151;
+    cursor: pointer;
+    user-select: none;
+}
+
+.favorite-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #1b4d2e; /* Xanh rêu đồng bộ nút submit */
+    cursor: pointer;
+}
+
+/* Nút ngôi sao ghim lá số bên cột Lịch sử */
+.btn-star-fav {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #9ca3af;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.btn-star-fav:hover,
+.btn-star-fav.active {
+    color: #d97706; /* Vàng hổ phách */
+    transform: scale(1.15);
+}
+
+/* Căn thẳng hàng khối SEO với Form ở giữa */
+.home-seo-content {
+    max-width: 740px; /* Bằng chiều rộng của .form-card */
+    margin: 28px auto 24px;
+    padding: 0 12px;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cột cho gọn với chiều rộng 740px */
+    gap: 14px;
+}
+
+/* Mobile: Đẩy Form lên trên cùng, 2 cột danh sách xuống dưới */
+@media (max-width: 992px) {
+    .bazi-layout-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+    .form-card {
+        order: 1;
+    }
+    .favorite-col {
+        order: 2;
+        width: 100%;
+        margin-top: 16px;
+    }
+    .history-col {
+        order: 3;
+        width: 100%;
+        margin-top: 16px;
+    }
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+}
     
 </style>
 </head>
@@ -2314,14 +2399,30 @@ a.hl-link:hover {
 
     <div id="section-tools" class="tool-section active">
     <div class="bazi-layout-wrapper">
-        <!-- CỘT 1: KHU VỰC TRỐNG BÊN TRÁI -->
-        <div class="empty-col"></div>
+        
+        <!-- CỘT 1 (TRÁI): LÁ SỐ QUAN TÂM -->
+        <div class="favorite-col">
+            <div class="history-card" id="bazi-favorite-container">
+                <h3 class="history-title">★ Lá Số Quan Tâm</h3>
+                
+                <!-- Ô tìm kiếm lá số quan tâm -->
+                <div class="search-box">
+                    <input type="text" id="searchFavorite" placeholder="🔍 Tìm lá số đã lưu..." onkeyup="filterFavorites()">
+                </div>
+                
+                <!-- Danh sách lá số quan tâm -->
+                <div id="favoriteList" class="history-list-scroll">
+                    <!-- JS sẽ tự động render vào đây -->
+                </div>
+            </div>
+        </div>
 
-        <!-- KHUNG 1A: FORM NHẬP THÔNG TIN -->
+        <!-- CỘT 2 (GIỮA): FORM NHẬP THÔNG TIN -->
         <div class="form-card" id="bazi-form-container">
             <h2>LẬP LÁ SỐ TỬ VI & TỨ TRỤ</h2>
             <p class="subtitle">Nhập thông tin ngày giờ sinh dương lịch để thiết lập lá số</p>
-            <!-- NÚT GẠT CHỌN MÔN NGAY TRONG FORM -->
+            
+            <!-- NÚT GẠT CHỌN MÔN -->
             <div style="text-align: center; margin-bottom: 18px;">
                 <div class="mode-switch-group">
                     <button type="button" class="mode-btn active" id="form-mode-tutru" onclick="setFormMode('tutru')">
@@ -2332,6 +2433,7 @@ a.hl-link:hover {
                     </button>
                 </div>
             </div>
+
             <form id="bazi-form" onsubmit="handleUnifiedSubmit(event)">
                 <div class="form-group">
                     <label for="name">Họ và tên đương số</label>
@@ -2370,11 +2472,20 @@ a.hl-link:hover {
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="btn-submit" style="margin-top: 18px;">BẤM ĐỂ LẬP LÁ SỐ</button>
+
+                <!-- TÍCH CHỌN LƯU VÀO LÁ SỐ QUAN TÂM -->
+                <div class="favorite-checkbox-wrap">
+                    <label for="save_to_favorite" class="favorite-checkbox-label">
+                        <input type="checkbox" id="save_to_favorite">
+                        <span>Thêm vào <strong>Lá Số Quan Tâm</strong></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 12px;">BẤM ĐỂ LẬP LÁ SỐ</button>
             </form>
         </div>
 
-        <!-- CỘT 3: KHU VỰC LỊCH SỬ BÊN PHẢI -->
+        <!-- CỘT 3 (PHẢI): LỊCH SỬ LÁ SỐ -->
         <div class="history-col">
             <div class="history-card" id="bazi-history-container">
                 <h3 class="history-title">Lịch Sử Lá Số</h3>
@@ -2384,17 +2495,16 @@ a.hl-link:hover {
                     <input type="text" id="searchHistory" placeholder="🔍 Tìm tên đương số..." onkeyup="filterHistory()">
                 </div>
 
-                <!-- Vùng chứa danh sách (Sẽ cuộn nếu quá dài) -->
+                <!-- Danh sách lịch sử -->
                 <div id="historyList" class="history-list-scroll">
-                    <!-- Javascript sẽ tự động nhét các lá số vào đây -->
+                    <!-- JS sẽ tự động render vào đây -->
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- PHẦN BỔ SUNG: NỘI DUNG TĨNH & KIẾN THỨC (PHỤC VỤ SEO + ADSENSE) -->
+    <!-- PHẦN NỘI DUNG TĨNH & KIẾN THỨC (ẨN KHI SANG XEM LÁ SỐ) -->
     <section class="home-seo-content" id="home-seo-content">
-        <!-- Khối 1: Giới thiệu công cụ -->
         <div class="intro-box">
             <h3>Công cụ Lập Lá Số Tử Vi & Tứ Trụ Chuyên Sâu</h3>
             <p>
@@ -2408,7 +2518,6 @@ a.hl-link:hover {
             </p>
         </div>
 
-        <!-- Khối 2: Danh sách bài viết kiến thức trỏ sang trang con -->
         <div class="knowledge-box">
             <div class="knowledge-header">
                 <h3>Kiến Thức Tử Vi & Tứ Trụ Nền Tảng</h3>
@@ -3169,9 +3278,29 @@ function setFormMode(mode) {
 
 // Hàm thay thế cho onsubmit của #bazi-form
 async function handleUnifiedSubmit(event) {
+    event.preventDefault();
+
+    // 1. Ẩn khối nội dung SEO khi sang màn hình xem lá số
     const seoContent = document.getElementById('home-seo-content');
     if (seoContent) seoContent.style.display = 'none';
-    event.preventDefault();
+
+    // 2. Kiểm tra checkbox "Thêm vào Lá Số Quan Tâm"
+    const favCheckbox = document.getElementById('save_to_favorite');
+    if (favCheckbox && favCheckbox.checked) {
+        const chartData = {
+            name: document.getElementById('name').value.trim(),
+            day: document.getElementById('birth_day').value,
+            month: document.getElementById('birth_month').value,
+            year: document.getElementById('birth_year').value,
+            hour: document.getElementById('birth_hour').value,
+            minute: document.getElementById('birth_minute').value,
+            gender: document.getElementById('gender').value
+        };
+        addToFavorites(chartData);
+        favCheckbox.checked = false; // Bỏ tích sau khi đã lưu
+    }
+
+    // 3. Chạy logic lập lá số như cũ
     if (_formMode === "tuvi") {
         await submitTuViDirectly();
     } else {
@@ -3179,7 +3308,6 @@ async function handleUnifiedSubmit(event) {
         switchResultMode("tutru", true);
         await handleBaziSubmit(event);
     }
-    
 }
 
 // Chạy khi bấm "BẤM ĐỂ LẬP LÁ SỐ" ở chế độ Tử Vi
@@ -4142,7 +4270,6 @@ function removeVietnameseTones(str) {
               .replace(/đ/g, 'd').replace(/Đ/g, 'D');
 }
 
-// 2. CẬP NHẬT LẠI HÀM RENDER LỊCH SỬ
 function renderHistoryList(searchTerm = "") {
     const historyListDiv = document.getElementById('historyList');
     const charts = ChartStorage.getAll(); 
@@ -4152,14 +4279,10 @@ function renderHistoryList(searchTerm = "") {
         return;
     }
 
-    // Xử lý từ khóa tìm kiếm: Bỏ khoảng trắng 2 đầu, chuyển chữ thường, bỏ dấu tiếng Việt
     const normalizedSearchTerm = removeVietnameseTones(searchTerm.toLowerCase().trim());
 
-    // Lọc danh sách thông minh
     const filteredCharts = charts.filter(c => {
-        // Chuyển tên gốc của lá số về chữ thường và bỏ dấu
         const normalizedName = removeVietnameseTones(c.name.toLowerCase());
-        // Kiểm tra xem tên có chứa từ khóa không
         return normalizedName.includes(normalizedSearchTerm);
     });
 
@@ -4168,23 +4291,27 @@ function renderHistoryList(searchTerm = "") {
         return;
     }
 
-    // Tạo HTML (Gộp thành 1 dòng siêu gọn như thiết kế trước đó)
+    const favList = getFavorites();
+
     let html = "";
     filteredCharts.forEach(chart => {
+        const isFav = favList.some(f => f.id === chart.id || (f.name === chart.name && f.dob_string === chart.dob_string));
         html += `
             <div class="history-item" onclick="loadSavedChart('${chart.id}')">
                 <div class="hi-info" title="${chart.name} - ${chart.dob_string}">
                     <span class="hi-name">${chart.name}</span>
                     <span class="hi-meta">(${chart.gender === 1 ? 'Nam' : 'Nữ'}) - ${chart.dob_string}</span>
                 </div>
-                <button class="btn-delete-hi" title="Xóa lá số" onclick="event.stopPropagation(); deleteSavedChart('${chart.id}')">×</button>
+                <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
+                    <button type="button" class="btn-star-fav ${isFav ? 'active' : ''}" title="${isFav ? 'Bỏ quan tâm' : 'Thêm vào Quan tâm'}" onclick="event.stopPropagation(); toggleFavoriteById('${chart.id}')">${isFav ? '★' : '☆'}</button>
+                    <button type="button" class="btn-delete-hi" title="Xóa lá số" onclick="event.stopPropagation(); deleteSavedChart('${chart.id}')">×</button>
+                </div>
             </div>
         `;
     });
     
     historyListDiv.innerHTML = html;
 }
-
 // Bắt sự kiện gõ phím ở ô Tìm kiếm
 function filterHistory() {
     const term = document.getElementById('searchHistory').value;
@@ -5971,6 +6098,138 @@ function getClassNguHanh(tenSao) {
   const hanh = SAO_NGU_HANH[clean] || "thuy";
   return `hanh-${hanh}`;
 }
+
+const FAV_STORAGE_KEY = 'hoanghac_favorite_charts';
+
+function getFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem(FAV_STORAGE_KEY)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveFavorites(list) {
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+}
+
+// Bấm ngôi sao ở cột Lịch Sử để ghim / bỏ ghim
+function toggleFavoriteById(chartId) {
+    const chart = ChartStorage.getAll().find(c => c.id === chartId);
+    if (!chart) return;
+
+    const list = getFavorites();
+    const existIdx = list.findIndex(f => f.id === chart.id || (f.name === chart.name && f.dob_string === chart.dob_string));
+
+    if (existIdx !== -1) {
+        list.splice(existIdx, 1); // Đã có thì bỏ ghim
+    } else {
+        list.unshift(chart); // Chưa có thì ghim lên đầu
+    }
+
+    saveFavorites(list);
+    renderFavoriteList(document.getElementById('searchFavorite')?.value || "");
+    renderHistoryList(document.getElementById('searchHistory')?.value || "");
+}
+
+// Thêm trực tiếp từ Checkbox trong Form
+function addToFavorites(chartData) {
+    const list = getFavorites();
+    const dobStr = `${chartData.day}/${chartData.month}/${chartData.year} ${chartData.hour}:${String(chartData.minute).padStart(2, '0')}`;
+    const genderNum = chartData.gender === 'Nu' ? 0 : 1;
+    const displayName = chartData.name || 'Vô Danh Khách';
+
+    const exists = list.some(f => f.name === displayName && f.dob_string === dobStr && f.gender === genderNum);
+    if (!exists) {
+        list.unshift({
+            id: 'fav_' + Date.now(),
+            name: displayName,
+            gender: genderNum,
+            dob_string: dobStr,
+            day: chartData.day,
+            month: chartData.month,
+            year: chartData.year,
+            hour: chartData.hour,
+            minute: chartData.minute
+        });
+        saveFavorites(list);
+        renderFavoriteList();
+    }
+}
+
+// Xóa trực tiếp ở cột Quan Tâm
+function removeFavorite(favId) {
+    const list = getFavorites().filter(f => f.id !== favId);
+    saveFavorites(list);
+    renderFavoriteList(document.getElementById('searchFavorite')?.value || "");
+    renderHistoryList(document.getElementById('searchHistory')?.value || "");
+}
+
+// Render cột Quan Tâm (dùng chung giao diện & tìm kiếm không dấu với Lịch Sử)
+function renderFavoriteList(searchTerm = "") {
+    const favDiv = document.getElementById('favoriteList');
+    if (!favDiv) return;
+
+    const list = getFavorites();
+    if (list.length === 0) {
+        favDiv.innerHTML = "<p style='text-align:center; color:#888; font-style:italic; margin-top:20px;'>Chưa có lá số quan tâm.</p>";
+        return;
+    }
+
+    const normalizedSearchTerm = removeVietnameseTones(searchTerm.toLowerCase().trim());
+    const filtered = list.filter(c => removeVietnameseTones(c.name.toLowerCase()).includes(normalizedSearchTerm));
+
+    if (filtered.length === 0) {
+        favDiv.innerHTML = "<p style='text-align:center; color:#888; margin-top:20px;'>Không tìm thấy.</p>";
+        return;
+    }
+
+    let html = "";
+    filtered.forEach(chart => {
+        html += `
+            <div class="history-item" onclick="loadFavoriteChart('${chart.id}')">
+                <div class="hi-info" title="${chart.name} - ${chart.dob_string}">
+                    <span class="hi-name">${chart.name}</span>
+                    <span class="hi-meta">(${chart.gender === 1 ? 'Nam' : 'Nữ'}) - ${chart.dob_string}</span>
+                </div>
+                <button type="button" class="btn-delete-hi" title="Bỏ quan tâm" onclick="event.stopPropagation(); removeFavorite('${chart.id}')">×</button>
+            </div>
+        `;
+    });
+
+    favDiv.innerHTML = html;
+}
+
+function filterFavorites() {
+    const val = document.getElementById('searchFavorite')?.value || "";
+    renderFavoriteList(val);
+}
+
+// Mở lá số khi bấm vào mục bên cột Quan Tâm
+function loadFavoriteChart(favId) {
+    // Nếu lá số vẫn còn trong ChartStorage thì gọi luôn hàm loadSavedChart sẵn có
+    if (ChartStorage.getAll().some(c => c.id === favId)) {
+        loadSavedChart(favId);
+        return;
+    }
+    // Nếu đã xóa bên Lịch sử hoặc lưu từ checkbox thì điền lại form và submit
+    const item = getFavorites().find(f => f.id === favId);
+    if (!item) return;
+
+    document.getElementById('name').value = item.name === 'Vô Danh Khách' ? '' : item.name;
+    document.getElementById('birth_day').value = item.day;
+    document.getElementById('birth_month').value = item.month;
+    document.getElementById('birth_year').value = item.year;
+    document.getElementById('birth_hour').value = item.hour;
+    document.getElementById('birth_minute').value = item.minute;
+    document.getElementById('gender').value = item.gender === 1 ? 'Nam' : 'Nu';
+    document.getElementById('bazi-form').dispatchEvent(new Event('submit'));
+}
+
+// Gọi render lần đầu khi load trang
+document.addEventListener('DOMContentLoaded', () => {
+    renderFavoriteList();
+});
     
 </script>
 </body>
