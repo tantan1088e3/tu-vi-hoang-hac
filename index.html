@@ -2134,6 +2134,7 @@ a.hl-link:hover {
 .hh-force-hide { display: none !important; }
 
 /* Responsive Mobile: Tự scale vừa màn hình, không cắt mép */
+/* Responsive Mobile: Thu gọn khung nền xuống 520px để hệ số scale tăng từ 0.56 lên ~0.75, kéo dài chiều dọc & phóng to chữ */
 @media (max-width: 768px) {
   #view-tuvi-wrapper {
     width: 100% !important;
@@ -2150,15 +2151,58 @@ a.hl-link:hover {
     box-sizing: border-box !important;
   }
   #view-tuvi-wrapper .tv-laso-box {
-    width: 680px !important;
-    min-width: 680px !important;
-    max-width: 680px !important;
+    width: 520px !important;
+    min-width: 520px !important;
+    max-width: 520px !important;
     margin-top: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     box-sizing: border-box !important;
     transform-origin: top left !important;
   }
+
+  /* Kéo dài chiều cao từng cung để lá số thoáng theo chiều dọc */
+  #view-tuvi-wrapper .tv-grid {
+    grid-template-rows: repeat(4, minmax(235px, auto)) !important;
+  }
+  #view-tuvi-wrapper .tv-cung {
+    padding: 6px 4px !important;
+  }
+
+  /* Tăng cỡ chữ Tiêu đề cung, Chính tinh & Phụ tinh */
+  #view-tuvi-wrapper .tv-canchi { font-size: 11px !important; }
+  #view-tuvi-wrapper .tv-ten-cung { font-size: 12.5px !important; }
+  #view-tuvi-wrapper .tv-daivan { font-size: 12px !important; }
+  #view-tuvi-wrapper .tv-ct-item {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+  #view-tuvi-wrapper .tv-phutinh {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    gap: 2px !important;
+    letter-spacing: -0.2px;
+  }
+  #view-tuvi-wrapper .tv-tuhoa-badge {
+    font-size: 11px !important;
+    padding: 0 2px !important;
+  }
+  #view-tuvi-wrapper .tv-foot {
+    font-size: 10.5px !important;
+  }
+
+  /* Tăng cỡ chữ Thiên Bàn ở giữa */
+  #view-tuvi-wrapper .tv-thienban {
+    padding: 10px 8px !important;
+  }
+  #view-tuvi-wrapper .tv-tb-title h3 { font-size: 18px !important; }
+  #view-tuvi-wrapper .tv-tb-title p { font-size: 13px !important; }
+  #view-tuvi-wrapper .tv-tb-rows {
+    grid-template-columns: 1fr !important; /* Xếp 1 cột dọc cho chữ to, không bị chật */
+    gap: 5px !important;
+    font-size: 13px !important;
+  }
+  #view-tuvi-wrapper .tv-tb-note { font-size: 11.5px !important; }
 }
 
 /* Desktop: Khổ dọc thon gọn chuẩn A4 */
