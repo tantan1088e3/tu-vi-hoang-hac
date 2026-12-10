@@ -6443,7 +6443,7 @@ function fitTuViChartToMobile() {
     if (window.innerWidth <= 768) {
         box.style.transform = "none";
         const availW = wrap.getBoundingClientRect().width - 4;
-        const realW  = Math.max(box.offsetWidth, box.scrollWidth);
+        const realW  = box.offsetWidth;
         const scale  = Math.min(1, availW / realW);
         box.style.transform = `scale(${scale})`;
         box.style.marginBottom = `-${Math.ceil(box.offsetHeight * (1 - scale))}px`;
