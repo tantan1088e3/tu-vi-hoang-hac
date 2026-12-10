@@ -2149,9 +2149,9 @@ a.hl-link:hover {
     box-sizing: border-box !important;
   }
   #view-tuvi-wrapper .tv-laso-box {
-    width: 560px !important;
-    min-width: 560px !important;
-    max-width: 560px !important;
+    width: 600px !important;
+    min-width: 600px !important;
+    max-width: 600px !important;
     margin: 0 !important;
     box-sizing: border-box !important;
     transform-origin: top left !important;
@@ -2162,7 +2162,7 @@ a.hl-link:hover {
     grid-template-rows: repeat(4, minmax(240px, auto)) !important;
   }
   #view-tuvi-wrapper .tv-cung {
-    padding: 5px 4px !important;
+    padding: 4px 2px !important; /* Nới thêm 4px chiều ngang cho 2 cột phụ tinh */
     overflow: hidden !important;
     min-width: 0 !important;
   }
@@ -2193,11 +2193,17 @@ a.hl-link:hover {
     line-height: 1.3 !important;
   }
   #view-tuvi-wrapper .tv-phutinh {
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-    gap: 2px !important;
-    letter-spacing: -0.2px;
+    font-size: 10px !important;      /* Hạ từ 12px xuống 10px để vừa 1 dòng */
+    line-height: 1.38 !important;
+    gap: 1px !important;
+    letter-spacing: -0.35px !important;
   }
+
+  #view-tuvi-wrapper .tv-phutinh div,
+  #view-tuvi-wrapper .tv-phutinh span {
+    white-space: nowrap !important;  /* Ép tuyệt đối không xuống dòng */
+  }
+    
   #view-tuvi-wrapper .tv-tuhoa-badge {
     font-size: 10.5px !important;
     padding: 0 2px !important;
@@ -6356,27 +6362,34 @@ function drawTamPhuongTuChinh(cungSo) {
     const boxRect = box.getBoundingClientRect();
     if (boxRect.width === 0) return;
 
-    const getCenter = (el) => {
+    // Lấy khung viền của ô Thiên Bàn ở giữa để neo dây sát mép ngoài, không đâm vào chữ trong cung
+    const tbEl = box.querySelector(".tv-thienban");
+    const tbRect = tbEl ? tbEl.getBoundingClientRect() : null;
+    const tbLeft   = tbRect ? tbRect.left   - boxRect.left : boxRect.width * 0.25;
+    const tbRight  = tbRect ? tbRect.right  - boxRect.left : boxRect.width * 0.75;
+    const tbTop    = tbRect ? tbRect.top    - boxRect.top  : boxRect.height * 0.25;
+    const tbBottom = tbRect ? tbRect.bottom - boxRect.top  : boxRect.height * 0.75;
+
+    const getAnchor = (el) => {
       const r = el.getBoundingClientRect();
+      const cx = r.left - boxRect.left + r.width / 2;
+      const cy = r.top - boxRect.top + r.height / 2;
       return {
-        x: r.left - boxRect.left + r.width / 2,
-        y: r.top - boxRect.top + r.height / 2
+        x: Math.max(tbLeft, Math.min(cx, tbRight)),
+        y: Math.max(tbTop,  Math.min(cy, tbBottom))
       };
     };
 
-    const pMain = getCenter(elMain);
-    const pTh1  = getCenter(elTh1);
-    const pTh2  = getCenter(elTh2);
-    const pXc   = getCenter(elXc);
+    const pMain = getAnchor(elMain);
+    const pTh1  = getAnchor(elTh1);
+    const pTh2  = getAnchor(elTh2);
+    const pXc   = getAnchor(elXc);
 
-    // Vẽ tam giác Tam Hợp (nét liền xanh) + trục Xung Chiếu (nét đứt đỏ)
+    // Vẽ tam giác Tam Hợp nét mảnh (1px), bỏ chấm tròn to để không che chữ
     svg.innerHTML = `
-      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
-      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="2" stroke-opacity="0.55" />
-      <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1.5" stroke-opacity="0.35" />
-      <circle cx="${pMain.x}" cy="${pMain.y}" r="5" fill="#ca8a04" />
-      <circle cx="${pTh1.x}"  cy="${pTh1.y}"  r="4" fill="#16a34a" />
-      <circle cx="${pTh2.x}"  cy="${pTh2.y}"  r="4" fill="#16a34a" />
+      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh1.x}" y2="${pTh1.y}" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55" />
+      <line x1="${pMain.x}" y1="${pMain.y}" x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="1" stroke-opacity="0.55" />
+      <line x1="${pTh1.x}"  y1="${pTh1.y}"  x2="${pTh2.x}" y2="${pTh2.y}" stroke="#16a34a" stroke-width="0.9" stroke-opacity="0.35" />
     `;
 
     // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
