@@ -6487,21 +6487,23 @@ window.addEventListener("resize", () => {
 })();
 
 function fitTuViChartToMobile() {
-    const wrap = document.querySelector("#view-tuvi-wrapper .tv-wrap");
-    const box  = document.getElementById("tv-laso-box");
-    if (!wrap || !box || box.style.display === "none") return;
+  const wrap = document.querySelector("#view-tuvi-wrapper .tv-wrap");
+  const box = document.getElementById("tv-laso-box");
+  if (!wrap || !box) return;
 
-    if (window.innerWidth <= 768) {
-        box.style.transform = "none";
-        const availW = wrap.getBoundingClientRect().width - 4;
-        const realW  = box.offsetWidth;
-        const scale  = Math.min(1, availW / realW);
-        box.style.transform = `scale(${scale})`;
-        box.style.marginBottom = `-${Math.ceil(box.offsetHeight * (1 - scale))}px`;
-    } else {
-        box.style.transform = "";
-        box.style.marginBottom = "";
-    }
+  if (window.innerWidth <= 768) {
+    const availW = wrap.clientWidth;
+    const baseW = box.offsetWidth || 480;
+    const scale = Math.min(1, availW / baseW);
+
+    box.style.transform = `scale(${scale})`;
+    // Bù lại đúng phần chiều cao bị thừa sau khi scale để xóa khoảng trắng bên dưới
+    const emptyGap = box.offsetHeight * (1 - scale);
+    box.style.marginBottom = `-${Math.round(emptyGap)}px`;
+  } else {
+    box.style.transform = "";
+    box.style.marginBottom = "";
+  }
 }
 
 window.addEventListener("resize", fitTuViChartToMobile);
