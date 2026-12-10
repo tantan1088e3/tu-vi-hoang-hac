@@ -2343,15 +2343,17 @@ a.hl-link:hover {
 
 /* Căn thẳng hàng khối SEO với Form ở giữa */
 .home-seo-content {
-    max-width: 740px; /* Bằng chiều rộng của .form-card */
+    max-width: 1400px;
+    width: 100%;
     margin: 28px auto 24px;
-    padding: 0 12px;
+    padding: 0 16px; /* Khớp đúng padding của wrapper trên */
+    box-sizing: border-box;
 }
 
 .article-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 cột cho gọn với chiều rộng 740px */
-    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
 }
 
 /* Mobile: Đẩy Form lên trên cùng, 2 cột danh sách xuống dưới */
