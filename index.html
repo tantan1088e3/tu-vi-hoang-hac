@@ -1104,15 +1104,98 @@
 /* =========================================
    3. HIỂN THỊ ĐIỆN THOẠI
 ========================================= */
+/* Desktop (> 1024px): ẩn hoàn toàn thanh tab */
+.mobile-ls-tabs {
+    display: none;
+}
+
 @media (max-width: 1024px) {
     .bazi-layout-wrapper {
-        flex-direction: column;
-        align-items: center;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
     }
-    .favorite-col { display: block; }
-    .form-card { flex: auto; max-width: 100%; margin: 0 0 20px 0; }
-    .history-col { justify-content: center; width: 100%; max-width: 100%; }
-    .history-card { max-width: 100%; }
+
+    /* 1. Form nhập liệu lên đầu */
+    .form-card {
+        order: 1;
+        flex: auto;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 20px 0 !important;
+    }
+
+    /* 2. Thanh Tab dính liền lên đầu khung danh sách */
+    .mobile-ls-tabs {
+        order: 2;
+        display: flex !important;
+        width: 100%;
+        background: #eef3ee;
+        border: 1px solid #2d6a4f;
+        border-top: 3px solid #1b4332;
+        border-bottom: none;
+        border-radius: 12px 12px 0 0;
+        padding: 5px 5px 0 5px;
+        gap: 4px;
+        box-sizing: border-box;
+    }
+    .mobile-ls-tabs .m-tab-btn {
+        flex: 1;
+        padding: 10px 8px;
+        border: none;
+        background: transparent;
+        color: #3a5244;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+    }
+    .mobile-ls-tabs .m-tab-btn.active {
+        background: #ffffff;
+        color: #1b4332;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 3. Hai cột danh sách xếp cùng vị trí, mặc định ẩn hết */
+    .favorite-col,
+    .history-col {
+        order: 3;
+        display: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Hiện đúng cột đang chọn */
+    .favorite-col.m-tab-show,
+    .history-col.m-tab-show {
+        display: block !important;
+    }
+
+    /* Nối liền khung card với thanh Tab ở trên */
+    .history-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        border-top: none !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        padding-top: 12px !important;
+        box-sizing: border-box;
+    }
+
+    /* Ẩn tiêu đề cũ vì đã có tên trên nút Tab */
+    .history-card .history-title {
+        display: none !important;
+    }
+
+    /* Nới chiều cao danh sách để hiện trọn 4-5 lá số */
+    .history-list-scroll {
+        max-height: 360px !important;
+        overflow-y: auto !important;
+        padding-bottom: 6px !important;
+    }
 }
     
 /* Chỉ áp dụng riêng cho màn hình điện thoại (Dưới 768px) */
