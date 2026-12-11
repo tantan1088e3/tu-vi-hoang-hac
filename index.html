@@ -1233,6 +1233,13 @@
         overflow-y: auto !important;
         padding-bottom: 6px !important;
     }
+
+    /* Khi sang màn xem lá số (Form đã bị ẩn), tự động ẩn luôn thanh Tab và 2 cột danh sách */
+    .bazi-layout-wrapper:has(#bazi-form-container[style*="display: none"]) .mobile-ls-tabs,
+    .bazi-layout-wrapper:has(#bazi-form-container[style*="display: none"]) .favorite-col,
+    .bazi-layout-wrapper:has(#bazi-form-container[style*="display: none"]) .history-col {
+        display: none !important;
+    }
 }
     
 /* Chỉ áp dụng riêng cho màn hình điện thoại (Dưới 768px) */
@@ -3926,12 +3933,12 @@ function switchMainTab(topic, element) {
     const resultBox = document.getElementById('bazi-result-container');
     const aiBox = document.getElementById('ai-result-container');
 
-    // Chỉ lưu lại trạng thái khi đang rời khỏi tab Công cụ
-    const isLeavingCongCu = (sectionTools && window.getComputedStyle(sectionTools).display !== 'none') ||
-                            (resultBox && window.getComputedStyle(resultBox).display !== 'none');
+    // Kiểm tra xem hiện tại đang ở tab Công cụ (đang hiện Form hoặc đang hiện Lá số)
+    const isShowingResultNow = !!(resultBox && window.getComputedStyle(resultBox).display !== 'none');
+    const isLeavingCongCu = (sectionTools && window.getComputedStyle(sectionTools).display !== 'none') || isShowingResultNow;
 
     if (topic !== 'congcu' && isLeavingCongCu) {
-        _wasShowingResult = !!(resultBox && window.getComputedStyle(resultBox).display !== 'none');
+        _wasShowingResult = isShowingResultNow;
         _wasShowingAI = !!(aiBox && window.getComputedStyle(aiBox).display !== 'none');
     }
 
@@ -3941,14 +3948,32 @@ function switchMainTab(topic, element) {
     });
 
     if (topic === 'congcu') {
+        // Nếu đang xem lá số mà bấm thẳng vào menu "Lập Lá Số" -> quay về Form lập lá số mới
+        if (isShowingResultNow) {
+            _wasShowingResult = false;
+            _wasShowingAI = false;
+        }
+
         if (_wasShowingResult && resultBox) {
             if (sectionTools) sectionTools.style.display = 'none';
             resultBox.style.display = 'block';
+            if (_wasShowingAI && aiBox) aiBox.style.display = 'block';
         } else {
+            // Hiện lại đầy đủ Form, Lịch sử, SEO content và ẩn lá số + nút nổi
             if (sectionTools) sectionTools.style.display = 'block';
             if (resultBox) resultBox.style.display = 'none';
+            if (aiBox) aiBox.style.display = 'none';
+
+            const layout = document.querySelector('.bazi-layout-wrapper');
+            const formCard = document.getElementById('bazi-form-container');
+            const seoContent = document.getElementById('home-seo-content');
+            const backBtn = document.getElementById('btn-back-to-form') || document.querySelector('.floating-back-btn');
+
+            if (layout) layout.style.display = '';
+            if (formCard) formCard.style.display = '';
+            if (seoContent) seoContent.style.display = '';
+            if (backBtn) backBtn.style.display = 'none';
         }
-        if (_wasShowingAI && aiBox) aiBox.style.display = 'block';
     } else {
         if (sectionTools) sectionTools.style.display = 'none';
         if (resultBox) resultBox.style.display = 'none';
