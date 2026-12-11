@@ -4553,6 +4553,66 @@ async function lapLaSoTuViTuForm(forceReload = false) {
         }
     }
 
+function getDaiVanBadge(phanTich) {
+    if (!phanTich || !phanTich.sao_dai_van) {
+        return `<span style="color:#999; font-size:11px; font-weight:normal;">Đang cập nhật</span>`;
+    }
+
+    if (phanTich.sao_dai_van === "🔒") {
+        return `<span style="color:#d32f2f; font-weight:bold; font-size:11px;">🔒 VIP</span>`;
+    }
+
+    const soSao = parseFloat(phanTich.sao_dai_van) || 0;
+
+    // Kiểm tra xem đại vận có tương tác xung khắc mạnh không
+    const dsTuongTac = phanTich.chi_tiet_tuong_tac || [];
+    const coBienDongManh = dsTuongTac.some(item => {
+        const loai = (item.loai || "").toLowerCase();
+        return (
+            loai.includes("thiên khắc địa xung") ||
+            loai.includes("đại hung") ||
+            loai.includes("hung họa") ||
+            loai.includes("mất dụng") ||
+            loai.includes("tương xung") ||
+            loai.includes("trực xung")
+        );
+    });
+
+    let label = "Đan xen";
+    let bg = "#fef3c7";
+    let color = "#92400e";
+    let border = "#fde68a";
+
+    if (soSao >= 4.5) {
+        label = "Thuận thế";
+        bg = "#dcfce7";
+        color = "#166534";
+        border = "#bbf7d0";
+    } else if (soSao >= 3.5) {
+        label = "Khá thuận";
+        bg = "#e0f2fe";
+        color = "#075985";
+        border = "#bae6fd";
+    } else if (soSao >= 2.5) {
+        label = "Đan xen";
+        bg = "#fef3c7";
+        color = "#92400e";
+        border = "#fde68a";
+    } else if (coBienDongManh) {
+        label = "Biến động";
+        bg = "#fee2e2";
+        color = "#991b1b";
+        border = "#fecaca";
+    } else {
+        label = "Thử thách";
+        bg = "#ffedd5";
+        color = "#9a3412";
+        border = "#fed7aa";
+    }
+
+    return `<span style="display:inline-block; padding:1px 7px; font-size:11px; font-weight:600; border-radius:10px; background:${bg}; color:${color}; border:1px solid ${border}; vertical-align:middle;">${label}</span>`;
+}
+
     function renderToanBoDaiVanCotTrai(daiVanList) {
     const container = document.getElementById('noidung-dai-van'); 
     if (!container) return;
@@ -4562,17 +4622,9 @@ async function lapLaSoTuViTuForm(forceReload = false) {
 
     daiVanList.forEach((dv, index) => {
         // ==========================================
-        // 1. TỰ ĐỘNG TÍNH SAO (LẤY TỪ DATA PHÂN TÍCH SÂU)
+        // 1. GẮN NHÃN TÍNH CHẤT VẬN (THAY CHO SAO)
         // ==========================================
-        let saoStr = "<span style='color:#999; font-size: 11px;'>Đang cập nhật</span>";
-        if (dv.phan_tich_sau && dv.phan_tich_sau.sao_dai_van) {
-            if (dv.phan_tich_sau.sao_dai_van === "🔒") {
-                saoStr = "<span style='color:#d32f2f; font-weight:bold; font-size:12px;'>🔒 VIP</span>";
-            } else {
-                let soSao = parseFloat(dv.phan_tich_sau.sao_dai_van) || 0;
-                saoStr = `<span style="display:inline-flex; align-items:center;">${renderStarsSVG(soSao)}</span>`;
-            }
-        }
+        const badgeStr = getDaiVanBadge(dv.phan_tich_sau);
 
         // ==========================================
         // 2. TẠO HTML VỚI GIAO DIỆN SIÊU GỌN NHẸ
@@ -4586,7 +4638,7 @@ async function lapLaSoTuViTuForm(forceReload = false) {
                     
                     <div style="font-weight: bold; color: #444;">
                         Vận ${dv.tuoi_bat_dau}-${dv.tuoi_ket_thuc}t <span style="font-weight: normal; color: #777; margin-left: 2px;">(${dv.can_chi})</span>
-                        <span style="margin-left: 8px;">${saoStr}</span>
+                        <span style="margin-left: 8px;">${badgeStr}</span>
                     </div>
                     
                     <span class="toggle-icon" style="font-size: 10px; color: #888; transition: transform 0.3s;">▼</span>
