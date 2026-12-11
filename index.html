@@ -1109,7 +1109,7 @@
         flex-direction: column;
         align-items: center;
     }
-    .favorite-col { display: none; }
+    .favorite-col { display: block; }
     .form-card { flex: auto; max-width: 100%; margin: 0 0 20px 0; }
     .history-col { justify-content: center; width: 100%; max-width: 100%; }
     .history-card { max-width: 100%; }
@@ -2819,6 +2819,96 @@ a.hl-link:hover {
     transform: scale(1.15);
 }
 </style>
+
+<style>
+/* Desktop: ẩn hoàn toàn thanh tab */
+.mobile-ls-tabs {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .bazi-layout-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+
+    /* 1. Form nhập liệu lên đầu */
+    .bazi-layout-wrapper .form-card {
+        order: 1;
+        margin-bottom: 16px !important;
+    }
+
+    /* 2. Thanh Tab dính liền lên đầu khung danh sách */
+    .bazi-layout-wrapper .mobile-ls-tabs {
+        order: 2;
+        display: flex !important;
+        background: #eef3ee;
+        border: 1px solid #2d6a4f;
+        border-top: 3px solid #1b4332;
+        border-bottom: none;
+        border-radius: 12px 12px 0 0;
+        padding: 5px 5px 0 5px;
+        gap: 4px;
+        box-sizing: border-box;
+    }
+    .mobile-ls-tabs .m-tab-btn {
+        flex: 1;
+        padding: 10px 8px;
+        border: none;
+        background: transparent;
+        color: #3a5244;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+    }
+    .mobile-ls-tabs .m-tab-btn.active {
+        background: #ffffff;
+        color: #1b4332;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 3. Hai cột danh sách xếp cùng chỗ, mặc định ẩn hết */
+    .bazi-layout-wrapper .favorite-col,
+    .bazi-layout-wrapper .history-col {
+        order: 3;
+        display: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Hiện đúng cột đang chọn */
+    .bazi-layout-wrapper .favorite-col.m-tab-show,
+    .bazi-layout-wrapper .history-col.m-tab-show {
+        display: block !important;
+    }
+
+    /* Nối liền khung card với thanh Tab ở trên */
+    .bazi-layout-wrapper .favorite-col .history-card,
+    .bazi-layout-wrapper .history-col .history-card {
+        margin-top: 0 !important;
+        border-top: none !important;
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+        padding-top: 12px !important;
+    }
+
+    /* Ẩn tiêu đề cũ vì đã có tên trên nút Tab */
+    .bazi-layout-wrapper .favorite-col .history-title,
+    .bazi-layout-wrapper .history-col .history-title {
+        display: none !important;
+    }
+
+    /* Nới chiều cao danh sách để hiện trọn 4-5 lá số, hết bị cắt lửng */
+    .bazi-layout-wrapper .history-list-scroll {
+        max-height: 360px !important;
+        overflow-y: auto !important;
+        padding-bottom: 6px !important;
+    }
+}
+
+</style>
 </head>
 <body>
 <!-- Màn hình Loading ẩn -->
@@ -2928,6 +3018,16 @@ a.hl-link:hover {
 
                 <button type="submit" class="btn-submit" style="margin-top: 12px;">BẤM ĐỂ LẬP LÁ SỐ</button>
             </form>
+        </div>
+
+        <!-- THANH CHUYỂN TAB CHỈ HIỆN TRÊN MOBILE -->
+        <div class="mobile-ls-tabs">
+            <button type="button" class="m-tab-btn active" onclick="switchMobileListTab('history', this)">
+                Lịch Sử Lá Số
+            </button>
+            <button type="button" class="m-tab-btn" onclick="switchMobileListTab('favorite', this)">
+                ★ Lá Số Quan Tâm
+            </button>
         </div>
 
         <!-- CỘT 3 (PHẢI): LỊCH SỬ LÁ SỐ -->
@@ -6799,6 +6899,29 @@ function loadFavoriteChart(favId) {
 // Gọi render lần đầu khi load trang
 document.addEventListener('DOMContentLoaded', () => {
     renderFavoriteList();
+});
+
+function switchMobileListTab(tab, btn) {
+    const historyCol = document.querySelector(".bazi-layout-wrapper .history-col");
+    const favoriteCol = document.querySelector(".bazi-layout-wrapper .favorite-col");
+    if (!historyCol || !favoriteCol) return;
+
+    document.querySelectorAll(".mobile-ls-tabs .m-tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+
+    if (tab === "favorite") {
+        favoriteCol.classList.add("m-tab-show");
+        historyCol.classList.remove("m-tab-show");
+    } else {
+        historyCol.classList.add("m-tab-show");
+        favoriteCol.classList.remove("m-tab-show");
+    }
+}
+
+// Mặc định mở sẵn Tab Lịch Sử khi tải trang trên Mobile
+document.addEventListener("DOMContentLoaded", () => {
+    const historyCol = document.querySelector(".bazi-layout-wrapper .history-col");
+    if (historyCol) historyCol.classList.add("m-tab-show");
 });
     
 </script>
