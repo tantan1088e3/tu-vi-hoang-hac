@@ -4617,27 +4617,34 @@ function getDaiVanBadge(phanTich) {
     const container = document.getElementById('noidung-dai-van'); 
     if (!container) return;
 
-    // Ép khoảng cách giữa các vận nhỏ lại (gap: 4px)
+    const currentYear = new Date().getFullYear();
     let html = '<div class="dv-accordion-container" style="display: flex; flex-direction: column; gap: 4px;">';
 
     daiVanList.forEach((dv, index) => {
-        // ==========================================
-        // 1. GẮN NHÃN TÍNH CHẤT VẬN (THAY CHO SAO)
-        // ==========================================
         const badgeStr = getDaiVanBadge(dv.phan_tich_sau);
 
-        // ==========================================
-        // 2. TẠO HTML VỚI GIAO DIỆN SIÊU GỌN NHẸ
-        // ==========================================
+        // Xác định Đại Vận hiện tại theo năm bắt đầu (khớp với bảng Đại Vận ở giữa)
+        const namBatDau = parseInt(dv.nam_bat_dau, 10);
+        const nextDv = daiVanList[index + 1];
+        const namKetThuc = nextDv && nextDv.nam_bat_dau
+            ? parseInt(nextDv.nam_bat_dau, 10) - 1
+            : namBatDau + 9;
+        const isCurrent = !isNaN(namBatDau) && currentYear >= namBatDau && currentYear <= namKetThuc;
+
+        // Style nổi bật cho vận hiện tại
+        const itemBorder = isCurrent ? '1.5px solid #1e5631' : '1px solid #e0e0e0';
+        const headerBg = isCurrent ? '#eaf6ee' : '#fcf8f2';
+        const leftAccent = isCurrent ? 'border-left: 4px solid #1e5631;' : '';
+        const textColor = isCurrent ? '#14532d' : '#444';
+
         html += `
-            <div class="dv-accordion-item" id="acc-dv-${index}" style="border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; background: #fff;">
+            <div class="dv-accordion-item ${isCurrent ? 'dv-current' : ''}" id="acc-dv-${index}" style="border: ${itemBorder}; ${leftAccent} border-radius: 4px; overflow: hidden; background: #fff;">
                 
-                <!-- HEADER: Thẳng hàng 1 dòng, không rớt badge -->
                 <div class="dv-accordion-header" onclick="clickHeaderAccordion(${index})" 
-                     style="padding: 6px 8px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px; cursor: pointer; background-color: #fcf8f2;">
+                     style="padding: 6px 8px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px; cursor: pointer; background-color: ${headerBg};">
                     
-                    <div style="font-weight: bold; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        Vận ${dv.tuoi_bat_dau}-${dv.tuoi_ket_thuc}t <span style="font-weight: normal; color: #777;">(${dv.can_chi})</span>
+                    <div style="font-weight: bold; color: ${textColor}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        ${isCurrent ? '▶ ' : ''}Vận ${dv.tuoi_bat_dau}-${dv.tuoi_ket_thuc}t <span style="font-weight: normal; color: ${isCurrent ? '#1e5631' : '#777'};">(${dv.can_chi})</span>
                     </div>
                     
                     <div style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;">
@@ -4646,7 +4653,6 @@ function getDaiVanBadge(phanTich) {
                     </div>
                 </div>
                 
-                <!-- BODY: Nội dung ẩn/hiện -->
                 <div class="dv-accordion-body" style="display: none; padding: 12px; border-top: 1px dashed #eee; background: #fff;">
                     ${getHTMLChiTietDaiVan(dv)} 
                 </div>
