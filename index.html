@@ -3926,40 +3926,49 @@ function highlightBaziKeywords(text) {
 let _wasShowingAI = false;
 
 function switchMainTab(topic, element) {
-document.querySelectorAll('.main-tab').forEach(btn => btn.classList.remove('active'));
-if (element) element.classList.add('active');
-const sectionTools = document.getElementById('section-tools');
-const resultBox = document.getElementById('bazi-result-container');
-const aiBox = document.getElementById('ai-result-container');
-// Chỉ lưu lại trạng thái khi đang rời khỏi tab Công cụ
-const isLeavingCongCu = (sectionTools && window.getComputedStyle(sectionTools).display !== 'none') ||
-(resultBox && window.getComputedStyle(resultBox).display !== 'none');
-if (topic !== 'congcu' && isLeavingCongCu) {
-    _wasShowingResult = !!(resultBox && window.getComputedStyle(resultBox).display !== 'none');
-    _wasShowingAI = !!(aiBox && window.getComputedStyle(aiBox).display !== 'none');
-}
-// Ẩn tất cả các tab phụ (Tử Vi, Kiến thức, Tải App, Tư vấn)
-document.querySelectorAll('.main-page-section').forEach(sec => {
-sec.style.display = 'none';
-});
-if (topic === 'congcu') {
-    resetBaziForm();
-} else {
-    if (sectionTools) sectionTools.style.display = 'block';
-    if (resultBox) resultBox.style.display = 'none';
-}
-if (_wasShowingAI && aiBox) aiBox.style.display = 'block';
-} else {
-    if (sectionTools) sectionTools.style.display = 'none';
-    if (resultBox) resultBox.style.display = 'none';
-    if (aiBox) aiBox.style.display = 'none';
-    const target = document.getElementById('section-' + topic);
-    if (target) target.style.display = 'block';
-    // Căn lại tọa độ dây Tam Phương Tứ Chính khi quay lại tab Tử Vi
-    if (topic === 'tuvi' && typeof _tvSelectedCung !== 'undefined' && _tvSelectedCung) {
-    setTimeout(() => drawTamPhuongTuChinh(_tvSelectedCung), 30);
+    document.querySelectorAll('.main-tab').forEach(btn => btn.classList.remove('active'));
+    if (element) element.classList.add('active');
+
+    const sectionTools = document.getElementById('section-tools');
+    const resultBox = document.getElementById('bazi-result-container');
+    const aiBox = document.getElementById('ai-result-container');
+
+    // Chỉ lưu lại trạng thái khi đang rời khỏi tab Công cụ
+    const isLeavingCongCu = (sectionTools && window.getComputedStyle(sectionTools).display !== 'none') ||
+                            (resultBox && window.getComputedStyle(resultBox).display !== 'none');
+
+    if (topic !== 'congcu' && isLeavingCongCu) {
+        _wasShowingResult = !!(resultBox && window.getComputedStyle(resultBox).display !== 'none');
+        _wasShowingAI = !!(aiBox && window.getComputedStyle(aiBox).display !== 'none');
     }
-}
+
+    // Ẩn tất cả các tab phụ (Tử Vi, Kiến thức, Tải App, Tư vấn)
+    document.querySelectorAll('.main-page-section').forEach(sec => {
+        sec.style.display = 'none';
+    });
+
+    if (topic === 'congcu') {
+        if (_wasShowingResult && resultBox) {
+            if (sectionTools) sectionTools.style.display = 'none';
+            resultBox.style.display = 'block';
+        } else {
+            if (sectionTools) sectionTools.style.display = 'block';
+            if (resultBox) resultBox.style.display = 'none';
+        }
+        if (_wasShowingAI && aiBox) aiBox.style.display = 'block';
+    } else {
+        if (sectionTools) sectionTools.style.display = 'none';
+        if (resultBox) resultBox.style.display = 'none';
+        if (aiBox) aiBox.style.display = 'none';
+
+        const target = document.getElementById('section-' + topic);
+        if (target) target.style.display = 'block';
+
+        // Căn lại tọa độ dây Tam Phương Tứ Chính khi quay lại tab Tử Vi
+        if (topic === 'tuvi' && typeof _tvSelectedCung !== 'undefined' && _tvSelectedCung) {
+            setTimeout(() => drawTamPhuongTuChinh(_tvSelectedCung), 30);
+        }
+    }
 }
 
 function filterKienThuc(cat, btn) {
