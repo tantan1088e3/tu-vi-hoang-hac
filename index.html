@@ -1117,6 +1117,26 @@
         gap: 0 !important;
     }
 
+    /* Xóa thanh kẻ xanh-vàng bị lọt xuống dưới thanh Tab */
+    .history-card::before,
+    .history-card::after {
+        display: none !important;
+    }
+
+    /* Giữ thanh kẻ trang trí nằm gọn trên đỉnh thanh Tab */
+    .mobile-ls-tabs {
+        border-top: 4px solid #1b4332 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Kéo nút Tab đang chọn dính liền xuống khung trắng bên dưới */
+    .mobile-ls-tabs .m-tab-btn.active {
+        background: #ffffff !important;
+        margin-bottom: -1px;
+        position: relative;
+        z-index: 2;
+    }
+
     /* 1. Form nhập liệu lên đầu */
     .form-card {
         order: 1;
