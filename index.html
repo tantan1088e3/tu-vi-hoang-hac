@@ -1421,8 +1421,9 @@
     display: none !important;
   }
 
-  body.tab-congcu #btnBackToTop,
-  body.tab-congcu #btnBackToTop.floating-btn {
+  /* Chỉ hiện nút '+' khi đang ở tab lập lá số VÀ đã có kết quả */
+  body.tab-congcu.has-result #btnBackToTop,
+  body.tab-congcu.has-result #btnBackToTop.floating-btn {
     left: auto !important;
     right: 12px !important;
     bottom: 14px !important;
@@ -1437,7 +1438,7 @@
     line-height: 1 !important;
   }
 
-  body.tab-congcu #btnBackToTop::before {
+  body.tab-congcu.has-result #btnBackToTop::before {
     content: "+";
     font-size: 24px;
     font-weight: 600;
