@@ -1416,15 +1416,13 @@
     
 }
 @media (max-width: 768px) {
-  /* Mặc định ẩn trên mobile ở mọi tab */
   #btnBackToTop,
   #btnBackToTop.floating-btn {
     display: none !important;
   }
 
-  /* Chỉ bật thành nút '+' khi đang ở màn hình Lập / Xem lá số */
-  body.tab-bazi #btnBackToTop,
-  body.tab-bazi #btnBackToTop.floating-btn {
+  body.tab-congcu #btnBackToTop,
+  body.tab-congcu #btnBackToTop.floating-btn {
     left: auto !important;
     right: 12px !important;
     bottom: 14px !important;
@@ -1439,7 +1437,7 @@
     line-height: 1 !important;
   }
 
-  body.tab-bazi #btnBackToTop::before {
+  body.tab-congcu #btnBackToTop::before {
     content: "+";
     font-size: 24px;
     font-weight: 600;
