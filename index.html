@@ -3923,6 +3923,12 @@ function switchMainTab(topic, element) {
     document.querySelectorAll('.main-tab').forEach(btn => btn.classList.remove('active'));
     if (element) element.classList.add('active');
 
+    // Đồng bộ class tab lên body để CSS điều khiển nút '+' trên mobile
+    document.body.classList.forEach(cls => {
+        if (cls.startsWith('tab-')) document.body.classList.remove(cls);
+    });
+    document.body.classList.add('tab-' + topic);
+
     const sectionTools = document.getElementById('section-tools');
     const resultBox = document.getElementById('bazi-result-container');
     const aiBox = document.getElementById('ai-result-container');
