@@ -3948,14 +3948,7 @@ function switchMainTab(topic, element) {
     });
 
     if (topic === 'congcu') {
-        if (_wasShowingResult && resultBox) {
-            if (sectionTools) sectionTools.style.display = 'none';
-            resultBox.style.display = 'block';
-        } else {
-            if (sectionTools) sectionTools.style.display = 'block';
-            if (resultBox) resultBox.style.display = 'none';
-        }
-        if (_wasShowingAI && aiBox) aiBox.style.display = 'block';
+        resetBaziForm();
     } else {
         if (sectionTools) sectionTools.style.display = 'none';
         if (resultBox) resultBox.style.display = 'none';
