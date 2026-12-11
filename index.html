@@ -4632,16 +4632,18 @@ function getDaiVanBadge(phanTich) {
         html += `
             <div class="dv-accordion-item" id="acc-dv-${index}" style="border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; background: #fff;">
                 
-                <!-- HEADER: Chỉ 1 dòng nhỏ, font-size 13px, padding mỏng -->
+                <!-- HEADER: Thẳng hàng 1 dòng, không rớt badge -->
                 <div class="dv-accordion-header" onclick="clickHeaderAccordion(${index})" 
-                     style="padding: 6px 10px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background-color: #fcf8f2;">
+                     style="padding: 6px 8px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px; cursor: pointer; background-color: #fcf8f2;">
                     
-                    <div style="font-weight: bold; color: #444;">
-                        Vận ${dv.tuoi_bat_dau}-${dv.tuoi_ket_thuc}t <span style="font-weight: normal; color: #777; margin-left: 2px;">(${dv.can_chi})</span>
-                        <span style="margin-left: 8px;">${badgeStr}</span>
+                    <div style="font-weight: bold; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        Vận ${dv.tuoi_bat_dau}-${dv.tuoi_ket_thuc}t <span style="font-weight: normal; color: #777;">(${dv.can_chi})</span>
                     </div>
                     
-                    <span class="toggle-icon" style="font-size: 10px; color: #888; transition: transform 0.3s;">▼</span>
+                    <div style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                        ${badgeStr}
+                        <span class="toggle-icon" style="font-size: 10px; color: #888; transition: transform 0.3s;">▼</span>
+                    </div>
                 </div>
                 
                 <!-- BODY: Nội dung ẩn/hiện -->
