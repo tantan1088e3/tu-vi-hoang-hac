@@ -2223,7 +2223,9 @@ a.hl-link:hover {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;              /* Thêm dòng này để thanh giãn hết chiều ngang */
   max-width: 1200px;
+  box-sizing: border-box;   /* Tránh tràn lề khi có padding */
   margin: 0 auto 18px;
   padding: 0 12px;
 }
