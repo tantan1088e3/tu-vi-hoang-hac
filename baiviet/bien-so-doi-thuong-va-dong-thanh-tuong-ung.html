@@ -25,8 +25,8 @@
             --accent: #c5a059;
             --bg-page: #f4f7f4;
             --bg-card: #ffffff;
-            --text-main: #18181b;      /* Đậm nét, tương phản cao thay cho #2c3e50 */
-            --text-muted: #3f3f46;     /* Đậm hơn thay cho #5a6b7c */
+            --text-main: #000000;      /* Đen thuần, không ánh xanh */
+            --text-muted: #222222;     /* Đen xám đậm cho dòng chuyên mục */
             --border-color: #cbd5e1;
         }
 
@@ -280,6 +280,17 @@
 
         .btn-back:hover {
             background: var(--primary-hover);
+        }
+
+        .page-card p,
+        .toc-box a,
+        .sage-quote,
+        .info-box p {
+            color: #000000 !important;
+        }
+
+        .page-card p.sub {
+            color: #222222 !important;
         }
 
         @media (max-width: 850px) {
