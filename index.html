@@ -2253,6 +2253,30 @@ a.hl-link:hover {
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(20, 69, 47, 0.22);
 }
+
+.btn-back-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #14452f;
+  border: 1px solid #c5d9ce;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.btn-back-mini:hover {
+  background: #eaf2ee;
+  border-color: #14452f;
+}
+    
 .tv-year-inline {
   display: flex;
   align-items: center;
@@ -3265,13 +3289,19 @@ a.hl-link:hover {
         <div id="bazi-result-container" style="display: none;">
             <!-- THANH NÚT GẠT CHUYỂN ĐỔI TỨ TRỤ / TỬ VI -->
             <div class="mode-switch-bar">
-                <div class="mode-switch-group">
-                    <button type="button" class="mode-btn active" id="btn-mode-tutru" onclick="switchResultMode('tutru')">
-                        Lá Số Tứ Trụ
+                <div class="mode-switch-bar">
+                    <button type="button" class="btn-back-mini" onclick="resetBaziForm()" title="Lập lá số khác">
+                        ← <span class="btn-back-text">Nhập lại</span>
                     </button>
-                    <button type="button" class="mode-btn" id="btn-mode-tuvi" onclick="switchResultMode('tuvi')">
-                        Lá Số Tử Vi
-                    </button>
+                
+                    <div class="mode-switch-group">
+                        <button type="button" class="mode-btn active" id="btn-mode-tutru" onclick="switchResultMode('tutru')">
+                            Lá Số Tứ Trụ
+                        </button>
+                        <button type="button" class="mode-btn" id="btn-mode-tuvi" onclick="switchResultMode('tuvi')">
+                            Lá Số Tử Vi
+                        </button>
+                    </div>
                 </div>
         
                 <div class="tv-year-inline" id="tv-year-inline" style="display: none;">
