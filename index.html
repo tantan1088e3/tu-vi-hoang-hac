@@ -2294,24 +2294,26 @@ a.hl-link:hover {
 /* Điện thoại: Thu gọn thành icon mũi tên nằm ngang hàng với thanh gạt */
 @media (max-width: 768px) {
   .mode-switch-bar {
-    gap: 10px;
+    gap: 4px;
+    padding: 0 8px;
   }
   .btn-back-mini {
     position: static;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    background: #ffffff;
+    width: auto;                  /* Cho nút tự giãn theo chữ */
+    height: auto;
+    padding: 0 10px;              /* Gọn lại chút cho đủ chỗ trên 1 hàng */
+    background-color: var(--primary);
+    color: #fff !important;    /* Ép màu chữ xanh đậm, tránh bị đè thành màu trắng */
     border-color: #c5d9ce;
     border-radius: 10px;
-    font-size: 18px;
+    font-size: 13px;
   }
   .btn-back-text {
-    display: none;
+    display: inline;              /* Hiện lại chữ */
   }
   .mode-btn {
-    padding: 9px 14px;
-    font-size: 13.5px;
+    padding: 8px 12px;
+    font-size: 13px;
   }
 }
     
