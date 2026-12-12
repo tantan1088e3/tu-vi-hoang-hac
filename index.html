@@ -4239,6 +4239,7 @@ function switchResultMode(mode, skipAutoFetch = false) {
     const yearBox   = document.getElementById("tv-year-inline");
 
     if (mode === "tuvi") {
+        document.getElementById('btnAI').style.display = 'none';
         btnTuTru?.classList.remove("active");
         btnTuVi?.classList.add("active");
         viewTuTru?.classList.add("hh-force-hide");
