@@ -2219,14 +2219,15 @@ a.hl-link:hover {
 
 /* Thanh nút gạt chọn Tử Vi / Tứ Trụ */
 .mode-switch-bar {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  max-width: 1200px;
   margin: 0 auto 18px;
   padding: 0 12px;
 }
+
 .mode-switch-group {
   display: inline-flex;
   background: #eaf2ee;
@@ -2235,6 +2236,7 @@ a.hl-link:hover {
   border: 1px solid #c5d9ce;
   gap: 4px;
 }
+
 .mode-btn {
   padding: 9px 24px;
   border: none;
@@ -2247,23 +2249,30 @@ a.hl-link:hover {
   cursor: pointer;
   transition: all 0.18s ease;
 }
-.mode-btn:hover { background: #dceae2; }
+
+.mode-btn:hover {
+  background: #dceae2;
+}
+
 .mode-btn.active {
   background: #14452f;
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(20, 69, 47, 0.22);
 }
 
+/* Nút quay lại: PC ghim sát mép trái để không đẩy lệch thanh gạt */
 .btn-back-mini {
+  position: absolute;
+  left: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 14px;
-  background: #ffffff;
+  padding: 8px 14px;
+  background: transparent;
   color: #14452f;
-  border: 1px solid #c5d9ce;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -2274,7 +2283,31 @@ a.hl-link:hover {
 
 .btn-back-mini:hover {
   background: #eaf2ee;
-  border-color: #14452f;
+  border-color: #c5d9ce;
+}
+
+/* Điện thoại: Thu gọn thành icon mũi tên nằm ngang hàng với thanh gạt */
+@media (max-width: 768px) {
+  .mode-switch-bar {
+    gap: 10px;
+  }
+  .btn-back-mini {
+    position: static;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: #ffffff;
+    border-color: #c5d9ce;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .btn-back-text {
+    display: none;
+  }
+  .mode-btn {
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
 }
     
 .tv-year-inline {
