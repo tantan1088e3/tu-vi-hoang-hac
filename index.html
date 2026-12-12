@@ -2219,15 +2219,18 @@ a.hl-link:hover {
 
 /* Thanh nút gạt chọn Tử Vi / Tứ Trụ */
 .mode-switch-bar {
-  position: relative;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;              /* Thêm dòng này để thanh giãn hết chiều ngang */
-  max-width: 1200px;
-  box-sizing: border-box;   /* Tránh tràn lề khi có padding */
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: stretch;
+  gap: 10px;
   margin: 0 auto 18px;
   padding: 0 12px;
+}
+
+/* Xóa margin thừa đẩy lệch các phần tử con */
+.mode-switch-bar > * {
+  margin: 0 !important;
 }
 
 .mode-switch-group {
