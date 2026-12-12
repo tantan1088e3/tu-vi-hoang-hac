@@ -1630,6 +1630,8 @@
         transform: none; /* Tắt hiệu ứng nhấc lên trên điện thoại */
     }
 }
+
+
 </style>
 <style>
 .ln-wave-wrapper {
@@ -3129,6 +3131,12 @@ a.hl-link:hover {
     letter-spacing: 0.6px;
     color: #1b4332;
     opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  #view-tuvi-wrapper {
+    padding-bottom: 64px;
+  }
 }
 
 </style>
@@ -5815,16 +5823,31 @@ function scrollToNotifyBox() {
 }
     
 
+function applyAiButtonMobileStyle(btn) {
+    btn.style.position = "fixed";
+    btn.style.left = "auto";
+    btn.style.right = "14px";
+    btn.style.bottom = "14px";
+    btn.style.top = "auto";
+    btn.style.width = "auto";
+    btn.style.maxWidth = "none";
+    btn.style.padding = "9px 14px";
+    btn.style.borderRadius = "999px";
+    btn.style.display = "inline-flex";
+    btn.style.alignItems = "center";
+    btn.style.gap = "6px";
+    btn.style.transform = "none";
+    btn.style.boxSizing = "border-box";
+}
+
 function setAiButtonUnavailableState(btn) {
     if (!btn) return;
 
-    // Giữ nút bấm được để khách chạm vào là trượt xuống ô nhận thông báo
     btn.disabled = false;
     btn.removeAttribute("aria-disabled");
     btn.classList.remove("ready", "active", "is-ready", "disabled", "is-disabled");
     btn.classList.add("is-waiting");
 
-    // Giữ giao diện dịu mắt nhưng vẫn rõ ràng là bấm được
     btn.style.opacity = "0.92";
     btn.style.filter = "none";
     btn.style.cursor = "pointer";
@@ -5834,6 +5857,17 @@ function setAiButtonUnavailableState(btn) {
         scrollToNotifyBox();
     };
 
+    // Mobile: thu gọn thành 1 nút nhỏ, bấm vào vẫn trượt xuống ô nhận thông báo
+    if (window.innerWidth <= 768) {
+        applyAiButtonMobileStyle(btn);
+        btn.innerHTML = `
+            <span style="font-size: 1rem;">✨</span>
+            <span style="font-size: 13.5px; font-weight: 700; white-space: nowrap;">Luận AI</span>
+        `;
+        return;
+    }
+
+    // PC: giữ nguyên thông báo đầy đủ
     const line1 = "Hệ thống luận mệnh AI miễn phí đang quá tải.";
     const line2 = "👉 Bấm vào đây để nhận bài qua Email / Tele";
     const fullSubText = `${line1}\n${line2}`;
@@ -5861,18 +5895,6 @@ function setAiButtonUnavailableState(btn) {
     const iconEl = btn.querySelector("svg, i, img");
     const iconHtml = iconEl ? iconEl.outerHTML : "";
 
-    if (window.innerWidth <= 768) {
-        btn.style.position = "fixed";
-        btn.style.left = "12px";
-        btn.style.right = "68px";
-        btn.style.bottom = "14px";
-        btn.style.top = "auto";
-        btn.style.width = "auto";
-        btn.style.maxWidth = "none";
-        btn.style.transform = "none";
-        btn.style.boxSizing = "border-box";
-    }
-
     btn.innerHTML = `
         ${iconHtml}
         <span class="ai-btn-text-wrap" style="display:flex;flex-direction:column;text-align:left;gap:2px;">
@@ -5888,18 +5910,18 @@ function setAiButtonReadyState(btn) {
     btn.disabled = false;
     btn.style.opacity = "1";
     btn.style.cursor = "pointer";
-    
+
+    // Mobile: thu gọn thành nút viên thuốc nhỏ góc phải dưới
     if (window.innerWidth <= 768) {
-        btn.style.position = "fixed";
-        btn.style.left = "12px";
-        btn.style.right = "68px";
-        btn.style.bottom = "14px";
-        btn.style.top = "auto";
-        btn.style.width = "auto";
-        btn.style.maxWidth = "none";
-        btn.style.transform = "none";
-        btn.style.boxSizing = "border-box";
+        applyAiButtonMobileStyle(btn);
+        btn.innerHTML = `
+            <span style="font-size: 1rem;">✨</span>
+            <span style="font-size: 13.5px; font-weight: 700; white-space: nowrap;">Luận AI</span>
+        `;
+        return;
     }
+
+    // PC: giữ nguyên bản đầy đủ
     btn.innerHTML = `
         <span style="font-size: 1.25rem;">✨</span>
         <div style="line-height: 1.35; text-align: left;">
