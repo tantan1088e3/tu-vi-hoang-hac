@@ -4423,6 +4423,13 @@ async function lapLaSoTuViTuForm(forceReload = false) {
 
             // Truyền thêm cauHoi và notifyEmail xuống renderBaziResult
             renderBaziResult(response.data, { year, month, day, hour, minute }, genderInt, cauHoi, notifyEmail);
+
+            const isAiLimited = Boolean(response.ai_limit_warning);
+            if (isAiLimited) {
+                stopExistingAiPolling();
+                setAiButtonLimitReachedState(document.getElementById('btnAI'));
+            }
+            
             window.scrollTo({ top: 0, behavior: 'smooth' }); 
         } else {
             alert("Lỗi từ máy chủ: " + JSON.stringify(response));
@@ -5731,6 +5738,43 @@ function showErrorOnButton(btn, msg) {
     setTimeout(() => {
         resetAiButton(btn);
     }, 4500);
+}
+
+function setAiButtonLimitReachedState(btn) {
+    if (!btn) return;
+
+    // 1. Tắt hết hiệu ứng loading / progress bar
+    btn.classList.remove("ready", "active", "is-ready", "is-waiting", "loading");
+    btn.classList.add("disabled", "is-disabled");
+
+    // 2. Khóa cứng nút, làm mờ và chặn click
+    btn.disabled = true;
+    btn.setAttribute("aria-disabled", "true");
+    btn.onclick = null;
+    btn.style.pointerEvents = "none";
+    btn.style.opacity = "0.55";
+    btn.style.filter = "grayscale(60%)";
+    btn.style.cursor = "not-allowed";
+    btn.style.boxShadow = "none";
+
+    // 3. Giao diện Mobile
+    if (window.innerWidth <= 768) {
+        applyAiButtonMobileStyle(btn);
+        btn.innerHTML = `
+            <span style="font-size: 0.95rem;">🔒</span>
+            <span style="font-size: 13px; font-weight: 700; white-space: nowrap;">Hết lượt (3/3)</span>
+        `;
+        return;
+    }
+
+    // 4. Giao diện PC
+    btn.innerHTML = `
+        <span style="font-size: 1.2rem;">🔒</span>
+        <div style="line-height: 1.35; text-align: left;">
+            <div style="font-size: 0.95rem; font-weight: bold;">Đã hết lượt miễn phí (3/3)</div>
+            <div style="font-size: 0.75rem; opacity: 0.85;">Lượt mới sẽ mở lại vào 00:00 ngày mai</div>
+        </div>
+    `;
 }
 
 function resetAiButton(btn) {
