@@ -3625,6 +3625,22 @@ a.hl-link:hover {
     margin-right: 0 !important;
     box-sizing: border-box !important;
   }
+
+#bocTachSection .other-stars {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c5346;
+}
+
+#bocTachSection .other-stars-label {
+  font-weight: 600;
+  color: #4a4238;
+}
+
+#bocTachSection .other-stars-list {
+  color: #6b6257;
+}
     
 </style>
 
@@ -8091,13 +8107,16 @@ document.addEventListener("DOMContentLoaded", () => {
       chinhTinhHtml = `<div class="chinh-tinh-item"><div class="star-name">Vô Chính Diệu</div></div>`;
     }
 
-    const chips = [
-      ...(c.cach_cuc || []).map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai")),
-      ...(c.bo_sao_hoi_tu || []).map(b => {
+    const cachCucChips = (c.cach_cuc || [])
+      .map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai"))
+      .join("");
+
+    const boSaoChips = (c.bo_sao_hoi_tu || [])
+      .map(b => {
         const variant = b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung");
         return buildChipHtml(b.code, b.ten, "", variant);
       })
-    ].join("");
+      .join("");
 
     const alertDetails = (c.bo_sao_hoi_tu || [])
       .filter(b => b.chi_tiet && b.chi_tiet.trim() !== "")
@@ -8106,8 +8125,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const otherStarsHtml = (c.phu_tinh_khac && c.phu_tinh_khac.length) ? `
       <div class="other-stars">
-        <span class="other-stars-title">Phụ tinh khác (${c.phu_tinh_khac.length}):</span>
-        <p>${c.phu_tinh_khac.join(", ")}</p>
+        <span class="other-stars-label">Phụ tinh khác (${c.phu_tinh_khac.length}):</span>
+        <span class="other-stars-list">${c.phu_tinh_khac.join(", ")}</span>
       </div>
     ` : "";
 
@@ -8122,10 +8141,16 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         ${chinhTinhHtml}
-        ${chips ? `
+        ${cachCucChips ? `
           <div class="substar-row">
-            <span class="lbl">Cách cục & Bộ sao hội tụ (bấm để xem giải nghĩa):</span>
-            <div class="chip-wrap" style="margin-top:6px;">${chips}</div>
+            <span class="lbl">Cách cục (bấm để xem giải nghĩa):</span>
+            <div class="chip-wrap" style="margin-top:6px;">${cachCucChips}</div>
+          </div>
+        ` : ""}
+        ${boSaoChips ? `
+          <div class="substar-row">
+            <span class="lbl">Bộ sao hội tụ${cachCucChips ? "" : " (bấm để xem giải nghĩa)"}:</span>
+            <div class="chip-wrap" style="margin-top:6px;">${boSaoChips}</div>
           </div>
         ` : ""}
         ${alertDetails}
