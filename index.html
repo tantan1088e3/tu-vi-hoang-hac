@@ -3244,23 +3244,22 @@ a.hl-link:hover {
 }
 
 #bocTachSection {
-  max-width: 680px;
-  margin: 20px auto 40px;
-  padding: 0 14px;
+  width: 100%;
+  max-width: 960px; /* nếu lá số của bạn rộng hơn, tăng lên 1000px hoặc 100% */
+  margin: 24px auto 40px;
+  padding: 0;
 }
-
-#bocTachSection .page-header {
+#bocTachSection .bt-header {
   text-align: center;
   margin-bottom: 18px;
 }
-#bocTachSection .page-header h1 {
+#bocTachSection .bt-header h1 {
   margin: 0 0 4px;
-  font-size: 1.28rem;
+  font-size: 1.3rem;
   color: var(--bt-primary);
-  letter-spacing: 0.4px;
 }
-#bocTachSection .page-header .sub {
-  font-size: 0.86rem;
+#bocTachSection .bt-header .sub {
+  font-size: 0.88rem;
   color: var(--bt-muted);
 }
 
@@ -3594,6 +3593,30 @@ a.hl-link:hover {
 }
 #explainSheet .sheet-body { font-size: 0.94rem; line-height: 1.6; color: var(--bt-ink); min-height: 60px; }
 #explainSheet .sheet-loading { color: var(--bt-gold); font-style: italic; }
+
+#bocTachSection .cung-scroll-list {
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#bocTachSection .chip {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#bocTachSection .chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  filter: brightness(0.97);
+}
+#bocTachSection .chip-info-icon {
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-left: 2px;
+}
   </style>
 
 </head>
@@ -4093,10 +4116,10 @@ a.hl-link:hover {
                         <div class="tv-detail-panel" id="tv-detail-panel"></div>
 
                         <div class="app-wrap" id="bocTachSection" style="display: none;">
-                            <header class="page-header">
+                            <div class="bt-header">
                               <h1>KHÁM TỔNG QUÁT LÁ SỐ TỬ VI</h1>
                               <div class="sub" id="headerSubtitle">Đang bóc tách cấu trúc lá số...</div>
-                            </header>
+                            </div>
                         
                             <!-- KHỐI 1: CĂN BẢN & THẾ ĐỨNG (GRID 2x2) -->
                             <section class="card">
@@ -4148,10 +4171,9 @@ a.hl-link:hover {
                             <section class="card">
                               <div class="card-head">
                                 <h2 class="card-title">6. Bóc Tách 12 Cung</h2>
-                                <span class="card-hint">Vuốt ngang chọn cung</span>
+                                <span class="card-hint">Cuộn xuống để xem hết 12 cung</span>
                               </div>
-                              <div class="cung-scroller" id="cungScroller"></div>
-                              <div class="cung-panel" id="cungPanel"></div>
+                              <div class="cung-scroll-list" id="cungScrollList"></div>
                             </section>
                           </div>
                         
@@ -7853,12 +7875,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (code && name) openExplainSheet(code, name);
     });
 
-    function buildChipHtml(code, name, subText, variant) {
+   function buildChipHtml(code, name, subText, variant) {
       const esc = (s) => String(s || "").replace(/"/g, "&quot;");
       return `
-        <button type="button" class="chip ${variant} js-explain-chip" data-code="${esc(code)}" data-name="${esc(name)}">
+        <button type="button" class="chip ${variant} js-explain-chip" data-code="${esc(code)}" data-name="${esc(name)}" title="Bấm để xem giải nghĩa">
           <span>${name}</span>
           ${subText ? `<small>• ${subText}</small>` : ""}
+          <span class="chip-info-icon">ⓘ</span>
         </button>
       `;
     }
@@ -8033,67 +8056,52 @@ document.addEventListener("DOMContentLoaded", () => {
       render12CungScroller();
     }
 
-    function render12CungScroller() {
-      const scroller = document.getElementById("cungScroller");
-      scroller.innerHTML = current12Cung.map((c, idx) => `
-        <button type="button" class="cung-pill ${idx === 0 ? "active" : ""}" onclick="selectCungTab(${idx})">
-          ${c.ten_cung}${c.la_cung_than ? " (Thân)" : ""} • ${c.dia_chi}
-        </button>
-      `).join("");
+    function render12CungList() {
+  const listEl = document.getElementById("cungScrollList");
+  if (!listEl) return;
 
-      if (current12Cung.length > 0) selectCungTab(0);
+  listEl.innerHTML = current12Cung.map((c) => {
+    let chinhTinhHtml = "";
+    if (c.chinh_tinh && c.chinh_tinh.length) {
+      chinhTinhHtml = c.chinh_tinh.map(s => `
+        <div class="chinh-tinh-item">
+          <div class="star-name">${s.ten} (${s.dac_tinh})</div>
+          <div class="star-desc">${s.tinh_chat}</div>
+        </div>
+      `).join("");
+    } else if (c.chinh_tinh_muon && c.chinh_tinh_muon.length) {
+      chinhTinhHtml = `
+        <div class="chinh-tinh-item">
+          <div class="star-name">Vô Chính Diệu (Mượn sao xung chiếu)</div>
+          ${c.chinh_tinh_muon.map(s => `<div class="star-desc">• <strong>${s.ten} (${s.dac_tinh}):</strong> ${s.tinh_chat}</div>`).join("")}
+        </div>
+      `;
+    } else {
+      chinhTinhHtml = `<div class="chinh-tinh-item"><div class="star-name">Vô Chính Diệu</div></div>`;
     }
 
-    function selectCungTab(index) {
-      document.querySelectorAll(".cung-pill").forEach((btn, i) => {
-        btn.classList.toggle("active", i === index);
-      });
+    const chips = [
+      ...(c.cach_cuc || []).map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai")),
+      ...(c.bo_sao_hoi_tu || []).map(b => {
+        const variant = b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung");
+        return buildChipHtml(b.code, b.ten, "", variant);
+      })
+    ].join("");
 
-      const c = current12Cung[index];
+    const alertDetails = (c.bo_sao_hoi_tu || [])
+      .filter(b => b.chi_tiet && b.chi_tiet.trim() !== "")
+      .map(b => `<div class="detail-alert-box">⚠️ <strong>${b.ten}:</strong> ${b.chi_tiet}</div>`)
+      .join("");
 
-      // 1. Chính tinh hoặc Chính tinh mượn
-      let chinhTinhHtml = "";
-      if (c.chinh_tinh && c.chinh_tinh.length) {
-        chinhTinhHtml = c.chinh_tinh.map(s => `
-          <div class="chinh-tinh-item">
-            <div class="star-name">${s.ten} (${s.dac_tinh})</div>
-            <div class="star-desc">${s.tinh_chat}</div>
-          </div>
-        `).join("");
-      } else if (c.chinh_tinh_muon && c.chinh_tinh_muon.length) {
-        chinhTinhHtml = `
-          <div class="chinh-tinh-item">
-            <div class="star-name">Vô Chính Diệu (Mượn sao xung chiếu)</div>
-            ${c.chinh_tinh_muon.map(s => `<div class="star-desc">• <strong>${s.ten} (${s.dac_tinh}):</strong> ${s.tinh_chat}</div>`).join("")}
-          </div>
-        `;
-      } else {
-        chinhTinhHtml = `<div class="chinh-tinh-item"><div class="star-name">Vô Chính Diệu</div></div>`;
-      }
+    const otherStarsHtml = (c.phu_tinh_khac && c.phu_tinh_khac.length) ? `
+      <details class="other-stars">
+        <summary>Xem thêm ${c.phu_tinh_khac.length} phụ tinh khác</summary>
+        <p>${c.phu_tinh_khac.join(", ")}</p>
+      </details>
+    ` : "";
 
-      // 2. Chip Cách cục & Bộ sao hội tụ + Box cảnh báo riêng cho các mục có chi_tiet
-      const chips = [
-        ...(c.cach_cuc || []).map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai")),
-        ...(c.bo_sao_hoi_tu || []).map(b => {
-          const variant = b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung");
-          return buildChipHtml(b.code, b.ten, "", variant);
-        })
-      ].join("");
-
-      const alertDetails = (c.bo_sao_hoi_tu || [])
-        .filter(b => b.chi_tiet && b.chi_tiet.trim() !== "")
-        .map(b => `<div class="detail-alert-box">⚠️ <strong>${b.ten}:</strong> ${b.chi_tiet}</div>`)
-        .join("");
-
-      // 3. Phụ tinh khác ẩn trong <details> (tương đương ExpansionTile)
-      const otherStarsHtml = (c.phu_tinh_khac && c.phu_tinh_khac.length) ? `
-        <details class="other-stars">
-          <summary>Xem thêm ${c.phu_tinh_khac.length} phụ tinh khác</summary>
-          <p>${c.phu_tinh_khac.join(", ")}</p>
-        </details>
-      ` : "";
-
-      document.getElementById("cungPanel").innerHTML = `
+    return `
+      <div class="cung-panel">
         <div class="cung-panel-head">
           <div class="cung-panel-name">
             Cung ${c.ten_cung} (${c.dia_chi}) ${c.la_cung_than ? "• CƯ THÂN" : ""}
@@ -8102,46 +8110,43 @@ document.addEventListener("DOMContentLoaded", () => {
             Đại vận ${c.dai_van} • ${c.trang_sinh} ${c.tuan_triet.length ? `• Gặp ${c.tuan_triet.join(", ")}` : ""}
           </div>
         </div>
-
         ${chinhTinhHtml}
-
         ${chips ? `
           <div class="substar-row">
-            <span class="lbl">Cách cục & Bộ sao hội tụ (chạm để xem):</span>
+            <span class="lbl">Cách cục & Bộ sao hội tụ (bấm để xem giải nghĩa):</span>
             <div class="chip-wrap" style="margin-top:6px;">${chips}</div>
           </div>
         ` : ""}
-
         ${alertDetails}
-
         ${c.tu_hoa.length ? `<div class="substar-row"><span class="lbl">Tứ hóa:</span> ${c.tu_hoa.join(", ")}</div>` : ""}
         ${c.luc_cat.length ? `<div class="substar-row"><span class="lbl">Lục cát:</span> ${c.luc_cat.join(", ")}</div>` : ""}
         ${c.luc_sat.length ? `<div class="substar-row"><span class="lbl">Lục sát:</span> ${c.luc_sat.join(", ")}</div>` : ""}
         ${c.cuu_giai.length ? `<div class="substar-row"><span class="lbl">Sao cứu giải:</span> ${c.cuu_giai.join(", ")}</div>` : ""}
         ${c.phu_tinh_noi_bat.length ? `<div class="substar-row"><span class="lbl">Phụ tinh nổi bật:</span> ${c.phu_tinh_noi_bat.join(", ")}</div>` : ""}
-
         ${otherStarsHtml}
-      `;
-    }
+      </div>
+    `;
+  }).join("");
+}
 
     /* ================= GỌI API GIẢI THÍCH CÁCH CỤC ================= */
     async function openExplainSheet(code, name) {
       const sheet = document.getElementById("explainSheet");
       const titleEl = document.getElementById("sheetTitle");
       const bodyEl = document.getElementById("sheetBody");
-
+    
       titleEl.textContent = name;
       sheet.classList.add("open");
-
+    
       if (explainRamCache[code]) {
         bodyEl.textContent = explainRamCache[code];
         return;
       }
-
+    
       bodyEl.innerHTML = `<span class="sheet-loading">Đang thỉnh Cụ Hạc giải nghĩa...</span>`;
-
+    
       try {
-        const res = await fetch(TV_EXPLAIN_URL, {
+        const res = await fetch("https://api.tuvihoanghac.id.vn/api/giai-thich-cach-cuc", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -8154,9 +8159,10 @@ document.addEventListener("DOMContentLoaded", () => {
           explainRamCache[code] = json.noi_dung;
           bodyEl.textContent = json.noi_dung;
         } else {
-          bodyEl.textContent = json.detail || "Hệ thống AI đang bận, vui lòng thử lại sau ít giây.";
+          bodyEl.textContent = json.detail || `Lỗi máy chủ (${res.status})`;
         }
       } catch (err) {
+        console.error("Lỗi gọi giải thích cách cục:", err);
         bodyEl.textContent = "Không thể kết nối máy chủ giải thích.";
       }
     }
