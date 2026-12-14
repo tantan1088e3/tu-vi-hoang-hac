@@ -4601,22 +4601,6 @@ a.hl-link:hover {
         // ... sau này có bài mới chỉ cần thêm vào đây
     };
 
-    let TUVI_GLOSSARY = {};
-
-    async function loadTuViGlossary() {
-      try {
-        const res = await fetch("https://api.tuvihoanghac.id.vn/api/tuvi-glossary");
-        const json = await res.json();
-        if (json.status === "success" && json.data) {
-          TUVI_GLOSSARY = json.data;
-        }
-      } catch (e) {
-        console.warn("Không tải được từ điển Tử Vi:", e);
-      }
-    }
-    
-    loadTuViGlossary();
-    
     function createKeywordLink(match, cls) {
     const key = match.toLowerCase().trim();
     const internalUrl = BAZI_KEYWORD_LINKS[key];
