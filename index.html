@@ -3615,16 +3615,30 @@ a.hl-link:hover {
   margin-left: 2px;
 }
 
-#view-tuvi-wrapper .tv-laso-box,
+/* Desktop: khớp độ rộng 680px chuẩn A4 với lá số */
+@media (min-width: 769px) {
   #view-tuvi-wrapper #bocTachSection.app-wrap {
-    width: 820px !important;
-    min-width: 820px !important;
-    max-width: 95vw !important;
-    flex-shrink: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    width: 680px !important;
+    min-width: 0 !important;
+    max-width: 680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
     box-sizing: border-box !important;
   }
+}
+
+/* Mobile: khóa gọn 100% chiều ngang màn hình, không làm bung layout */
+@media (max-width: 768px) {
+  #view-tuvi-wrapper #bocTachSection.app-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 6px !important;
+    box-sizing: border-box !important;
+  }
+}
 
 #bocTachSection .other-stars {
   margin-top: 4px;
