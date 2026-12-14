@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khám Tổng Quát Lá Số Tử Vi – Hoàng Hạc</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --card: #fffdf9;
+      --ink: #261e18;
+      --muted: #6e6257;
+      --border: #e5dac9;
+      --primary: #8c2d19;
+      --gold: #a67629;
+      --green: #1f6f4a;
+      --green-bg: #ebf7f1;
+      --green-bd: #b7e1cd;
+      --orange: #b85614;
+      --orange-bg: #fff3eb;
+      --orange-bd: #f5cfb4;
+      --blue: #1e568c;
+      --blue-bg: #edf4fc;
+      --blue-bd: #bfd8f2;
+      --red: #a62626;
+      --red-bg: #fdf0f0;
+      --red-bd: #f0c0c0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .app-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.28rem;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+    .page-header .sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* CARD CHUNG CHO 6 KHỐI */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(38, 30, 24, 0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* KHỐI 1: GRID 2x2 */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-main {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+    .badge.orange { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-bd); }
+    .badge.neutral { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+
+    /* KHỐI 2: 3 DÒNG NGANG */
+    .axis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .axis-row {
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .axis-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .axis-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .axis-val {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .axis-sub {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* KHỐI 3: TUẦN TRIỆT & NHẬT NGUYỆT */
+    .tt-box {
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .tt-line { margin-bottom: 4px; }
+    .tt-status {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.84rem;
+    }
+    .nn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .nn-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .nn-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .nn-pos {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .nn-warn {
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .nn-ok {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--green);
+    }
+
+    /* KHỐI 4: BẢN ĐỒ TỨ HÓA */
+    .tuhoa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .th-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .th-row.loc { background: var(--green-bg); border-color: var(--green-bd); }
+    .th-row.quyen { background: var(--orange-bg); border-color: var(--orange-bd); }
+    .th-row.khoa { background: var(--blue-bg); border-color: var(--blue-bd); }
+    .th-row.ky { background: var(--red-bg); border-color: var(--red-bd); }
+
+    .th-icon {
+      font-size: 1.15rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .th-content { flex: 1; }
+    .th-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .th-row.loc .th-head { color: var(--green); }
+    .th-row.quyen .th-head { color: var(--orange); }
+    .th-row.khoa .th-head { color: var(--blue); }
+    .th-row.ky .th-head { color: var(--red); }
+
+    .th-meta {
+      font-size: 0.83rem;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .th-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* KHỐI 5: CHIP CÁCH CỤC */
+    .chip-group-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 8px 0 6px;
+      text-transform: uppercase;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.dai { background: #fdf7ea; border-color: #e3c488; color: #7c5414; font-weight: 700; }
+    .chip.cat { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); font-weight: 500; }
+    .chip.hung { background: var(--red-bg); border-color: var(--red-bd); color: var(--red); font-weight: 500; }
+    .chip.trung { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue); }
+    .chip small { opacity: 0.8; font-size: 0.76rem; }
+
+    .interact-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .interact-item {
+      background: var(--red-bg);
+      border-left: 3px solid var(--red);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .interact-item strong { color: var(--red); }
+
+    /* KHỐI 6: THANH CUỘN NGANG 12 CUNG + CHI TIẾT */
+    .cung-scroller {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cung-pill {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cung-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cung-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .cung-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cung-panel-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .cung-panel-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chinh-tinh-item {
+      padding: 8px 10px;
+      background: #faf6ee;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .chinh-tinh-item .star-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.93rem;
+    }
+    .chinh-tinh-item .star-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .detail-alert-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      font-size: 0.82rem;
+      color: var(--red);
+    }
+
+    .substar-row {
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+    .substar-row span.lbl {
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    details.other-stars {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      font-size: 0.84rem;
+    }
+    details.other-stars summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+      user-select: none;
+    }
+    details.other-stars p {
+      margin: 6px 0 0;
+      color: var(--ink);
+    }
+
+    /* BOTTOM SHEET / MODAL GIẢI THÍCH */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 13, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px 18px 0 0;
+      border-top: 2px solid var(--gold);
+      padding: 18px 18px 28px;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.22);
+      animation: slideUp 0.18s ease-out;
+    }
+    @media (min-width: 640px) {
+      .sheet-backdrop { align-items: center; padding: 16px; }
+      .sheet-box { border-radius: 16px; border: 1px solid var(--gold); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 4px;
+      background: #d8ccb8;
+      margin: 0 auto 12px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .sheet-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .sheet-body {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--ink);
+      min-height: 60px;
+    }
+    .sheet-loading {
+      color: var(--gold);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="page-header">
+      <h1>KHÁM TỔNG QUÁT LÁ SỐ TỬ VI</h1>
+      <div class="sub" id="headerSubtitle">Đang bóc tách cấu trúc lá số...</div>
+    </header>
+
+    <!-- KHỐI 1: CĂN BẢN & THẾ ĐỨNG (GRID 2x2) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. Căn Bản & Thế Đứng</h2>
+        <span class="card-hint" id="banMenhHeader"></span>
+      </div>
+      <div class="grid-2x2" id="block1Grid"></div>
+    </section>
+
+    <!-- KHỐI 2: KHUNG TRỤC & 2 VÒNG LỚN (3 DÒNG NGANG) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">2. Khung Trục & 2 Vòng Lớn</h2>
+        <span class="card-hint">Tính cách & sức bền</span>
+      </div>
+      <div class="axis-list" id="block2Axis"></div>
+    </section>
+
+    <!-- KHỐI 3: ĐIỂM NGHẼN & GỐC LỤC THÂN -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">3. Điểm Nghẽn & Gốc Lục Thân</h2>
+        <span class="card-hint">Tuần – Triệt & Nhật Nguyệt</span>
+      </div>
+      <div class="tt-box" id="block3TuanTriet"></div>
+      <div class="nn-grid" id="block3NhatNguyet"></div>
+    </section>
+
+    <!-- KHỐI 4: BẢN ĐỒ TỨ HÓA (4 DÒNG DỌC) -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">4. Bản Đồ Tứ Hóa</h2>
+        <span class="card-hint">Dòng chảy Lộc – Quyền – Khoa – Kỵ</span>
+      </div>
+      <div class="tuhoa-list" id="block4TuHoa"></div>
+    </section>
+
+    <!-- KHỐI 5: CÁC THẾ & CÁCH CỤC TRỌNG TÂM -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">5. Các Thế & Cách Cục Trọng Tâm</h2>
+        <span class="card-hint">Chạm vào thẻ để giải nghĩa</span>
+      </div>
+      <div id="block5Content"></div>
+    </section>
+
+    <!-- KHỐI 6: BÓC TÁCH 12 CUNG -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">6. Bóc Tách 12 Cung</h2>
+        <span class="card-hint">Vuốt ngang chọn cung</span>
+      </div>
+      <div class="cung-scroller" id="cungScroller"></div>
+      <div class="cung-panel" id="cungPanel"></div>
+    </section>
+  </div>
+
+  <!-- BOTTOM SHEET / MODAL GIẢI THÍCH -->
+  <div class="sheet-backdrop" id="explainSheet" onclick="closeExplainSheet()">
+    <div class="sheet-box" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="sheetTitle">Đang tra cứu...</h3>
+        <button type="button" class="sheet-close" onclick="closeExplainSheet()">&times;</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const TV_API_BASE = "https://api.tuvihoanghac.id.vn";
+    const TV_BOC_TACH_URL = `${TV_API_BASE}/api/boc-tach-tu-vi`;
+    const TV_EXPLAIN_URL = `${TV_API_BASE}/api/giai-thich-cach-cuc`;
+    const TV_API_KEY = "HoangHac_Web_Public_2026";
+
+    const explainRamCache = {};
+    let current12Cung = [];
+
+    // Suy Đất đóng Mệnh từ địa chi tong_quan.menh_tai
+    function getDatDongMenh(diaChi) {
+      const tuSinh = ["Dần", "Thân", "Tỵ", "Hợi"];
+      const tuMo = ["Thìn", "Tuất", "Sửu", "Mùi"];
+      const tuBai = ["Tý", "Ngọ", "Mão", "Dậu"];
+
+      if (tuSinh.includes(diaChi)) {
+        return { title: `Đất Tứ Sinh (${diaChi})`, desc: "Năng động, thích khởi đầu mới, hay dịch chuyển." };
+      }
+      if (tuMo.includes(diaChi)) {
+        return { title: `Đất Tứ Mộ (${diaChi})`, desc: "Nội tâm, kín đáo, bền bỉ và thiên về tích lũy." };
+      }
+      if (tuBai.includes(diaChi)) {
+        return { title: `Đất Tứ Bại / Đào Hoa (${diaChi})`, desc: "Nhạy cảm, giàu cảm xúc, mạnh về giao tiếp & nghệ thuật." };
+      }
+      return { title: diaChi || "Không rõ", desc: "" };
+    }
+
+    // Event delegation cho mọi chip cách cục / bộ sao
+    document.addEventListener("click", (e) => {
+      const chip = e.target.closest(".js-explain-chip");
+      if (!chip) return;
+      const code = chip.getAttribute("data-code");
+      const name = chip.getAttribute("data-name");
+      if (code && name) openExplainSheet(code, name);
+    });
+
+    function buildChipHtml(code, name, subText, variant) {
+      const esc = (s) => String(s || "").replace(/"/g, "&quot;");
+      return `
+        <button type="button" class="chip ${variant} js-explain-chip" data-code="${esc(code)}" data-name="${esc(name)}">
+          <span>${name}</span>
+          ${subText ? `<small>• ${subText}</small>` : ""}
+        </button>
+      `;
+    }
+
+    async function loadTuViOverview(inputPayload) {
+    try {
+      const res = await fetch(TV_BOC_TACH_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": TV_API_KEY
+        },
+        body: JSON.stringify(inputPayload)
+      });
+      const json = await res.json();
+      if (!res.ok || json.status !== "success") {
+        document.getElementById("headerSubtitle").textContent = json.detail || "Lỗi bóc tách lá số";
+        return;
+      }
+      render6Blocks(inputPayload, json.data);
+    } catch (err) {
+      console.error(err);
+      document.getElementById("headerSubtitle").textContent = "Không thể kết nối máy chủ Tử Vi!";
+    }
+  }
+
+    function render6Blocks(input, data) {
+      const tq = data.tong_quan;
+      document.getElementById("headerSubtitle").textContent =
+        `${input.ten || "Đương số"} • ${input.ngay}/${input.thang}/${input.nam} • Năm xem ${input.nam_xem}`;
+
+      /* ================= KHỐI 1: CĂN BẢN & THẾ ĐỨNG (GRID 2x2) ================= */
+      document.getElementById("banMenhHeader").textContent = `${tq.ban_menh} • ${tq.cuc}`;
+
+      const isThuanLy = (tq.am_duong || "").toLowerCase().includes("thuận");
+      const isCucHoaSinh = /sinh|hòa/i.test(tq.cuc_menh || "");
+      const datMenh = getDatDongMenh(tq.menh_tai);
+
+      document.getElementById("block1Grid").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">Âm Dương</div>
+          <span class="badge ${isThuanLy ? "green" : "orange"}">${tq.am_duong}</span>
+          <div class="stat-desc">${isThuanLy ? "Bối cảnh dễ thuận dòng thời thế." : "Thường phải tự nỗ lực nghịch sóng."}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Cục – Mệnh</div>
+          <span class="badge ${isCucHoaSinh ? "green" : "orange"}">${tq.cuc_menh}</span>
+          <div class="stat-desc">${tq.cuc} với ${tq.ban_menh}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Đất Đóng Mệnh</div>
+          <div class="stat-main">${datMenh.title}</div>
+          <div class="stat-desc">${datMenh.desc}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Thế Mệnh</div>
+          <span class="badge ${tq.menh_vcd ? "orange" : "neutral"}">
+            ${tq.menh_vcd ? "Vô Chính Diệu" : "Chính Diệu Tọa Thủ"}
+          </span>
+          <div class="stat-desc">${tq.menh_vcd ? "Linh hoạt, chịu ảnh hưởng mạnh từ xung chiếu." : "Có chủ tinh định hình bản sắc rõ nét."}</div>
+        </div>
+      `;
+
+      /* ================= KHỐI 2: KHUNG TRỤC & 2 VÒNG LỚN ================= */
+      document.getElementById("block2Axis").innerHTML = `
+        <div class="axis-row">
+          <div class="axis-top">
+            <span class="axis-label">Vòng Thái Tuế</span>
+            <span class="axis-val">${tq.vong_thai_tue.tam_hop} • ${tq.vong_thai_tue.sao_tai_menh}</span>
+          </div>
+        </div>
+        <div class="axis-row">
+          <div class="axis-top">
+            <span class="axis-label">Vòng Tràng Sinh</span>
+            <span class="axis-val">${tq.vong_trang_sinh.sao_tai_menh} tại Mệnh</span>
+          </div>
+        </div>
+        <div class="axis-row">
+          <div class="axis-top">
+            <span class="axis-label">Cung Thân (Hậu vận)</span>
+            <span class="axis-val">Thân cư ${tq.than_cu.cung} (${tq.than_cu.dia_chi})</span>
+          </div>
+          <div class="axis-sub">${tq.than_cu.y_nghia_hau_van}</div>
+        </div>
+      `;
+
+      /* ================= KHỐI 3: ĐIỂM NGHẼN & GỐC LỤC THÂN ================= */
+      const tt = tq.tuan_triet;
+      document.getElementById("block3TuanTriet").innerHTML = `
+        <div class="tt-line"><strong>Tuần:</strong> ${(tt.tuan || []).join(" – ") || "Không"}</div>
+        <div class="tt-line"><strong>Triệt:</strong> ${(tt.triet || []).join(" – ") || "Không"}</div>
+        <div class="tt-status">Trạng thái: ${tt.anh_huong_menh_than}</div>
+      `;
+
+      const renderNhatNguyetCard = (title, obj) => {
+        const warns = [
+          ...(obj.tuan_triet || []).map(x => `Gặp ${x}`),
+          ...(obj.luc_sat_dong_cung || [])
+        ];
+        return `
+          <div class="nn-card">
+            <div class="nn-title">${title}</div>
+            <div class="nn-pos">${obj.cung} (${obj.dia_chi}) • [${obj.dac_tinh}]</div>
+            ${warns.length
+              ? `<div class="nn-warn">⚠️ ${warns.join(", ")}</div>`
+              : `<div class="nn-ok">✓ Không bị Tuần/Triệt hay Lục Sát xâm phạm</div>`
+            }
+          </div>
+        `;
+      };
+      document.getElementById("block3NhatNguyet").innerHTML =
+        renderNhatNguyetCard("Thái Dương (Cha / Danh)", tq.nhat_nguyet.thai_duong) +
+        renderNhatNguyetCard("Thái Âm (Mẹ / Tài)", tq.nhat_nguyet.thai_am);
+
+      /* ================= KHỐI 4: BẢN ĐỒ TỨ HÓA ================= */
+      const tuHoaMeta = {
+        "Hóa lộc":   { cls: "loc",   icon: "🍀", role: "Tài lộc, duyên lành & cơ hội thuận lợi" },
+        "Hóa quyền": { cls: "quyen", icon: "⚡", role: "Năng lực kiểm soát, thực quyền & áp lực gánh vác" },
+        "Hóa khoa":  { cls: "khoa",  icon: "📜", role: "Trí tuệ, uy tín, quý nhân & khả năng giải cứu" },
+        "Hóa kỵ":    { cls: "ky",    icon: "🔥", role: "Nút thắt, nỗi lo tâm trí & bài học nợ nghiệp" }
+      };
+
+      document.getElementById("block4TuHoa").innerHTML = (data.tu_hoa || []).map(item => {
+        const key = Object.keys(tuHoaMeta).find(k => item.ten.toLowerCase().includes(k.toLowerCase())) || "Hóa lộc";
+        const meta = tuHoaMeta[key];
+        const saoDongCung = (item.chinh_tinh_dong_cung || []).join(", ");
+        return `
+          <div class="th-row ${meta.cls}">
+            <div class="th-icon">${meta.icon}</div>
+            <div class="th-content">
+              <div class="th-head">
+                <span>${item.ten} ${item.dac_tinh ? `(${item.dac_tinh})` : ""}</span>
+                <span>Cung ${item.cung} (${item.dia_chi})</span>
+              </div>
+              <div class="th-meta">Đồng cung: <strong>${saoDongCung || "Không có chính tinh"}</strong></div>
+              <div class="th-role">${meta.role}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      /* ================= KHỐI 5: CÁC THẾ & CÁCH CỤC TRỌNG TÂM ================= */
+      const the = data.cac_the_va_bo_sao;
+      const daiChips = (the.dai_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "dai")).join("");
+      const catChips = (the.cat_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "cat")).join("");
+      const hungChips = [
+        ...(the.hung_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "hung")),
+        ...(the.the_giap_cung || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "hung"))
+      ].join("");
+
+      const tuongTacHtml = (the.tuong_tac_sao || []).length ? `
+        <div class="interact-box">
+          <div class="chip-group-label" style="margin:0;">Tương Tác Sao Trọng Yếu</div>
+          ${the.tuong_tac_sao.map(tt => `
+            <div class="interact-item">
+              <strong>[${tt.cung}] ${tt.bo_sao}:</strong> ${tt.mo_ta}
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      document.getElementById("block5Content").innerHTML = `
+        ${daiChips ? `<div class="chip-group-label">Đại Cách</div><div class="chip-wrap">${daiChips}</div>` : ""}
+        ${catChips ? `<div class="chip-group-label">Cát Cách</div><div class="chip-wrap">${catChips}</div>` : ""}
+        ${hungChips ? `<div class="chip-group-label">Hung Cách & Thế Giáp Cung</div><div class="chip-wrap">${hungChips}</div>` : ""}
+        ${(!daiChips && !catChips && !hungChips) ? `<div style="color:var(--muted);font-size:0.88rem;">Không ghi nhận cách cục đặc biệt.</div>` : ""}
+        ${tuongTacHtml}
+      `;
+
+      /* ================= KHỐI 6: BÓC TÁCH 12 CUNG ================= */
+      current12Cung = data.boc_tach_12_cung || [];
+      render12CungScroller();
+    }
+
+    function render12CungScroller() {
+      const scroller = document.getElementById("cungScroller");
+      scroller.innerHTML = current12Cung.map((c, idx) => `
+        <button type="button" class="cung-pill ${idx === 0 ? "active" : ""}" onclick="selectCungTab(${idx})">
+          ${c.ten_cung}${c.la_cung_than ? " (Thân)" : ""} • ${c.dia_chi}
+        </button>
+      `).join("");
+
+      if (current12Cung.length > 0) selectCungTab(0);
+    }
+
+    function selectCungTab(index) {
+      document.querySelectorAll(".cung-pill").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      const c = current12Cung[index];
+
+      // 1. Chính tinh hoặc Chính tinh mượn
+      let chinhTinhHtml = "";
+      if (c.chinh_tinh && c.chinh_tinh.length) {
+        chinhTinhHtml = c.chinh_tinh.map(s => `
+          <div class="chinh-tinh-item">
+            <div class="star-name">${s.ten} (${s.dac_tinh})</div>
+            <div class="star-desc">${s.tinh_chat}</div>
+          </div>
+        `).join("");
+      } else if (c.chinh_tinh_muon && c.chinh_tinh_muon.length) {
+        chinhTinhHtml = `
+          <div class="chinh-tinh-item">
+            <div class="star-name">Vô Chính Diệu (Mượn sao xung chiếu)</div>
+            ${c.chinh_tinh_muon.map(s => `<div class="star-desc">• <strong>${s.ten} (${s.dac_tinh}):</strong> ${s.tinh_chat}</div>`).join("")}
+          </div>
+        `;
+      } else {
+        chinhTinhHtml = `<div class="chinh-tinh-item"><div class="star-name">Vô Chính Diệu</div></div>`;
+      }
+
+      // 2. Chip Cách cục & Bộ sao hội tụ + Box cảnh báo riêng cho các mục có chi_tiet
+      const chips = [
+        ...(c.cach_cuc || []).map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai")),
+        ...(c.bo_sao_hoi_tu || []).map(b => {
+          const variant = b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung");
+          return buildChipHtml(b.code, b.ten, "", variant);
+        })
+      ].join("");
+
+      const alertDetails = (c.bo_sao_hoi_tu || [])
+        .filter(b => b.chi_tiet && b.chi_tiet.trim() !== "")
+        .map(b => `<div class="detail-alert-box">⚠️ <strong>${b.ten}:</strong> ${b.chi_tiet}</div>`)
+        .join("");
+
+      // 3. Phụ tinh khác ẩn trong <details> (tương đương ExpansionTile)
+      const otherStarsHtml = (c.phu_tinh_khac && c.phu_tinh_khac.length) ? `
+        <details class="other-stars">
+          <summary>Xem thêm ${c.phu_tinh_khac.length} phụ tinh khác</summary>
+          <p>${c.phu_tinh_khac.join(", ")}</p>
+        </details>
+      ` : "";
+
+      document.getElementById("cungPanel").innerHTML = `
+        <div class="cung-panel-head">
+          <div class="cung-panel-name">
+            Cung ${c.ten_cung} (${c.dia_chi}) ${c.la_cung_than ? "• CƯ THÂN" : ""}
+          </div>
+          <div class="cung-panel-meta">
+            Đại vận ${c.dai_van} • ${c.trang_sinh} ${c.tuan_triet.length ? `• Gặp ${c.tuan_triet.join(", ")}` : ""}
+          </div>
+        </div>
+
+        ${chinhTinhHtml}
+
+        ${chips ? `
+          <div class="substar-row">
+            <span class="lbl">Cách cục & Bộ sao hội tụ (chạm để xem):</span>
+            <div class="chip-wrap" style="margin-top:6px;">${chips}</div>
+          </div>
+        ` : ""}
+
+        ${alertDetails}
+
+        ${c.tu_hoa.length ? `<div class="substar-row"><span class="lbl">Tứ hóa:</span> ${c.tu_hoa.join(", ")}</div>` : ""}
+        ${c.luc_cat.length ? `<div class="substar-row"><span class="lbl">Lục cát:</span> ${c.luc_cat.join(", ")}</div>` : ""}
+        ${c.luc_sat.length ? `<div class="substar-row"><span class="lbl">Lục sát:</span> ${c.luc_sat.join(", ")}</div>` : ""}
+        ${c.cuu_giai.length ? `<div class="substar-row"><span class="lbl">Sao cứu giải:</span> ${c.cuu_giai.join(", ")}</div>` : ""}
+        ${c.phu_tinh_noi_bat.length ? `<div class="substar-row"><span class="lbl">Phụ tinh nổi bật:</span> ${c.phu_tinh_noi_bat.join(", ")}</div>` : ""}
+
+        ${otherStarsHtml}
+      `;
+    }
+
+    /* ================= GỌI API GIẢI THÍCH CÁCH CỤC ================= */
+    async function openExplainSheet(code, name) {
+      const sheet = document.getElementById("explainSheet");
+      const titleEl = document.getElementById("sheetTitle");
+      const bodyEl = document.getElementById("sheetBody");
+
+      titleEl.textContent = name;
+      sheet.classList.add("open");
+
+      if (explainRamCache[code]) {
+        bodyEl.textContent = explainRamCache[code];
+        return;
+      }
+
+      bodyEl.innerHTML = `<span class="sheet-loading">Đang thỉnh Cụ Hạc giải nghĩa...</span>`;
+
+      try {
+        const res = await fetch(TV_EXPLAIN_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": TV_API_KEY
+          },
+          body: JSON.stringify({ code, name })
+        });
+        const json = await res.json();
+        if (res.ok && json.status === "success") {
+          explainRamCache[code] = json.noi_dung;
+          bodyEl.textContent = json.noi_dung;
+        } else {
+          bodyEl.textContent = json.detail || "Hệ thống AI đang bận, vui lòng thử lại sau ít giây.";
+        }
+      } catch (err) {
+        bodyEl.textContent = "Không thể kết nối máy chủ giải thích.";
+      }
+    }
+
+    function closeExplainSheet() {
+      document.getElementById("explainSheet").classList.remove("open");
+    }
+
+    // Dữ liệu mẫu để bạn mở file test ngay trên trình duyệt
+    loadTuViOverview({
+      ten: "Hien",
+      ngay: 22,
+      thang: 10,
+      nam: 1987,
+      gio: 8,
+      gioi_tinh: 1,
+      duong_lich: true,
+      nam_xem: 2027
+    });
+  </script>
+</body>
+</html>
