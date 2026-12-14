@@ -4760,7 +4760,7 @@ function filterKienThuc(cat, btn) {
         return { can: "", chi: "", god: "" };
     }
 
-    const TV_API_URL = "https://api.tuvihoanghac.id.vn/api/lap-tu-vi";
+const TV_API_URL = "https://api.tuvihoanghac.id.vn/api/lap-tu-vi";
 const TV_API_KEY = "HoangHac_Web_Public_2026";
 
 let _formMode = "tutru";     // Mặc định chọn Tử Vi trên form
@@ -4909,6 +4909,12 @@ async function lapLaSoTuViTuForm(forceReload = false) {
         return;
     }
 
+    const payload = {
+        ten, ngay, thang, nam, gio, gioi_tinh,
+        duong_lich: true,
+        nam_xem
+    };
+
     const loadingScreen = document.getElementById("loadingOverlay");
     if (loadingScreen) loadingScreen.style.display = "flex";
 
@@ -4923,11 +4929,7 @@ async function lapLaSoTuViTuForm(forceReload = false) {
         const res = await fetch(TV_API_URL, {
             method: "POST",
             headers,
-            body: JSON.stringify({
-                ten, ngay, thang, nam, gio, gioi_tinh,
-                duong_lich: true,
-                nam_xem
-            })
+            body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (data.status !== "ok") {
@@ -4939,6 +4941,10 @@ async function lapLaSoTuViTuForm(forceReload = false) {
         _tvLastKey = key;
         renderLaSoTuVi(data);
         setTimeout(fitTuViChartToMobile, 50);
+
+        const bocTachEl = document.getElementById("bocTachSection");
+        if (bocTachEl) bocTachEl.style.display = "block";
+        loadTuViOverview(payload);
     } catch (err) {
         console.error("Lỗi Tử Vi:", err);
         alert("Không kết nối được API Tử Vi. Vui lòng kiểm tra lại mạng hoặc VPS.");
