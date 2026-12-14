@@ -8105,10 +8105,10 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     const otherStarsHtml = (c.phu_tinh_khac && c.phu_tinh_khac.length) ? `
-      <details class="other-stars">
-        <summary>Xem thêm ${c.phu_tinh_khac.length} phụ tinh khác</summary>
+      <div class="other-stars">
+        <span class="other-stars-title">Phụ tinh khác (${c.phu_tinh_khac.length}):</span>
         <p>${c.phu_tinh_khac.join(", ")}</p>
-      </details>
+      </div>
     ` : "";
 
     return `
