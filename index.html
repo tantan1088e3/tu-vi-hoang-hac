@@ -3139,6 +3139,76 @@ a.hl-link:hover {
   }
 }
 
+/* Bỏ khung ô vuông, chuyển cả 2 cột thành danh sách link gạch chân mảnh */
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px;
+    margin-bottom: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.history-item:last-child {
+    border-bottom: none !important;
+}
+
+.history-item:hover {
+    background-color: #f4f7f5 !important;
+}
+
+/* Tên lá số hiển thị như đường link */
+.history-item .hi-name {
+    color: #1b4d3e;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+}
+
+.history-item:hover .hi-name {
+    text-decoration: underline;
+    color: #0f3328;
+}
+
+/* Dòng thông tin ngày giờ sinh */
+.history-item .hi-meta {
+    font-size: 12px;
+    color: #6b7280;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Nút sao và nút xóa gọn nhẹ */
+.history-item .btn-star-fav,
+.history-item .btn-delete-hi {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.15s, color 0.15s;
+}
+
+.history-item .btn-star-fav.active {
+    opacity: 1;
+    color: #d97706; /* Giữ sao vàng nổi bật khi đã quan tâm */
+}
+
+.history-item:hover .btn-star-fav,
+.history-item:hover .btn-delete-hi {
+    opacity: 1;
+}
+
+.history-item .btn-delete-hi:hover {
+    color: #dc2626;
+}
+
 </style>
 </head>
 <body>
