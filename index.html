@@ -3210,7 +3210,427 @@ a.hl-link:hover {
 
 </style>
 
+<style>
+/* === CSS CÔ LẬP TUYỆT ĐỐI CHO KHÁM LÁ SỐ & MODAL GIẢI NGHĨA === */
+#bocTachSection,
+#explainSheet {
+  --bt-bg: #f6f2ea;
+  --bt-card: #fffdf9;
+  --bt-ink: #261e18;
+  --bt-muted: #6e6257;
+  --bt-border: #e5dac9;
+  --bt-primary: #8c2d19;
+  --bt-gold: #a67629;
+  --bt-green: #1f6f4a;
+  --bt-green-bg: #ebf7f1;
+  --bt-green-bd: #b7e1cd;
+  --bt-orange: #b85614;
+  --bt-orange-bg: #fff3eb;
+  --bt-orange-bd: #f5cfb4;
+  --bt-blue: #1e568c;
+  --bt-blue-bg: #edf4fc;
+  --bt-blue-bd: #bfd8f2;
+  --bt-red: #a62626;
+  --bt-red-bg: #fdf0f0;
+  --bt-red-bd: #f0c0c0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--bt-ink);
+  line-height: 1.5;
+}
 
+#bocTachSection *,
+#explainSheet * {
+  box-sizing: border-box;
+}
+
+/* KHUNG CHÍNH: Khớp khổ 680px của lá số trên Desktop, tự khóa gọn trên Mobile */
+#bocTachSection.app-wrap {
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+  margin: 24px auto 40px;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  #bocTachSection.app-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 18px 0 32px;
+    padding: 0 6px;
+  }
+}
+
+/* HEADER */
+#bocTachSection .bt-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+#bocTachSection .bt-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  color: var(--bt-primary);
+}
+#bocTachSection .bt-header .sub {
+  font-size: 0.88rem;
+  color: var(--bt-muted);
+}
+
+/* CARD CHUNG */
+#bocTachSection .card {
+  background: var(--bt-card);
+  border: 1px solid var(--bt-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(38, 30, 24, 0.04);
+  min-width: 0;
+  overflow: hidden;
+}
+#bocTachSection .card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  border-bottom: 1px dashed var(--bt-border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+#bocTachSection .card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bt-primary);
+}
+#bocTachSection .card-hint {
+  font-size: 0.76rem;
+  color: var(--bt-muted);
+}
+
+/* KHỐI 1: CĂN BẢN & THẾ ĐỨNG */
+#bocTachSection .grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#bocTachSection .stat-box {
+  background: var(--bt-bg);
+  border: 1px solid var(--bt-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+#bocTachSection .stat-label {
+  font-size: 0.75rem;
+  color: var(--bt-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#bocTachSection .stat-main {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--bt-ink);
+  overflow-wrap: break-word;
+}
+#bocTachSection .stat-desc {
+  font-size: 0.8rem;
+  color: var(--bt-muted);
+  line-height: 1.35;
+}
+#bocTachSection .badge {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+#bocTachSection .badge.green { background: var(--bt-green-bg); color: var(--bt-green); border: 1px solid var(--bt-green-bd); }
+#bocTachSection .badge.orange { background: var(--bt-orange-bg); color: var(--bt-orange); border: 1px solid var(--bt-orange-bd); }
+#bocTachSection .badge.neutral { background: #fff; color: var(--bt-ink); border: 1px solid var(--bt-border); }
+
+/* KHỐI 2: KHUNG TRỤC & 2 VÒNG LỚN */
+#bocTachSection .axis-list { display: flex; flex-direction: column; gap: 10px; }
+#bocTachSection .axis-row {
+  padding: 10px 12px;
+  background: var(--bt-bg);
+  border-radius: 10px;
+  border: 1px solid var(--bt-border);
+  min-width: 0;
+}
+#bocTachSection .axis-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#bocTachSection .axis-label { font-size: 0.84rem; color: var(--bt-muted); font-weight: 600; }
+#bocTachSection .axis-val { font-size: 0.93rem; font-weight: 700; color: var(--bt-ink); }
+#bocTachSection .axis-sub { margin-top: 6px; font-size: 0.84rem; color: var(--bt-muted); line-height: 1.45; }
+
+/* KHỐI 3: TUẦN TRIỆT & NHẬT NGUYỆT */
+#bocTachSection .tt-box {
+  background: #faf6ee;
+  border: 1px solid var(--bt-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+#bocTachSection .tt-line { margin-bottom: 4px; }
+#bocTachSection .tt-status {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--bt-border);
+  font-weight: 600;
+  color: var(--bt-primary);
+  font-size: 0.84rem;
+}
+#bocTachSection .nn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#bocTachSection .nn-card {
+  border: 1px solid var(--bt-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  min-width: 0;
+}
+#bocTachSection .nn-title { font-weight: 700; font-size: 0.93rem; color: var(--bt-gold); margin-bottom: 4px; }
+#bocTachSection .nn-pos { font-size: 0.86rem; font-weight: 600; }
+#bocTachSection .nn-warn {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bt-red-bg);
+  border: 1px solid var(--bt-red-bd);
+  color: var(--bt-red);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+#bocTachSection .nn-ok { margin-top: 6px; font-size: 0.78rem; color: var(--bt-green); }
+
+/* KHỐI 4: BẢN ĐỒ TỨ HÓA */
+#bocTachSection .tuhoa-list { display: flex; flex-direction: column; gap: 8px; }
+#bocTachSection .th-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bt-border);
+  background: #fff;
+  min-width: 0;
+}
+#bocTachSection .th-row.loc { background: var(--bt-green-bg); border-color: var(--bt-green-bd); }
+#bocTachSection .th-row.quyen { background: var(--bt-orange-bg); border-color: var(--bt-orange-bd); }
+#bocTachSection .th-row.khoa { background: var(--bt-blue-bg); border-color: var(--bt-blue-bd); }
+#bocTachSection .th-row.ky { background: var(--bt-red-bg); border-color: var(--bt-red-bd); }
+#bocTachSection .th-icon { font-size: 1.15rem; line-height: 1.2; flex-shrink: 0; }
+#bocTachSection .th-content { flex: 1; min-width: 0; }
+#bocTachSection .th-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+#bocTachSection .th-row.loc .th-head { color: var(--bt-green); }
+#bocTachSection .th-row.quyen .th-head { color: var(--bt-orange); }
+#bocTachSection .th-row.khoa .th-head { color: var(--bt-blue); }
+#bocTachSection .th-row.ky .th-head { color: var(--bt-red); }
+#bocTachSection .th-meta { font-size: 0.83rem; color: var(--bt-ink); margin-top: 2px; }
+#bocTachSection .th-role { font-size: 0.78rem; color: var(--bt-muted); margin-top: 2px; }
+
+/* KHỐI 5: CÁC THẾ & CÁCH CỤC */
+#bocTachSection .chip-group-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bt-muted);
+  margin: 8px 0 6px;
+  text-transform: uppercase;
+}
+#bocTachSection .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+#bocTachSection .chip {
+  border: 1px solid var(--bt-border);
+  background: #fff;
+  color: var(--bt-ink);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#bocTachSection .chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  filter: brightness(0.97);
+}
+#bocTachSection .chip:active { transform: scale(0.97); }
+#bocTachSection .chip.dai { background: #fdf7ea; border-color: #e3c488; color: #7c5414; font-weight: 700; }
+#bocTachSection .chip.cat { background: var(--bt-green-bg); border-color: var(--bt-green-bd); color: var(--bt-green); font-weight: 500; }
+#bocTachSection .chip.hung { background: var(--bt-red-bg); border-color: var(--bt-red-bd); color: var(--bt-red); font-weight: 500; }
+#bocTachSection .chip.trung { background: var(--bt-blue-bg); border-color: var(--bt-blue-bd); color: var(--bt-blue); }
+#bocTachSection .chip small { opacity: 0.8; font-size: 0.76rem; }
+#bocTachSection .chip-info-icon { font-size: 0.78rem; opacity: 0.7; margin-left: 2px; }
+
+#bocTachSection .interact-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--bt-border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#bocTachSection .interact-item {
+  background: var(--bt-red-bg);
+  border-left: 3px solid var(--bt-red);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+}
+#bocTachSection .interact-item strong { color: var(--bt-red); }
+
+/* KHỐI 6: PHÂN TÍCH 12 CUNG */
+#bocTachSection .cung-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#bocTachSection .cung-panel {
+  background: #fff;
+  border: 1px solid var(--bt-border);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+#bocTachSection .cung-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bt-border);
+}
+#bocTachSection .cung-panel-name { font-size: 1.02rem; font-weight: 700; color: var(--bt-primary); }
+#bocTachSection .cung-panel-meta { font-size: 0.8rem; color: var(--bt-muted); }
+#bocTachSection .chinh-tinh-item {
+  padding: 8px 10px;
+  background: #faf6ee;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+#bocTachSection .chinh-tinh-item .star-name { font-weight: 700; color: var(--bt-primary); font-size: 0.93rem; }
+#bocTachSection .chinh-tinh-item .star-desc { font-size: 0.83rem; color: var(--bt-muted); margin-top: 2px; }
+#bocTachSection .detail-alert-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bt-red-bg);
+  border: 1px solid var(--bt-red-bd);
+  font-size: 0.82rem;
+  color: var(--bt-red);
+}
+#bocTachSection .substar-row { font-size: 0.86rem; margin-top: 8px; }
+#bocTachSection .substar-row span.lbl { font-weight: 700; color: var(--bt-muted); }
+#bocTachSection .other-stars {
+  margin-top: 8px;
+  border-top: 1px dashed var(--bt-border);
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c5346;
+}
+#bocTachSection .other-stars-label { font-weight: 600; color: #4a4238; }
+#bocTachSection .other-stars-list { color: #6b6257; }
+
+/* MODAL / BOTTOM SHEET GIẢI THÍCH */
+#explainSheet.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 18, 13, 0.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 9999;
+}
+#explainSheet.sheet-backdrop.open { display: flex; }
+#explainSheet .sheet-box {
+  background: var(--bt-card);
+  width: 100%;
+  max-width: 540px;
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  border-top: 2px solid var(--bt-gold);
+  padding: 18px 18px 28px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+  animation: btSlideUp 0.18s ease-out;
+}
+@media (min-width: 640px) {
+  #explainSheet.sheet-backdrop { align-items: center; padding: 16px; }
+  #explainSheet .sheet-box { border-radius: 16px; border: 1px solid var(--bt-gold); }
+}
+@keyframes btSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+#explainSheet .sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 4px;
+  background: #d8ccb8;
+  margin: 0 auto 12px;
+}
+#explainSheet .sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--bt-border);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+#explainSheet .sheet-title { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--bt-primary); }
+#explainSheet .sheet-close {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--bt-muted);
+}
+#explainSheet .sheet-body { font-size: 0.94rem; line-height: 1.6; color: var(--bt-ink); min-height: 60px; }
+#explainSheet .sheet-loading { color: var(--bt-gold); font-style: italic; }
+
+/* Màn hình điện thoại nhỏ: padding card gọn hơn chút cho thoáng chữ */
+@media (max-width: 480px) {
+  #bocTachSection .card { padding: 12px; }
+  #bocTachSection .grid-2x2,
+  #bocTachSection .nn-grid { gap: 8px; }
+}
+</style>
 
 </head>
 <body>
@@ -3708,7 +4128,11 @@ a.hl-link:hover {
                         </div>
                         <div class="tv-detail-panel" id="tv-detail-panel"></div>
 
-                        <div class="app-wrap" id="bocTachSection" style="display: none;">
+                        <div style="text-align: center; margin-top: 18px;">
+                            <button type="button" class="btn-back-form" onclick="resetBaziForm()">← Lập lá số khác</button>
+                        </div>
+                    </div>
+                    <div class="app-wrap" id="bocTachSection" style="display: none;">
                             <div class="bt-header">
                               <h1>KHÁM TỔNG QUÁT LÁ SỐ TỬ VI</h1>
                               <div class="sub" id="headerSubtitle">Đang bóc tách cấu trúc lá số...</div>
@@ -3781,11 +4205,6 @@ a.hl-link:hover {
                               <div class="sheet-body" id="sheetBody"></div>
                             </div>
                         </div>
-                        
-                        <div style="text-align: center; margin-top: 18px;">
-                            <button type="button" class="btn-back-form" onclick="resetBaziForm()">← Lập lá số khác</button>
-                        </div>
-                    </div>
                 </div>
         </div>
 </div>
