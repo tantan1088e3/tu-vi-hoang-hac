@@ -3245,7 +3245,7 @@ a.hl-link:hover {
 
 #bocTachSection {
   width: 100%;
-  max-width: 960px; /* nếu lá số của bạn rộng hơn, tăng lên 1000px hoặc 100% */
+  max-width: 960px; /* nếu muốn khớp khít 100% với khung lá số thì để max-width: 100%; */
   margin: 24px auto 40px;
   padding: 0;
 }
@@ -8053,7 +8053,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* ================= KHỐI 6: BÓC TÁCH 12 CUNG ================= */
       current12Cung = data.boc_tach_12_cung || [];
-      render12CungScroller();
+      /* ================= KHỐI 6: BÓC TÁCH 12 CUNG ================= */
+    current12Cung = data.boc_tach_12_cung || [];
+    render12CungList(); // <-- đổi từ render12CungScroller() thành render12CungList()
     }
 
     function render12CungList() {
