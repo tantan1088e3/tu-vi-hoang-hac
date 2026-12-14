@@ -3630,6 +3630,83 @@ a.hl-link:hover {
   #bocTachSection .grid-2x2,
   #bocTachSection .nn-grid { gap: 8px; }
 }
+
+/* === HIỂN THỊ TRỰC TIẾP GIẢI NGHĨA TỪ TUVI_GLOSSARY === */
+#bocTachSection .gl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 600px) {
+  #bocTachSection .gl-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#bocTachSection .gl-card {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--bt-border);
+  border-left-width: 3px;
+  background: #fff;
+  min-width: 0;
+}
+#bocTachSection .gl-card.dai   { background: #fdf7ea; border-color: #e3c488; border-left-color: var(--bt-gold); }
+#bocTachSection .gl-card.cat   { background: var(--bt-green-bg); border-color: var(--bt-green-bd); border-left-color: var(--bt-green); }
+#bocTachSection .gl-card.hung  { background: var(--bt-red-bg); border-color: var(--bt-red-bd); border-left-color: var(--bt-red); }
+#bocTachSection .gl-card.trung { background: var(--bt-blue-bg); border-color: var(--bt-blue-bd); border-left-color: var(--bt-blue); }
+
+#bocTachSection .gl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+#bocTachSection .gl-title { font-size: 0.86rem; font-weight: 700; color: var(--bt-ink); }
+#bocTachSection .gl-card.dai .gl-title   { color: #7c5414; }
+#bocTachSection .gl-card.cat .gl-title   { color: var(--bt-green); }
+#bocTachSection .gl-card.hung .gl-title  { color: var(--bt-red); }
+#bocTachSection .gl-card.trung .gl-title { color: var(--bt-blue); }
+
+#bocTachSection .gl-cung {
+  font-size: 0.74rem;
+  color: var(--bt-muted);
+  white-space: nowrap;
+}
+#bocTachSection .gl-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--bt-ink);
+}
+
+/* Dạng dòng gọn dùng trong 12 Cung để tiết kiệm chiều cao */
+#bocTachSection .gl-inline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+#bocTachSection .gl-inline-item {
+  padding: 6px 9px;
+  border-radius: 7px;
+  border-left: 3px solid var(--bt-border);
+  background: var(--bt-bg);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--bt-ink);
+}
+#bocTachSection .gl-inline-item.dai   { background: #fdf7ea; border-left-color: var(--bt-gold); }
+#bocTachSection .gl-inline-item.cat   { background: var(--bt-green-bg); border-left-color: var(--bt-green); }
+#bocTachSection .gl-inline-item.hung  { background: var(--bt-red-bg); border-left-color: var(--bt-red); }
+#bocTachSection .gl-inline-item.trung { background: var(--bt-blue-bg); border-left-color: var(--bt-blue); }
+#bocTachSection .gl-inline-item strong { font-weight: 700; }
+#bocTachSection .gl-inline-item.dai strong   { color: #7c5414; }
+#bocTachSection .gl-inline-item.cat strong   { color: var(--bt-green); }
+#bocTachSection .gl-inline-item.hung strong  { color: var(--bt-red); }
+#bocTachSection .gl-inline-item.trung strong { color: var(--bt-blue); }
 </style>
 
 </head>
@@ -4179,7 +4256,7 @@ a.hl-link:hover {
                             <section class="card">
                               <div class="card-head">
                                 <h2 class="card-title">5. Các Thế & Cách Cục Trọng Tâm</h2>
-                                <span class="card-hint">Chạm vào thẻ để giải nghĩa</span>
+                                <span class="card-hint">Tổng hợp cách cục nổi bật</span>
                               </div>
                               <div id="block5Content"></div>
                             </section>
@@ -4523,7 +4600,22 @@ a.hl-link:hover {
         /*"thương quan chế sát": "/bai-viet/thuong-quan-che-sat.html"*/
         // ... sau này có bài mới chỉ cần thêm vào đây
     };
+
+    let TUVI_GLOSSARY = {};
+
+    async function loadTuViGlossary() {
+      try {
+        const res = await fetch("https://api.tuvihoanghac.id.vn/api/tuvi-glossary");
+        const json = await res.json();
+        if (json.status === "success" && json.data) {
+          TUVI_GLOSSARY = json.data;
+        }
+      } catch (e) {
+        console.warn("Không tải được từ điển Tử Vi:", e);
+      }
+    }
     
+    loadTuViGlossary();
     
     function createKeywordLink(match, cls) {
     const key = match.toLowerCase().trim();
@@ -7898,27 +7990,104 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
+    const TV_GLOSSARY_URL = "https://api.tuvihoanghac.id.vn/api/tuvi-glossary";
+let TUVI_GLOSSARY = null;
+
+async function ensureTuViGlossary() {
+  if (TUVI_GLOSSARY !== null) return TUVI_GLOSSARY;
+  try {
+    const res = await fetch(TV_GLOSSARY_URL);
+    const json = await res.json();
+    TUVI_GLOSSARY = (json && json.status === "success" && json.data) ? json.data : {};
+  } catch (e) {
+    console.warn("Không tải được từ điển Tử Vi:", e);
+    TUVI_GLOSSARY = {};
+  }
+  return TUVI_GLOSSARY;
+}
+
+function getGlossaryDesc(item) {
+  if (item.mo_ta && item.mo_ta.trim()) return item.mo_ta.trim();
+  const code = (item.code || "").toUpperCase();
+  return (TUVI_GLOSSARY && TUVI_GLOSSARY[code] && TUVI_GLOSSARY[code].mo_ta)
+    ? TUVI_GLOSSARY[code].mo_ta.trim()
+    : "";
+}
+
+/**
+ * Render danh sách cách cục / bộ sao:
+ * - Có mô tả -> hiện thẳng (mode="card" cho Khối 5, mode="inline" cho 12 Cung)
+ * - Chưa có mô tả -> giữ nguyên dạng chip gọn
+ */
+function renderPatternGroup(items, getVariantFn, mode = "card", showCung = false) {
+  if (!items || !items.length) return "";
+  const withDesc = [];
+  const noDescChips = [];
+
+  items.forEach(item => {
+    const variant = typeof getVariantFn === "function" ? getVariantFn(item) : getVariantFn;
+    const desc = getGlossaryDesc(item);
+
+    if (desc) {
+      if (mode === "card") {
+        withDesc.push(`
+          <div class="gl-card ${variant}">
+            <div class="gl-head">
+              <span class="gl-title">${item.ten}</span>
+              ${showCung && item.cung ? `<span class="gl-cung">${item.cung}</span>` : ""}
+            </div>
+            <p class="gl-desc">${desc}</p>
+          </div>
+        `);
+      } else {
+        withDesc.push(`
+          <div class="gl-inline-item ${variant}">
+            <strong>${item.ten}:</strong> ${desc}
+          </div>
+        `);
+      }
+    } else {
+      noDescChips.push(buildChipHtml(item.code, item.ten, showCung ? (item.cung || "") : "", variant));
+    }
+  });
+
+  const descBlock = withDesc.length
+    ? (mode === "card"
+        ? `<div class="gl-grid">${withDesc.join("")}</div>`
+        : `<div class="gl-inline-list">${withDesc.join("")}</div>`)
+    : "";
+
+  const chipBlock = noDescChips.length
+    ? `<div class="chip-wrap" style="margin-top:6px;">${noDescChips.join("")}</div>`
+    : "";
+
+  return descBlock + chipBlock;
+}
+
     async function loadTuViOverview(inputPayload) {
-    try {
-      const res = await fetch(TV_BOC_TACH_URL, {
+  try {
+    const [res] = await Promise.all([
+      fetch(TV_BOC_TACH_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "x-api-key": TV_API_KEY
         },
         body: JSON.stringify(inputPayload)
-      });
-      const json = await res.json();
-      if (!res.ok || json.status !== "success") {
-        document.getElementById("headerSubtitle").textContent = json.detail || "Lỗi bóc tách lá số";
-        return;
-      }
-      render6Blocks(inputPayload, json.data);
-    } catch (err) {
-      console.error(err);
-      document.getElementById("headerSubtitle").textContent = "Không thể kết nối máy chủ Tử Vi!";
+      }),
+      ensureTuViGlossary()
+    ]);
+    const json = await res.json();
+    if (!res.ok || json.status !== "success") {
+      document.getElementById("headerSubtitle").textContent = json.detail || "Lỗi bóc tách lá số";
+      return;
     }
+    render6Blocks(inputPayload, json.data);
+  } catch (err) {
+    console.error(err);
+    document.getElementById("headerSubtitle").textContent = "Không thể kết nối máy chủ Tử Vi!";
   }
+}
 
     function render6Blocks(input, data) {
       const tq = data.tong_quan;
@@ -8037,12 +8206,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* ================= KHỐI 5: CÁC THẾ & CÁCH CỤC TRỌNG TÂM ================= */
       const the = data.cac_the_va_bo_sao;
-      const daiChips = (the.dai_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "dai")).join("");
-      const catChips = (the.cat_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "cat")).join("");
-      const hungChips = [
-        ...(the.hung_cach || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "hung")),
-        ...(the.the_giap_cung || []).map(x => buildChipHtml(x.code, x.ten, x.cung, "hung"))
-      ].join("");
+      const daiHtml = renderPatternGroup(the.dai_cach || [], "dai", "card", true);
+      const catHtml = renderPatternGroup(the.cat_cach || [], "cat", "card", true);
+      const hungHtml = renderPatternGroup(
+        [...(the.hung_cach || []), ...(the.the_giap_cung || [])],
+        "hung",
+        "card",
+        true
+      );
 
       const tuongTacHtml = (the.tuong_tac_sao || []).length ? `
         <div class="interact-box">
@@ -8056,10 +8227,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ` : "";
 
       document.getElementById("block5Content").innerHTML = `
-        ${daiChips ? `<div class="chip-group-label">Đại Cách</div><div class="chip-wrap">${daiChips}</div>` : ""}
-        ${catChips ? `<div class="chip-group-label">Cát Cách</div><div class="chip-wrap">${catChips}</div>` : ""}
-        ${hungChips ? `<div class="chip-group-label">Hung Cách & Thế Giáp Cung</div><div class="chip-wrap">${hungChips}</div>` : ""}
-        ${(!daiChips && !catChips && !hungChips) ? `<div style="color:var(--muted);font-size:0.88rem;">Không ghi nhận cách cục đặc biệt.</div>` : ""}
+        ${daiHtml ? `<div class="chip-group-label">Đại Cách</div>${daiHtml}` : ""}
+        ${catHtml ? `<div class="chip-group-label">Cát Cách</div>${catHtml}` : ""}
+        ${hungHtml ? `<div class="chip-group-label">Hung Cách & Thế Giáp Cung</div>${hungHtml}` : ""}
+        ${(!daiHtml && !catHtml && !hungHtml) ? `<div style="color:var(--bt-muted);font-size:0.88rem;">Không ghi nhận cách cục đặc biệt.</div>` : ""}
         ${tuongTacHtml}
       `;
 
@@ -8094,16 +8265,19 @@ document.addEventListener("DOMContentLoaded", () => {
       chinhTinhHtml = `<div class="chinh-tinh-item"><div class="star-name">Vô Chính Diệu</div></div>`;
     }
 
-    const cachCucChips = (c.cach_cuc || [])
-      .map(cc => buildChipHtml(cc.code, cc.ten, "", cc.loai === "HUNG" ? "hung" : "dai"))
-      .join("");
+    const cachCucHtml = renderPatternGroup(
+      c.cach_cuc || [],
+      cc => (cc.loai === "HUNG" ? "hung" : "dai"),
+      "inline",
+      false
+    );
 
-    const boSaoChips = (c.bo_sao_hoi_tu || [])
-      .map(b => {
-        const variant = b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung");
-        return buildChipHtml(b.code, b.ten, "", variant);
-      })
-      .join("");
+    const boSaoHtml = renderPatternGroup(
+      c.bo_sao_hoi_tu || [],
+      b => (b.loai === "HUNG" ? "hung" : (b.loai === "CAT" ? "cat" : "trung")),
+      "inline",
+      false
+    );
 
     const alertDetails = (c.bo_sao_hoi_tu || [])
       .filter(b => b.chi_tiet && b.chi_tiet.trim() !== "")
@@ -8128,16 +8302,16 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         ${chinhTinhHtml}
-        ${cachCucChips ? `
+        ${cachCucHtml ? `
           <div class="substar-row">
-            <span class="lbl">Cách cục (bấm để xem giải nghĩa):</span>
-            <div class="chip-wrap" style="margin-top:6px;">${cachCucChips}</div>
+            <span class="lbl">Cách cục:</span>
+            ${cachCucHtml}
           </div>
         ` : ""}
-        ${boSaoChips ? `
+        ${boSaoHtml ? `
           <div class="substar-row">
-            <span class="lbl">Bộ sao hội tụ${cachCucChips ? "" : " (bấm để xem giải nghĩa)"}:</span>
-            <div class="chip-wrap" style="margin-top:6px;">${boSaoChips}</div>
+            <span class="lbl">Bộ sao hội tụ:</span>
+            ${boSaoHtml}
           </div>
         ` : ""}
         ${alertDetails}
