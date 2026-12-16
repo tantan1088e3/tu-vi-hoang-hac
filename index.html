@@ -7517,29 +7517,31 @@ async function showTuViAiModalOrBox(data) {
         const oldTeaser = document.getElementById("tuvi-app-teaser-box");
         if (oldTeaser) oldTeaser.remove();
 
-        bodyEl.insertAdjacentHTML("beforeend", `
-            <div id="tuvi-app-teaser-box" style="
-                margin-top: 24px;
-                padding: 20px;
-                text-align: center;
-                background: linear-gradient(180deg, rgba(22,28,24,0.92) 0%, #161c18 100%);
-                border: 1px solid #d4af37;
-                border-radius: 10px;
-                color: #e8e6e3;
-            ">
-                <div style="margin-top: 24px; padding: 18px; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; background: rgba(212, 175, 55, 0.08); text-align: center;">
-                    <div style="font-weight: 700; color: #f0d78c; font-size: 1.02rem; margin-bottom: 6px;">
+            bodyEl.insertAdjacentHTML("beforeend", `
+            <div id="tuvi-app-teaser-box" style="position: relative; margin-top: 14px; overflow: hidden;">
+                <!-- Lớp nội dung Phần II & III làm mờ và tan dần xuống dưới -->
+                <div style="filter: blur(3.5px); -webkit-filter: blur(3.5px); opacity: 0.45; user-select: none; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 10%, rgba(0,0,0,0) 95%); mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 10%, rgba(0,0,0,0) 95%); padding: 4px 2px 36px; line-height: 1.65; font-size: 0.92rem; color: #cfcfcf; text-align: left;">
+                    <div style="color: #e5c158; font-weight: 700; margin-bottom: 6px;">PHẦN II: LUẬN GIẢI CHI TIẾT 12 CUNG MỆNH BÀN</div>
+                    <p style="margin: 0 0 8px;">• <b>Cung Tài Bạch &amp; Quan Lộc:</b> Cách cục tụ hội cát tinh chiếu hợp, vận trình công danh chuyển biến rõ nét từ giai đoạn trung vận trở đi, cần lưu ý cân bằng giữa tham vọng và thực lực...</p>
+                    <p style="margin: 0 0 10px;">• <b>Cung Phu Thê &amp; Phúc Đức:</b> Âm dương tương phối nhưng vẫn chịu ảnh hưởng của thế đứng tuần triệt, nhân duyên muộn mà bền, gia đạo về sau an ổn...</p>
+                    <div style="color: #e5c158; font-weight: 700; margin-bottom: 4px;">PHẦN III: ĐẠI VẬN 10 NĂM &amp; LỜI KHUYÊN CẢI VẬN</div>
+                    <p style="margin: 0;">Bước vào đại vận kế tiếp, bản mệnh gặp thời cơ mở mang nhưng cần đề phòng hao tán tiểu nhân, nên lấy tĩnh chế động để giữ vững nền tảng...</p>
+                </div>
+        
+                <!-- Khung thông báo đè gọn lên vùng mờ, chỉ còn 1 viền duy nhất -->
+                <div style="position: relative; z-index: 2; margin-top: -68px; padding: 14px 16px; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 10px; background: rgba(22, 28, 24, 0.94); backdrop-filter: blur(4px); text-align: center; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.65); color: #e8e6e3;">
+                    <div style="font-weight: 700; color: #f0d78c; font-size: 0.98rem; margin-bottom: 5px;">
                         🔒 Đọc trọn bộ luận giải 12 cung, Đại Vận &amp; Lời khuyên cải vận
                     </div>
-                    <div style="font-size: 0.9rem; color: #ddd; line-height: 1.5; margin-bottom: 12px;">
+                    <div style="font-size: 0.88rem; color: #d5d5d5; line-height: 1.45; margin-bottom: 10px;">
                         Bản xem thử trên web chỉ hiển thị Phần I. Ứng dụng <b>Tử Vi Hoàng Hạc</b> trên Android đang trong quá trình hoàn thiện và đóng gói bản phát hành để mở khóa trọn bộ bài luận.
                     </div>
-                    <span style="display: inline-block; padding: 9px 18px; border-radius: 6px; background: rgba(212, 175, 55, 0.2); border: 1px solid #d4af37; color: #f0d78c; font-weight: 600; font-size: 0.9rem;">
+                    <span style="display: inline-block; padding: 7px 16px; border-radius: 6px; background: rgba(212, 175, 55, 0.16); border: 1px solid #d4af37; color: #f0d78c; font-weight: 600; font-size: 0.86rem;">
                         ⏳ Ứng dụng Android đang được build — Sắp ra mắt
                     </span>
                 </div>
             </div>
-        `);
+    `    );
     }
 }
 
