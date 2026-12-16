@@ -4536,7 +4536,7 @@ a.hl-link:hover {
         <button id="btnDownloadAI" style="background: var(--accent, #d4af37); color: #111; font-weight: bold; border: none; padding: 12px 25px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); transition: all 0.3s;">
             📄 Tải Lời Phân Tích (PDF)
         </button>
-        <!-- Khối Mời Trà (Donate) cho luồng xem trực tiếp từ btnAI -->
+        <!-- Khối Mời Trà (Donate) cho luồng xem trực tiếp từ  -->
     <div style="margin-top: 24px; background: #1c241f; border: 1px solid #3a4a3f; border-radius: 10px; padding: 18px 16px; text-align: center;">
         <div style="color: #d4af37; font-weight: 700; font-size: 15px; margin-bottom: 8px;">
             🍵 TÙY DUYÊN MỜI TRÀ CỤ HOÀNG HẠC
@@ -4965,6 +4965,8 @@ async function lapLaSoTuViTuForm(forceReload = false) {
         _tvLastKey = key;
         renderLaSoTuVi(data);
         setTimeout(fitTuViChartToMobile, 50);
+        // Kích hoạt luồng check cache + progress bar + gọi AI ngầm
+        fetchTuViAiInBackground(payload);
 
         const bocTachEl = document.getElementById("bocTachSection");
         if (bocTachEl) bocTachEl.style.display = "block";
@@ -7692,8 +7694,7 @@ async function lapLaSoTuVi() {
     _tvCurrentData = data;
     _tvSelectedCung = null;
     renderLaSoTuVi(data);
-    // Kích hoạt luồng check cache + progress bar + gọi AI ngầm
-    fetchTuViAiInBackground(payload);
+    
       
   } catch (err) {
     alert("Không kết nối được server Tử Vi: " + err.message);
