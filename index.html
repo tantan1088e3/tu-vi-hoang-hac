@@ -4884,9 +4884,13 @@ function switchResultMode(mode, skipAutoFetch = false) {
     const viewTuTru = document.getElementById("view-tutru-wrapper");
     const viewTuVi  = document.getElementById("view-tuvi-wrapper");
     const yearBox   = document.getElementById("tv-year-inline");
+    const btnAI     = document.getElementById("btnAI");
+    const btnAITuVi = document.getElementById("btnAITuVi");
 
     if (mode === "tuvi") {
-        document.getElementById('btnAI').style.display = 'none';
+        if (btnAI) btnAI.style.display = "none";
+        if (btnAITuVi) btnAITuVi.style.display = cachedTuViAiCode ? "flex" : "none";
+
         btnTuTru?.classList.remove("active");
         btnTuVi?.classList.add("active");
         viewTuTru?.classList.add("hh-force-hide");
@@ -4896,7 +4900,9 @@ function switchResultMode(mode, skipAutoFetch = false) {
 
         if (!skipAutoFetch) lapLaSoTuViTuForm(false);
     } else {
-        document.getElementById('btnAI').style.display = 'flex';
+        if (btnAITuVi) btnAITuVi.style.display = "none";
+        if (btnAI) btnAI.style.display = cachedAiCode ? "flex" : "none";
+
         btnTuVi?.classList.remove("active");
         btnTuTru?.classList.add("active");
         viewTuVi?.classList.add("hh-force-hide");
