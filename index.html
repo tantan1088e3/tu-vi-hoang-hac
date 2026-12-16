@@ -4587,6 +4587,12 @@ a.hl-link:hover {
     onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.6)';">
     <span style="font-size: 1.3rem; animation: pulse 2s infinite;">🍃</span> Hỏi AI Hoàng Hạc
 </button>
+
+<button id="btnAITuVi" style="position: fixed; bottom: 30px; left: 30px; z-index: 9999; background: #111; color: white; border: 1px solid var(--accent, #d4af37); padding: 12px 24px; border-radius: 30px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.6); transition: transform 0.2s, box-shadow 0.2s; display: none; align-items: center; gap: 8px; font-size: 0.95rem;" 
+    onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(212, 175, 55, 0.4)';" 
+    onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.6)';">
+    <span style="font-size: 1.3rem; animation: pulse 2s infinite;">🍃</span> Hỏi AI Hoàng Hạc
+</button>
 <!-- Nút thả nổi quay lại form -->
 <button id="btnBackToTop" class="floating-btn" onclick="(resetBaziForm())">
     ← Lập lá số khác
@@ -4890,7 +4896,7 @@ function switchResultMode(mode, skipAutoFetch = false) {
 
         if (!skipAutoFetch) lapLaSoTuViTuForm(false);
     } else {
-        document.getElementById('btnAI').style.display = 'block';
+        document.getElementById('btnAI').style.display = 'flex';
         btnTuVi?.classList.remove("active");
         btnTuTru?.classList.add("active");
         viewTuVi?.classList.add("hh-force-hide");
@@ -6624,6 +6630,15 @@ function setAiButtonReadyState(btn) {
     `;
 }
 
+function setTuViBtnStatus(btn, line1, line2, onClick = null) {
+    setAiButtonUnavailableState(btn); // Tận dụng toàn bộ style cũ
+    btn.onclick = onClick;
+    btn.style.cursor = onClick ? "pointer" : "wait";
+
+    const sub = btn.querySelector(".ai-btn-sub");
+    if (sub) sub.textContent = `${line1}\n${line2}`;
+}
+
 let existingAiPollTimer = null;
 
 function stopExistingAiPolling() {
@@ -7398,6 +7413,246 @@ const CUNG_GRID_POS = {
   3: [4, 1], 2: [4, 2], 1: [4, 3], 12: [4, 4]
 };
 
+const TUVI_AI_API_URL = "https://api.tuvihoanghac.id.vn/api/luan-tu-vi-tong-quan";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.buiquangtan.tuvi";
+
+let _tvAiReqCounter = 0;
+
+async function fetchTuViAiInBackground(payload) {
+    const btn = document.getElementById("btnAITuVi");
+    if (!btn) return;
+
+    const mm = String(payload.thang).padStart(2, "0");
+    const dd = String(payload.ngay).padStart(2, "0");
+    const maLaSo = `TV_${payload.nam}${mm}${dd}_${payload.gio}_${payload.gioi_tinh}_${payload.duong_lich ? 1 : 0}`;
+
+    // 1. Check cache + bật thanh progress bar nếu chưa có
+    const alreadyDone = await checkExistingTuViAiResult(maLaSo, btn);
+    if (alreadyDone) return;
+
+    // 2. Chưa có cache -> Gọi POST kích hoạt Gemini luận bài
+    try {
+        const res = await fetch(TUVI_AI_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-api-key": TV_API_KEY
+            },
+            body: JSON.stringify(payload)
+        });
+
+        // Khách đã lập lá số khác trong lúc chờ -> bỏ qua
+        if (cachedTuViAiCode !== maLaSo) return;
+
+        const data = await res.json();
+
+        // Hết 3 lượt/ngày (429) -> Dừng polling, đổi nút sang tải App
+        if (res.status === 429) {
+            stopTuViAiPolling();
+            setTuViBtnStatus(
+                btn,
+                "Đã hết 3 lượt luận miễn phí trên Web hôm nay.",
+                "📲 Bấm vào đây để tải App xem không giới hạn",
+                () => window.open(PLAY_STORE_URL, "_blank")
+            );
+            return;
+        }
+
+        // Lỗi server -> Dừng polling, cho bấm thử lại
+        if (!res.ok) {
+            stopTuViAiPolling();
+            setTuViBtnStatus(
+                btn,
+                "Hệ thống AI đang bận hoặc quá tải.",
+                "🔄 Bấm vào đây để thử lại",
+                () => fetchTuViAiInBackground(payload)
+            );
+            return;
+        }
+
+        // Thành công (200 OK) -> Nhảy thẳng 100% và sáng nút luôn
+        const barFill = btn.querySelector(".ai-inline-progress-fill");
+        if (barFill) barFill.style.width = "100%";
+        stopTuViAiPolling();
+
+        cachedTuViAiData = data;
+        setTimeout(() => {
+            removeAiProgressBar();
+            setAiButtonReadyState(btn);
+            btn.onclick = () => showTuViAiModalOrBox(cachedTuViAiData);
+        }, 250);
+
+    } catch (err) {
+        if (cachedTuViAiCode !== maLaSo) return;
+        stopTuViAiPolling();
+        console.error("Lỗi gọi AI Tử Vi:", err);
+        setTuViBtnStatus(
+            btn,
+            "Không thể kết nối máy chủ luận giải.",
+            "🔄 Bấm vào đây để thử lại",
+            () => fetchTuViAiInBackground(payload)
+        );
+    }
+}
+
+async function showTuViAiModalOrBox(data) {
+    if (!data || !data.noi_dung) return;
+
+    // 1. Mở popup sẵn có và đổ nội dung Markdown vào #direct-laso-body
+    await openAiPopupByCode(data.ma_la_so, data.noi_dung, false);
+
+    // 2. Nếu là bản cắt trên Web -> Chèn khung mời tải App ngay cuối #direct-laso-body
+    if (data.is_truncated) {
+        const bodyEl = document.getElementById("direct-laso-body");
+        if (!bodyEl) return;
+
+        const oldTeaser = document.getElementById("tuvi-app-teaser-box");
+        if (oldTeaser) oldTeaser.remove();
+
+        bodyEl.insertAdjacentHTML("beforeend", `
+            <div id="tuvi-app-teaser-box" style="
+                margin-top: 24px;
+                padding: 20px;
+                text-align: center;
+                background: linear-gradient(180deg, rgba(22,28,24,0.92) 0%, #161c18 100%);
+                border: 1px solid #d4af37;
+                border-radius: 10px;
+                color: #e8e6e3;
+            ">
+                <div style="font-size: 1.05rem; font-weight: bold; color: #f0d78c; margin-bottom: 8px;">
+                    🔒 Đọc trọn bộ luận giải 12 cung, Đại Vận & Lời khuyên cải vận
+                </div>
+                <p style="font-size: 0.9rem; color: #c2c9c4; margin-bottom: 16px; line-height: 1.5;">
+                    Bản xem thử trên web chỉ hiển thị Phần I. Tải ngay ứng dụng <b>Tử Vi Hoàng Hạc</b> trên Android để mở khóa toàn bộ bài luận trọn đời hoàn toàn miễn phí!
+                </p>
+                <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener" style="
+                    display: inline-block;
+                    background: #d4af37;
+                    color: #161c18;
+                    font-weight: 700;
+                    padding: 12px 24px;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    font-size: 0.95rem;
+                ">
+                    📲 Tải App Tử Vi Hoàng Hạc (CH Play)
+                </a>
+            </div>
+        `);
+    }
+}
+
+let _tvAiPollTimer = null;
+let cachedTuViAiData = null;
+let cachedTuViAiCode = null;
+
+function stopTuViAiPolling() {
+    if (_tvAiPollTimer) {
+        clearInterval(_tvAiPollTimer);
+        _tvAiPollTimer = null;
+    }
+    if (typeof _aiProgressUiTimer !== "undefined" && _aiProgressUiTimer) {
+        clearInterval(_aiProgressUiTimer);
+        _aiProgressUiTimer = null;
+    }
+    removeAiProgressBar();
+}
+
+async function checkExistingTuViAiResult(maLaSo, btn) {
+    stopTuViAiPolling();
+
+    cachedTuViAiData = null;
+    cachedTuViAiCode = maLaSo || null;
+
+    if (!btn || !maLaSo || maLaSo.includes("undefined")) return false;
+
+    btn.style.display = "flex";
+    setTuViBtnStatus(
+        btn,
+        "Đang thỉnh Cụ Hạc luận giải Tử Vi...",
+        "⏳ Vui lòng chờ trong giây lát",
+        null
+    );
+
+    const url = `https://api.tuvihoanghac.id.vn/api/check-tuvi-by-code/${encodeURIComponent(maLaSo)}`;
+    let attempts = 0;
+    const maxAttempts = 15; // 15 lần * 5s = 75s
+    let isFinalDone = false;
+
+    const pollOnce = async () => {
+        if (cachedTuViAiCode !== maLaSo) {
+            stopTuViAiPolling();
+            return;
+        }
+
+        attempts++;
+        if (attempts > maxAttempts) {
+            stopTuViAiPolling();
+            setTuViBtnStatus(
+                btn,
+                "Hệ thống luận giải đang quá tải.",
+                "📲 Tải App Tử Vi Hoàng Hạc để xem ngay",
+                () => window.open(PLAY_STORE_URL, "_blank")
+            );
+            return;
+        }
+
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if (cachedTuViAiCode !== maLaSo) {
+                stopTuViAiPolling();
+                return;
+            }
+
+            if (data.status === "done" && data.data) {
+                isFinalDone = true;
+
+                const barFill = btn.querySelector(".ai-inline-progress-fill");
+                if (barFill) barFill.style.width = "100%";
+
+                if (_tvAiPollTimer) {
+                    clearInterval(_tvAiPollTimer);
+                    _tvAiPollTimer = null;
+                }
+                if (typeof _aiProgressUiTimer !== "undefined" && _aiProgressUiTimer) {
+                    clearInterval(_aiProgressUiTimer);
+                    _aiProgressUiTimer = null;
+                }
+
+                cachedTuViAiData = {
+                    ma_la_so: maLaSo,
+                    noi_dung: data.data,
+                    is_truncated: data.is_truncated
+                };
+
+                setTimeout(() => {
+                    removeAiProgressBar();
+                    setAiButtonReadyState(btn);
+                    btn.onclick = () => showTuViAiModalOrBox(cachedTuViAiData);
+                }, 250);
+            } else if (data.status === "error") {
+                isFinalDone = true;
+                stopTuViAiPolling();
+            }
+        } catch (e) {
+            console.error("Lỗi poll Tử Vi:", e);
+        }
+    };
+
+    // 1. Check ngay 1 lần xem có sẵn trong cache chưa
+    await pollOnce();
+
+    // 2. Chưa có -> gắn thanh progress 60s và quét lại mỗi 5s
+    if (cachedTuViAiCode === maLaSo && !isFinalDone && !_tvAiPollTimer) {
+        attachAiProgressBar(btn, 60);
+        _tvAiPollTimer = setInterval(pollOnce, 5000);
+    }
+
+    return isFinalDone;
+}
+    
 async function lapLaSoTuVi() {
   const btn = document.getElementById("tv-btn-submit");
   btn.disabled = true;
@@ -7431,6 +7686,9 @@ async function lapLaSoTuVi() {
     _tvCurrentData = data;
     _tvSelectedCung = null;
     renderLaSoTuVi(data);
+    // Kích hoạt luồng check cache + progress bar + gọi AI ngầm
+    fetchTuViAiInBackground(payload);
+      
   } catch (err) {
     alert("Không kết nối được server Tử Vi: " + err.message);
   } finally {
