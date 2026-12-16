@@ -4890,6 +4890,7 @@ function switchResultMode(mode, skipAutoFetch = false) {
 
         if (!skipAutoFetch) lapLaSoTuViTuForm(false);
     } else {
+        document.getElementById('btnAI').style.display = 'block';
         btnTuVi?.classList.remove("active");
         btnTuTru?.classList.add("active");
         viewTuVi?.classList.add("hh-force-hide");
