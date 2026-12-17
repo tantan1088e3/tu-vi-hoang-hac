@@ -2203,15 +2203,6 @@ a.hl-link:hover {
 .hanh-K { color: #64748b !important; } /* Kim: Xám ghi */
 
 /* Khung chi tiết cung khi click */
-.tv-detail-panel {
-  margin-top: 12px;
-  background: #f8f5ec !important;
-  border: 1px solid #d5cfc2;
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: none;
-}
-.tv-detail-panel h4 { margin: 0 0 6px; color: #1f3d2b; font-size: 15px; }
 .tv-detail-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -2363,7 +2354,7 @@ a.hl-link:hover {
     overflow: visible !important;
   }
   #view-tuvi-wrapper .tv-laso-box,
-  #view-tuvi-wrapper #tv-detail-panel {
+  #view-tuvi-wrapper{
     width: 820px !important;
     min-width: 820px !important;
     max-width: 95vw !important;
@@ -2585,11 +2576,7 @@ a.hl-link:hover {
   #tv-grid .tv-cung {
     min-height: 235px !important;
   }
-  #tv-detail-panel {
-    width: 680px !important;
-    max-width: 680px !important;
-    margin: 14px auto 0 !important;
-  }
+
 }
 
 </style>
@@ -4202,11 +4189,6 @@ a.hl-link:hover {
                         <div class="tv-laso-box" id="tv-laso-box" style="display:none;">
                             <svg id="tv-tptc-svg"></svg>
                             <div class="tv-grid" id="tv-grid"></div>
-                        </div>
-                        <div class="tv-detail-panel" id="tv-detail-panel"></div>
-
-                        <div style="text-align: center; margin-top: 18px;">
-                            <button type="button" class="btn-back-form" onclick="resetBaziForm()">← Lập lá số khác</button>
                         </div>
                     </div>
                     <div class="app-wrap" id="bocTachSection" style="display: none;">
@@ -7715,8 +7697,6 @@ function renderLaSoTuVi(data) {
   const grid = document.getElementById("tv-grid");
   box.style.display = "block";
   document.getElementById("tv-tptc-svg").innerHTML = "";
-  document.getElementById("tv-detail-panel").style.display = "none";
-
   const tb = data.thien_ban;
   let html = "";
 
@@ -7818,8 +7798,6 @@ function clearTamPhuongTuChinh() {
   });
   const svg = document.getElementById("tv-tptc-svg");
   if (svg) svg.innerHTML = "";
-  const panel = document.getElementById("tv-detail-panel");
-  if (panel) panel.style.display = "none";
 }
 
 function toggleTamPhuongTuChinh(cungSo) {
@@ -7892,21 +7870,6 @@ function drawTamPhuongTuChinh(cungSo) {
     // Hiển thị tóm tắt cung đang chọn ở khung chi tiết bên dưới (tiện đọc trên điện thoại)
     const cObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === main);
     const cXcObj = _tvCurrentData.thap_nhi_cung.find(c => c.cung_so === xc);
-    const panel = document.getElementById("tv-detail-panel");
-    if (cObj && panel) {
-      const ct = cObj.chinh_tinh.map(s => `${s.ten}${s.dac_tinh ? ` (${s.dac_tinh})` : ""}`).join(", ") || "Vô Chính Diệu";
-      const ptTot = [...cObj.phu_tinh_tot, ...(cObj.sao_luu || []).filter(s => s.nhom !== "xau")].map(s => s.ten).join(", ") || "Không";
-      const ptXau = [...cObj.phu_tinh_xau, ...(cObj.sao_luu || []).filter(s => s.nhom === "xau")].map(s => s.ten).join(", ") || "Không";
-      panel.style.display = "block";
-      panel.innerHTML = `
-        <h4>Cung ${cObj.ten_cung.toUpperCase()} (${cObj.can_chi_cung}) — Đại vận ${cObj.dai_van} | Xung chiếu: ${cXcObj.ten_cung} (${cXcObj.can_chi_cung})</h4>
-        <div class="tv-detail-grid">
-          <div><strong>Chính tinh:</strong> ${ct}</div>
-          <div><strong>Cát tinh & Lưu tốt:</strong> ${ptTot}</div>
-          <div><strong>Sát/Bại tinh & Lưu xấu:</strong> ${ptXau}</div>
-        </div>
-      `;
-    }
   } finally {
     box.style.transform = prevTransform;
     if (typeof fitTuViChartToMobile === "function") {
