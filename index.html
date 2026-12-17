@@ -7420,12 +7420,17 @@ async function fetchTuViAiInBackground(payload) {
 
     // 2. Chưa có cache -> Gọi POST kích hoạt Gemini luận bài
     try {
+
+        const headers = {
+            "Content-Type": "application/json",
+            "x-api-key": TV_API_KEY
+        };
+        const savedAdminKey = localStorage.getItem("hh_ak");
+        if (savedAdminKey) headers["x-admin-key"] = savedAdminKey;
+        
         const res = await fetch(TUVI_AI_API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "x-api-key": TV_API_KEY
-            },
+            headers: headers,
             body: JSON.stringify(payload)
         });
 
