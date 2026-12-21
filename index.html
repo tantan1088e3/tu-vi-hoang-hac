@@ -5227,6 +5227,35 @@ async function lapLaSoTuViTuForm(forceReload = false) {
 
             // 2. Lắp ráp HTML thành một khối hoàn chỉnh
             // 2. Lắp ráp HTML thành một khối hoàn chỉnh (ĐÃ TĂNG FONT SIZE)
+            const caiVan = vuongSuy.cai_van || {};
+            const htmlCaiVan = caiVan.dung_than
+                ? `
+                <!-- Tăng size chữ khối Dụng/Hỷ thần lên 15px -->
+                <div style="background: #f4f8f6; padding: 14px; border-radius: 6px; border-left: 4px solid #1e4b41; font-size: 15px; line-height: 1.6;">
+                    <div style="margin-bottom: 5px;"><strong>Dụng thần:</strong> <span style="color: #2980b9;">${caiVan.dung_than}</span></div>
+                    <div style="margin-bottom: 5px;"><strong>Hỷ thần:</strong> <span style="color: #27ae60;">${caiVan.hy_than}</span></div>
+                    <div style="margin-bottom: 8px;"><strong>Kỵ thần:</strong> <span style="color: #d35400;">${caiVan.ky_than}</span></div>
+                    <div style="font-style: italic; color: #555; border-top: 1px dashed #ccc; padding-top: 8px; margin-top: 8px;">
+                        <strong>Giải pháp:</strong> ${caiVan.giai_phap}
+                    </div>
+                </div>
+                `
+                : `
+                <!-- Khung khóa trên Web -> dẫn sang App xem miễn phí Dụng Thần -->
+                <div style="background: #f4f8f6; padding: 16px 14px; border-radius: 6px; border-left: 4px solid #1e4b41; text-align: center;">
+                    <div style="font-weight: bold; color: #1e4b41; font-size: 15px; margin-bottom: 6px;">
+                        🔒 Đã ẩn Dụng Thần, Hỷ/Kỵ Thần &amp; Giải pháp
+                    </div>
+                    <div style="font-size: 13.5px; color: #444; line-height: 1.5; margin-bottom: 12px;">
+                        Tải ứng dụng <strong>Xem Bát Tự - Tứ Trụ</strong> trên Google Play (sạch không quảng cáo) để xem <strong>miễn phí</strong> Dụng Thần, chi tiết 10 Đại Vận &amp; giải pháp cải vận.
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.buiquangtan.bazi" target="_blank" rel="noopener noreferrer"
+                       style="display: inline-block; padding: 9px 18px; border-radius: 6px; background: #1e4b41; color: #ffffff; font-weight: 600; font-size: 14px; text-decoration: none;">
+                        📲 Tải App Android miễn phí
+                    </a>
+                </div>
+                `;
+
             const htmlHoanChinh = `
                 <!-- Tăng size chữ phần gạch đầu dòng lên 15.5px và giãn dòng 1.6 -->
                 <div style="font-size: 15.5px; line-height: 1.6; color: #333; margin-bottom: 15px; text-align: justify;">
@@ -5238,15 +5267,7 @@ async function lapLaSoTuViTuForm(forceReload = false) {
                     <strong>Kết luận:</strong> <span style="color: #c0392b; font-weight: bold;">${vuongSuy.tong_quan.trang_thai}</span>
                 </div>
                 
-                <!-- Tăng size chữ khối Dụng/Hỷ thần lên 15px -->
-                <div style="background: #f4f8f6; padding: 14px; border-radius: 6px; border-left: 4px solid #1e4b41; font-size: 15px; line-height: 1.6;">
-                    <div style="margin-bottom: 5px;"><strong>Dụng thần:</strong> <span style="color: #2980b9;">${vuongSuy.cai_van.dung_than}</span></div>
-                    <div style="margin-bottom: 5px;"><strong>Hỷ thần:</strong> <span style="color: #27ae60;">${vuongSuy.cai_van.hy_than}</span></div>
-                    <div style="margin-bottom: 8px;"><strong>Kỵ thần:</strong> <span style="color: #d35400;">${vuongSuy.cai_van.ky_than}</span></div>
-                    <div style="font-style: italic; color: #555; border-top: 1px dashed #ccc; padding-top: 8px; margin-top: 8px;">
-                        <strong>Giải pháp:</strong> ${vuongSuy.cai_van.giai_phap}
-                    </div>
-                </div>
+                ${htmlCaiVan}
             `;
 
             // 3. Đẩy dữ liệu vào thẻ div box-luan-giai bên cột phải
