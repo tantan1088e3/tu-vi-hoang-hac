@@ -5090,7 +5090,9 @@ async function lapLaSoTuViTuForm(forceReload = false) {
             renderBaziResult(response.data, { year, month, day, hour, minute }, genderInt, cauHoi, notifyEmail);
 
             const isAiLimited = Boolean(response.ai_limit_warning);
-            if (isAiLimited) {
+            const alreadyHasAi = Boolean(response.ma_la_so && getCachedAiByCode(response.ma_la_so));
+            
+            if (isAiLimited && !alreadyHasAi) {
                 stopExistingAiPolling();
                 setAiButtonLimitReachedState(document.getElementById('btnAI'));
             }
@@ -6433,14 +6435,14 @@ function setAiButtonLimitReachedState(btn) {
     btn.classList.remove("ready", "active", "is-ready", "is-waiting", "loading");
     btn.classList.add("disabled", "is-disabled");
 
-    // 2. Khóa cứng nút, làm mờ và chặn click
-    btn.disabled = true;
+    // 2. Chỉ đánh dấu trạng thái hết lượt, KHÔNG khóa click để lá số cũ vẫn mở đọc được
+    btn.disabled = false;
     btn.setAttribute("aria-disabled", "true");
     btn.onclick = null;
-    btn.style.pointerEvents = "none";
-    btn.style.opacity = "0.55";
-    btn.style.filter = "grayscale(60%)";
-    btn.style.cursor = "not-allowed";
+    btn.style.pointerEvents = "auto";
+    btn.style.opacity = "0.75";
+    btn.style.filter = "grayscale(45%)";
+    btn.style.cursor = "pointer";
     btn.style.boxShadow = "none";
 
     // 3. Giao diện Mobile
@@ -6458,7 +6460,7 @@ function setAiButtonLimitReachedState(btn) {
         <span style="font-size: 1.2rem;">🔒</span>
         <div style="line-height: 1.35; text-align: left;">
             <div style="font-size: 0.95rem; font-weight: bold;">Đã hết lượt miễn phí (3/3)</div>
-            <div style="font-size: 0.75rem; opacity: 0.85;">Lượt mới sẽ mở lại vào 00:00 ngày mai</div>
+            <div style="font-size: 0.75rem; opacity: 0.85;">Lá số cũ vẫn xem được • Lượt mới mở 00:00 mai</div>
         </div>
     `;
 }
@@ -6522,6 +6524,33 @@ function lockButtonUntilApiRecovers(btn, errorMsg = "") {
 
 let cachedAiContent = null;
 let cachedAiCode = null;
+
+const AI_TEXT_CACHE_PREFIX = "hh_ai_cache_";
+
+function getCachedAiByCode(maLaSo) {
+    if (!maLaSo) return null;
+    if (cachedAiCode === maLaSo && cachedAiContent) return cachedAiContent;
+    try {
+        const raw = sessionStorage.getItem(AI_TEXT_CACHE_PREFIX + maLaSo);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.html ? parsed.html : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function setCachedAiByCode(maLaSo, formattedHtml) {
+    if (!maLaSo || !formattedHtml) return;
+    cachedAiCode = maLaSo;
+    cachedAiContent = formattedHtml;
+    try {
+        sessionStorage.setItem(
+            AI_TEXT_CACHE_PREFIX + maLaSo,
+            JSON.stringify({ html: formattedHtml, ts: Date.now() })
+        );
+    } catch (e) {}
+}
 
 function renderFormattedAiContent(rawText) {
     let cleanText = String(rawText || "");
@@ -6821,7 +6850,8 @@ async function checkExistingAiResult(maLaSo, btn) {
                     _aiProgressUiTimer = null;
                 }
 
-                cachedAiContent = formatWebPreviewContent(data.data);
+                const formatted = formatWebPreviewContent(data.data);
+                setCachedAiByCode(maLaSo, formatted);
                 setTimeout(() => {
                     removeAiProgressBar();
                     setAiButtonReadyState(btn);
@@ -6829,7 +6859,8 @@ async function checkExistingAiResult(maLaSo, btn) {
             } else if (data.status === "waiting" && data.data) {
                 // Có bài luận gốc -> tắt thanh progress, mở nút cho khách đọc ngay, vẫn polling tiếp
                 removeAiProgressBar();
-                cachedAiContent = formatWebPreviewContent(data.data);
+                const formatted = formatWebPreviewContent(data.data);
+                setCachedAiByCode(maLaSo, formatted);
                 setAiButtonReadyState(btn);
             } else if (data.status === "error" || data.status === "unavailable") {
                 isFinalDone = true;
@@ -6861,38 +6892,50 @@ async function checkExistingAiResult(maLaSo, btn) {
 // SỰ KIỆN NÚT BẤM
 // ==========================================
 document.getElementById("btnAI").addEventListener("click", async function () {
-    let btn = this;
+    const btn = this;
 
     if (!currentBaziDataForAI) {
         showErrorOnButton(btn, "Vui lòng lập lá số trước!");
         return;
     }
 
-    let resultContainer = document.getElementById("ai-result-container");
-    let loadingBox = document.getElementById("ai-loading");
-    let contentBox = document.getElementById("ai-content");
-    let downloadBox = document.getElementById("ai-download-box");
+    const maLaSo = currentBaziDataForAI.ma_la_so;
+    const isLimitLocked = btn.classList.contains("is-disabled") || btn.getAttribute("aria-disabled") === "true";
 
-    // TRƯỜNG HỢP 1: Đã có bài luận sẵn -> Mở đọc ngay, không chờ & không trừ lượt
-    /*if (cachedAiContent && cachedAiCode === currentBaziDataForAI.ma_la_so) {
-        if (resultContainer) {
-            resultContainer.style.display = "block";
-            if (loadingBox) loadingBox.style.display = "none";
-            if (contentBox) {
-                contentBox.innerHTML = renderFormattedAiContent(cachedAiContent);
-                contentBox.style.display = "block";
-            }
-            if (downloadBox) downloadBox.style.display = "block";
-            resultContainer.scrollIntoView({ behavior: "smooth" });
-        }
+    // 1. Có sẵn trong RAM hoặc sessionStorage -> mở luôn, không tính quota
+    const existingHtml = getCachedAiByCode(maLaSo);
+    if (existingHtml) {
+        openAiPopupByCode(maLaSo, existingHtml, false);
         return;
-    }*/
-    if (cachedAiContent && cachedAiCode === currentBaziDataForAI.ma_la_so) {
-    openAiPopupByCode(cachedAiCode, cachedAiContent, false);
-    return;
     }
 
-    // TRƯỜNG HỢP 2: Chưa có bài sẵn -> Khóa nút kèm lời nhắn miễn phí
+    // 2. Hỏi nhanh DB xem lá số này đã có bài 'done' chưa (không trừ lượt)
+    if (maLaSo && !maLaSo.includes("undefined")) {
+        try {
+            const checkRes = await fetch(
+                `https://api.tuvihoanghac.id.vn/api/check-ai-by-code/${encodeURIComponent(maLaSo)}`
+            );
+            const checkData = await checkRes.json();
+            if (checkData.status === "done" && checkData.data) {
+                const formatted = formatWebPreviewContent(checkData.data);
+                setCachedAiByCode(maLaSo, formatted);
+                openAiPopupByCode(maLaSo, formatted, false);
+                return;
+            }
+        } catch (e) {}
+    }
+
+    // 3. Chưa có bài và đang bị khóa 3/3 lượt -> báo hết lượt + CTA App
+    if (isLimitLocked) {
+        showHoangHacToast(
+            "Lá số này chưa có bài luận lưu sẵn và bạn đã hết 3 lượt luận mới hôm nay.",
+            6500,
+            true
+        );
+        return;
+    }
+
+    // 4. Chưa có bài & còn lượt -> giữ trạng thái chờ / dẫn sang ô nhận thông báo
     setAiButtonUnavailableState(btn);
 });
 
