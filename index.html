@@ -6747,9 +6747,22 @@ function formatWebPreviewContent(fullMarkdown, isTruncated = true) {
         return part1 + "\n\n" + lockedHtml;
     }
 
-    // Trường hợp 2: Backend đã cắt sẵn -> gắn thẳng khung tải app vào cuối bài
+    // Trường hợp 2: Backend đã cắt sẵn -> tạo nền chữ mờ minh họa + phủ khung tải app lên trên
     if (isTruncated) {
-        return fullMarkdown.trim() + `\n\n<div style="margin-top:24px; margin-bottom:44px;">${ctaCardHtml}</div>`;
+        const dummyTeaser =
+            `4. Huyền cơ Dụng Thần – Hỷ Thần – Kỵ Thần<br><br>` +
+            `Dựa trên khí thế Ngũ hành và sự tương tác giữa các Thiên Can, Địa Chi trong nguyên cục, việc xác định chính xác Dụng Thần và Hỷ Thần đóng vai trò then chốt để điều hòa mệnh cục, hóa giải các thế xung khắc và kích hoạt vận khí hanh thông...<br><br>` +
+            `PHẦN II: LUẬN GIẢI ĐẠI VẬN &amp; LỜI KHUYÊN CẢI VẬN<br><br>` +
+            `Trong chu kỳ 10 năm tới, sự chuyển dịch của các Đại Vận sẽ tạo ra những bước ngoặt quan trọng về công danh, tài lộc và gia đạo. Đương số cần nắm bắt đúng thời điểm vượng vận để bứt phá, đồng thời giữ tâm thế thận trọng ở các năm Lưu niên có thế xung động mạnh...`;
+
+        const lockedHtml =
+            `<div style="position:relative; margin-top:20px; margin-bottom:44px; min-height:380px; border-radius:12px; overflow:hidden;">` +
+            `<div style="padding:16px 8px; filter:blur(4px); -webkit-filter:blur(4px); user-select:none; pointer-events:none; opacity:0.75; color:#d8d5ce; line-height:1.7; font-size:14.5px;">${dummyTeaser}</div>` +
+            `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:16px; background:linear-gradient(180deg, rgba(22,28,24,0.15) 0%, rgba(22,28,24,0.75) 50%, rgba(22,28,24,0.96) 100%);">` +
+            ctaCardHtml +
+            `</div></div>`;
+
+        return fullMarkdown.trim() + "\n\n" + lockedHtml;
     }
 
     return fullMarkdown;
