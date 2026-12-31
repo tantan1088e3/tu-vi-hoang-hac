@@ -601,13 +601,20 @@
             .grid-3x3 { gap: 6px; }
             .cell { min-height: 122px; padding: 0; }
             .cell-body { padding: 6px; }
-            .son-strip.top, .son-strip.bottom { height: 26px; }
-            .son-strip.vertical { width: 34px; }
-            .cell.corner-tl { grid-template-columns: 34px 1fr; grid-template-rows: 26px 1fr; }
-            .cell.corner-tr { grid-template-columns: 1fr 34px; grid-template-rows: 26px 1fr; }
-            .cell.corner-br { grid-template-columns: 1fr 34px; grid-template-rows: 1fr 26px; }
-            .cell.corner-bl { grid-template-columns: 34px 1fr; grid-template-rows: 1fr 26px; }
-            .son-chip { font-size: 0.66rem; }
+            .son-strip.top, .son-strip.bottom { height: 38px; }
+            .son-strip.vertical { width: 60px; }
+            
+            .cell.corner-tl { grid-template-columns: 60px 1fr; grid-template-rows: 38px 1fr; }
+            .cell.corner-tr { grid-template-columns: 1fr 60px; grid-template-rows: 38px 1fr; }
+            .cell.corner-br { grid-template-columns: 1fr 60px; grid-template-rows: 1fr 38px; }
+            .cell.corner-bl { grid-template-columns: 60px 1fr; grid-template-rows: 1fr 38px; }
+            
+            .son-edge.corner .son-chip {
+                font-size: 0.86rem;
+                font-weight: 700;
+                color: var(--primary);
+                background: #eef6f0;
+            }
         }
 </style>
 </head>
