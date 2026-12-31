@@ -1217,17 +1217,15 @@ function renderFloorPlan() {
         scaleEl.textContent = `(Diện tích sàn ≈ ${(w * d).toFixed(1)} m²)`;
     }
 
-    // Cho khung mặt bằng bung to hết cỡ (vẫn giữ chuẩn tỷ lệ 24 Sơn từ Backend)
+    // Giữ đúng tỷ lệ thực w : d và phóng to hết cỡ trong khung cho phép
     const isMobile = window.innerWidth <= 640;
+    const maxW = isMobile ? Math.max(260, window.innerWidth - 84) : 700;
+    const maxH = isMobile ? 560 : 750;
+    const scale = Math.min(maxW / w, maxH / d);
+
     const canvas = document.getElementById("floorCanvas");
-    if (isMobile) {
-        const size = Math.max(280, window.innerWidth - 84);
-        canvas.style.width = `${size}px`;
-        canvas.style.height = `${Math.round(size * 1.1)}px`;
-    } else {
-        canvas.style.width = "680px";
-        canvas.style.height = "620px";
-    }
+    canvas.style.width = `${Math.round(w * scale)}px`;
+    canvas.style.height = `${Math.round(d * scale)}px`;
 
     const pinsWrap = document.getElementById("canvasPins");
     const floorItems = state.placements
