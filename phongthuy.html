@@ -429,6 +429,7 @@
             cursor: crosshair;
             overflow: hidden;
             z-index: 5;
+            touch-action: none;
         }
         .floor-canvas.drag-over {
             background: #eef6f0;
@@ -496,45 +497,88 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
 
-        /* Icon đã ghim trên mặt bằng */
-        .placed-pin {
+        /* KHỐI KHU VỰC KÉO DI CHUYỂN & KÉO GIÃN TỰ DO */
+        .placed-box {
             position: absolute;
-            transform: translate(-50%, -50%);
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 4px;
-            padding: 5px 9px;
-            background: #ffffff;
-            border: 1.5px solid var(--primary);
-            border-radius: 16px;
-            font-size: 0.82rem;
-            font-weight: 700;
+            justify-content: center;
+            background: rgba(30, 77, 43, 0.12);
+            border: 2px solid var(--primary);
+            border-radius: 6px;
             color: var(--primary);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-            cursor: grab;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: move;
             user-select: none;
-            white-space: nowrap;
+            touch-action: none;
             z-index: 10;
+            box-shadow: 0 2px 8px rgba(30, 77, 43, 0.15);
+            transition: background 0.15s;
         }
-        .placed-pin:active { cursor: grabbing; }
+        .placed-box:hover,
+        .placed-box.is-interacting {
+            background: rgba(30, 77, 43, 0.22);
+            z-index: 20;
+            box-shadow: 0 4px 14px rgba(30, 77, 43, 0.28);
+        }
+        .box-label {
+            text-align: center;
+            padding: 2px 6px;
+            line-height: 1.2;
+            pointer-events: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
         .pin-del {
+            position: absolute;
+            top: -8px;
+            right: -8px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 17px;
-            height: 17px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
-            background: rgba(185, 28, 28, 0.12);
+            background: #ffffff;
+            border: 1.5px solid var(--danger);
             color: var(--danger);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             line-height: 1;
-            margin-left: 2px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            z-index: 25;
         }
         .pin-del:hover {
             background: var(--danger);
             color: #ffffff;
+        }
+        .pin-resize {
+            position: absolute;
+            right: -4px;
+            bottom: -4px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border: 2px solid #ffffff;
+            border-radius: 4px;
+            cursor: nwse-resize;
+            touch-action: none;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            z-index: 25;
+        }
+        .pin-resize::after {
+            content: '';
+            position: absolute;
+            right: 2px;
+            bottom: 2px;
+            width: 6px;
+            height: 6px;
+            border-right: 2px solid #1e4d2b;
+            border-bottom: 2px solid #1e4d2b;
         }
 
         .canvas-empty-hint {
@@ -599,10 +643,10 @@
             .page-card { padding: 20px 14px; }
             .form-grid { grid-template-columns: 1fr; }
             .palette-chip { font-size: 0.78rem; padding: 5px 9px; }
-            .placed-pin { font-size: 0.74rem; padding: 3px 6px; }
             .compass-frame { width: 100%; height: auto; }
             .floor-canvas { inset: 36px; }
             .son-lbl-tag { font-size: 0.68rem; }
+            .placed-box { font-size: 0.72rem; }
         }
     </style>
 </head>
@@ -693,7 +737,7 @@
         <div id="msgHouse" class="msg-box"></div>
     </section>
 
-    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + VIỀN 24 SƠN -->
+    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ & KÉO GIÃN TỰ DO -->
     <section id="stepGrid" class="page-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -706,7 +750,7 @@
         <div id="floorTabs" class="floor-tabs"></div>
 
         <div class="grid-hint">
-            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Nhập đúng kích thước nhà để hệ thống tự tính chuẩn vị trí 24 Sơn theo tỷ lệ thực tế.
+            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong>. Kéo thả khu vực vào nhà, sau đó <strong>nắm giữa khối để di chuyển</strong> hoặc <strong>kéo nút vàng ở góc dưới phải</strong> để chỉnh rộng/hẹp khớp đúng kích thước thực tế (cửa mở rộng, giường, bếp...).
         </div>
 
         <div class="frontage-bar">
@@ -721,7 +765,7 @@
         </div>
 
         <div class="palette-wrap">
-            <div class="palette-title">Kéo thả (hoặc chạm chọn) khu vực bên dưới rồi đặt đúng vị trí trong mặt bằng nhà:</div>
+            <div class="palette-title">Kéo thả (hoặc chạm chọn) khu vực bên dưới rồi đặt vào mặt bằng nhà:</div>
             <div id="zonePalette" class="zone-palette"></div>
         </div>
 
@@ -807,9 +851,11 @@ let state = {
     activeHouse: null,
     currentFloor: 1,
     placements: [],
-    selectedZoneId: null,
-    draggingPinIdx: null
+    selectedZoneId: null
 };
+
+// Trạng thái kéo di chuyển / kéo giãn khối
+let activeOp = null;
 
 // --- TIỆN ÍCH ---
 function showMsg(elId, text, type = "error") {
@@ -840,10 +886,19 @@ function getZoneIcon(name) {
     if (n.includes("khách") || n.includes("sofa")) return "🛋️";
     return "📍";
 }
+function getDefaultBoxSize(name) {
+    const n = (name || "").toLowerCase();
+    if (n.includes("cửa") || n.includes("ban công")) return { w: 0.26, h: 0.08 };
+    if (n.includes("giường") || n.includes("khách") || n.includes("ăn")) return { w: 0.24, h: 0.16 };
+    return { w: 0.20, h: 0.10 };
+}
 function getDirectionName(deg) {
     const d = ((deg || 0) % 360 + 360) % 360;
     const dirs = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
     return dirs[Math.floor(((d + 22.5) % 360) / 45)];
+}
+function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
 }
 
 async function loadConfig() {
@@ -970,7 +1025,9 @@ async function selectExistingHouse(houseId) {
         state.placements = (data.placements || []).map(p => ({
             ...p,
             x_ratio: p.x_ratio != null ? p.x_ratio : 0.5,
-            y_ratio: p.y_ratio != null ? p.y_ratio : 0.5
+            y_ratio: p.y_ratio != null ? p.y_ratio : 0.5,
+            w_ratio: p.w_ratio != null ? p.w_ratio : 0.18,
+            h_ratio: p.h_ratio != null ? p.h_ratio : 0.09
         }));
         state.currentFloor = 1;
         openGridStep();
@@ -1046,7 +1103,7 @@ function backToHouseStep() {
     renderExistingHouses();
 }
 
-// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + VIỀN 24 SƠN ---
+// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ & KÉO GIÃN ---
 function openGridStep() {
     document.getElementById("stepHouse").classList.add("hidden");
     document.getElementById("stepResult").classList.add("hidden");
@@ -1096,7 +1153,8 @@ function renderZonePalette() {
     const sortedZones = [...state.configZones].sort((a, b) => {
         const ga = a.zone_group === "core" ? 0 : 1;
         const gb = b.zone_group === "core" ? 0 : 1;
-        return ga - gb;
+        if (ga !== gb) return ga - gb;
+        return (a.sort_order || 0) - (b.sort_order || 0);
     });
 
     wrap.innerHTML = sortedZones.map(z => `
@@ -1116,15 +1174,8 @@ function toggleSelectZone(zoneId) {
 }
 
 function onDragZoneStart(event, zoneId) {
-    state.draggingPinIdx = null;
     event.dataTransfer.setData("text/plain", JSON.stringify({ type: "new", zoneId }));
     state.selectedZoneId = zoneId;
-}
-
-function onPinDragStart(event, globalIdx) {
-    event.stopPropagation();
-    state.draggingPinIdx = globalIdx;
-    event.dataTransfer.setData("text/plain", JSON.stringify({ type: "move", globalIdx }));
 }
 
 function onCanvasDragOver(event) {
@@ -1139,8 +1190,8 @@ function onCanvasDragLeave() {
 function getRatiosFromEvent(event) {
     const canvas = document.getElementById("floorCanvas");
     const rect = canvas.getBoundingClientRect();
-    const x = Math.max(0.03, Math.min(0.97, (event.clientX - rect.left) / rect.width));
-    const y = Math.max(0.03, Math.min(0.97, (event.clientY - rect.top) / rect.height));
+    const x = clamp((event.clientX - rect.left) / rect.width, 0.05, 0.95);
+    const y = clamp((event.clientY - rect.top) / rect.height, 0.05, 0.95);
     return { x_ratio: Number(x.toFixed(4)), y_ratio: Number(y.toFixed(4)) };
 }
 
@@ -1150,54 +1201,139 @@ function onCanvasDrop(event) {
     const { x_ratio, y_ratio } = getRatiosFromEvent(event);
 
     let payload = null;
-    try {
-        payload = JSON.parse(event.dataTransfer.getData("text/plain"));
-    } catch (e) {}
-
-    if (payload && payload.type === "move" && state.placements[payload.globalIdx]) {
-        state.placements[payload.globalIdx].x_ratio = x_ratio;
-        state.placements[payload.globalIdx].y_ratio = y_ratio;
-        renderFloorPlan();
-        return;
-    }
+    try { payload = JSON.parse(event.dataTransfer.getData("text/plain")); } catch (e) {}
 
     const zoneId = (payload && payload.zoneId) || state.selectedZoneId;
     if (zoneId) {
-        addPinToFloor(zoneId, x_ratio, y_ratio);
+        addBoxToFloor(zoneId, x_ratio, y_ratio);
     }
 }
 
 function onCanvasClick(event) {
     if (!state.selectedZoneId) return;
     const { x_ratio, y_ratio } = getRatiosFromEvent(event);
-    addPinToFloor(state.selectedZoneId, x_ratio, y_ratio);
+    addBoxToFloor(state.selectedZoneId, x_ratio, y_ratio);
 }
 
-function addPinToFloor(zoneId, x_ratio, y_ratio) {
+function addBoxToFloor(zoneId, x_ratio, y_ratio) {
+    const z = getZoneById(zoneId);
+    const def = getDefaultBoxSize(z ? z.name : "");
+    const cx = clamp(x_ratio, def.w / 2, 1 - def.w / 2);
+    const cy = clamp(y_ratio, def.h / 2, 1 - def.h / 2);
+
     state.placements.push({
         floor: state.currentFloor,
         zone_id: Number(zoneId),
-        x_ratio,
-        y_ratio,
+        x_ratio: Number(cx.toFixed(4)),
+        y_ratio: Number(cy.toFixed(4)),
+        w_ratio: def.w,
+        h_ratio: def.h,
         selected_tag_ids: [],
         note: null
     });
-    renderFloorPlan();
+    // Đặt xong tự nhả chọn để tránh bấm nhầm nhiều khối liên tiếp
+    state.selectedZoneId = null;
+    renderZonePalette();
+    renderFloorPins();
 }
 
 function removePin(event, globalIdx) {
     event.stopPropagation();
     state.placements.splice(globalIdx, 1);
-    renderFloorPlan();
+    renderFloorPins();
 }
 
-async function fetchAndDraw24Son(facingDeg) {
+// --- POINTER EVENTS: KÉO DI CHUYỂN & KÉO GIÃN KHỐI ---
+function startBoxMove(event, globalIdx) {
+    if (event.target.classList.contains("pin-del") || event.target.classList.contains("pin-resize")) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const canvas = document.getElementById("floorCanvas");
+    const rect = canvas.getBoundingClientRect();
+    const item = state.placements[globalIdx];
+    const boxEl = event.currentTarget;
+    boxEl.classList.add("is-interacting");
+
+    activeOp = {
+        mode: "move",
+        idx: globalIdx,
+        boxEl,
+        rect,
+        startClientX: event.clientX,
+        startClientY: event.clientY,
+        origX: item.x_ratio,
+        origY: item.y_ratio
+    };
+}
+
+function startBoxResize(event, globalIdx) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const canvas = document.getElementById("floorCanvas");
+    const rect = canvas.getBoundingClientRect();
+    const item = state.placements[globalIdx];
+    const boxEl = event.currentTarget.parentElement;
+    boxEl.classList.add("is-interacting");
+
+    activeOp = {
+        mode: "resize",
+        idx: globalIdx,
+        boxEl,
+        rect,
+        anchorLeft: item.x_ratio - item.w_ratio / 2,
+        anchorTop: item.y_ratio - item.h_ratio / 2
+    };
+}
+
+window.addEventListener("pointermove", (event) => {
+    if (!activeOp) return;
+    const item = state.placements[activeOp.idx];
+    const { rect, boxEl } = activeOp;
+
+    if (activeOp.mode === "move") {
+        const dx = (event.clientX - activeOp.startClientX) / rect.width;
+        const dy = (event.clientY - activeOp.startClientY) / rect.height;
+        const halfW = item.w_ratio / 2;
+        const halfH = item.h_ratio / 2;
+
+        item.x_ratio = Number(clamp(activeOp.origX + dx, halfW, 1 - halfW).toFixed(4));
+        item.y_ratio = Number(clamp(activeOp.origY + dy, halfH, 1 - halfH).toFixed(4));
+    } else if (activeOp.mode === "resize") {
+        const minW = 0.09, minH = 0.06;
+        const newRight = clamp((event.clientX - rect.left) / rect.width, activeOp.anchorLeft + minW, 1.0);
+        const newBottom = clamp((event.clientY - rect.top) / rect.height, activeOp.anchorTop + minH, 1.0);
+
+        const newW = newRight - activeOp.anchorLeft;
+        const newH = newBottom - activeOp.anchorTop;
+        item.w_ratio = Number(newW.toFixed(4));
+        item.h_ratio = Number(newH.toFixed(4));
+        item.x_ratio = Number((activeOp.anchorLeft + newW / 2).toFixed(4));
+        item.y_ratio = Number((activeOp.anchorTop + newH / 2).toFixed(4));
+    }
+
+    const leftPct = ((item.x_ratio - item.w_ratio / 2) * 100).toFixed(2);
+    const topPct = ((item.y_ratio - item.h_ratio / 2) * 100).toFixed(2);
+    boxEl.style.left = `${leftPct}%`;
+    boxEl.style.top = `${topPct}%`;
+    boxEl.style.width = `${(item.w_ratio * 100).toFixed(2)}%`;
+    boxEl.style.height = `${(item.h_ratio * 100).toFixed(2)}%`;
+});
+
+window.addEventListener("pointerup", () => {
+    if (!activeOp) return;
+    activeOp.boxEl.classList.remove("is-interacting");
+    activeOp = null;
+});
+
+async function fetchAndDraw24Son(w, d, facingDeg) {
     const svg = document.getElementById("svg24SonLayer");
     const lblWrap = document.getElementById("sonLabelsLayer");
     if (!svg || !lblWrap) return;
 
     try {
-        const res = await fetch(`${API_BASE}/layout-24son?width_m=1&depth_m=1&facing_degree=${facingDeg}`);
+        const res = await fetch(`${API_BASE}/layout-24son?width_m=${w}&depth_m=${d}&facing_degree=${facingDeg}`);
         if (!res.ok) return;
         const data = await res.json();
 
@@ -1219,6 +1355,41 @@ async function fetchAndDraw24Son(facingDeg) {
     }
 }
 
+function renderFloorPins() {
+    const pinsWrap = document.getElementById("canvasPins");
+    const floorItems = state.placements
+        .map((it, globalIdx) => ({ ...it, _globalIdx: globalIdx }))
+        .filter(x => x.floor === state.currentFloor);
+
+    if (!floorItems.length) {
+        pinsWrap.innerHTML = `<div class="canvas-empty-hint">Kéo icon từ phía trên thả vào nhà, rồi kéo góc vàng để chỉnh kích thước</div>`;
+        return;
+    }
+
+    pinsWrap.innerHTML = floorItems.map(it => {
+        const z = getZoneById(it.zone_id);
+        const zName = z ? z.name : "Khu vực";
+        const w = it.w_ratio || 0.18;
+        const h = it.h_ratio || 0.09;
+        const leftPct = ((it.x_ratio - w / 2) * 100).toFixed(2);
+        const topPct = ((it.y_ratio - h / 2) * 100).toFixed(2);
+        const widthPct = (w * 100).toFixed(2);
+        const heightPct = (h * 100).toFixed(2);
+
+        return `
+            <div class="placed-box"
+                 style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%;"
+                 onpointerdown="startBoxMove(event, ${it._globalIdx})"
+                 onclick="event.stopPropagation()"
+                 title="Nắm giữa để di chuyển, nắm góc vàng để kéo giãn">
+                <span class="box-label">${getZoneIcon(zName)} ${zName}</span>
+                <span class="pin-del" title="Xóa" onclick="removePin(event, ${it._globalIdx})">×</span>
+                <span class="pin-resize" title="Kéo để chỉnh kích thước" onpointerdown="startBoxResize(event, ${it._globalIdx})"></span>
+            </div>
+        `;
+    }).join("");
+}
+
 function renderFloorPlan() {
     const h = state.activeHouse;
     const w = Math.max(1, parseFloat(document.getElementById("inpFrontageWidth").value) || 4);
@@ -1237,34 +1408,8 @@ function renderFloorPlan() {
         scaleEl.textContent = `(Diện tích sàn ≈ ${(w * d).toFixed(1)} m²)`;
     }
 
-    const pinsWrap = document.getElementById("canvasPins");
-    const floorItems = state.placements
-        .map((it, globalIdx) => ({ ...it, _globalIdx: globalIdx }))
-        .filter(x => x.floor === state.currentFloor);
-
-    if (!floorItems.length) {
-        pinsWrap.innerHTML = `<div class="canvas-empty-hint">Kéo icon từ phía trên thả vào đúng vị trí trong nhà</div>`;
-    } else {
-        pinsWrap.innerHTML = floorItems.map(it => {
-            const z = getZoneById(it.zone_id);
-            const zName = z ? z.name : "Khu vực";
-            const leftPct = (it.x_ratio * 100).toFixed(2);
-            const topPct = (it.y_ratio * 100).toFixed(2);
-            return `
-                <div class="placed-pin"
-                     style="left:${leftPct}%; top:${topPct}%;"
-                     draggable="true"
-                     ondragstart="onPinDragStart(event, ${it._globalIdx})"
-                     onclick="event.stopPropagation()"
-                     title="Kéo để di chuyển vị trí">
-                    <span>${getZoneIcon(zName)} ${zName}</span>
-                    <span class="pin-del" title="Xóa" onclick="removePin(event, ${it._globalIdx})">×</span>
-                </div>
-            `;
-        }).join("");
-    }
-
-    fetchAndDraw24Son(h.facing_degree);
+    renderFloorPins();
+    fetchAndDraw24Son(w, d, h.facing_degree);
 }
 
 // --- BƯỚC 4: LƯU & PHÂN TÍCH ---
@@ -1292,6 +1437,8 @@ async function saveAndAnalyze() {
                     zone_id: p.zone_id,
                     x_ratio: p.x_ratio,
                     y_ratio: p.y_ratio,
+                    w_ratio: p.w_ratio || 0.18,
+                    h_ratio: p.h_ratio || 0.09,
                     selected_tag_ids: p.selected_tag_ids || []
                 }))
             })
