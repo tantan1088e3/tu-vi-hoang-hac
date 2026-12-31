@@ -1343,12 +1343,38 @@ async function fetchAndDraw24Son(w, d, facingDeg) {
             return `<polygon points="${s.points}" fill="${fill}" fill-opacity="${s.is_facing ? 0.92 : 0.8}" stroke="#64748b" stroke-width="0.35" vector-effect="non-scaling-stroke" />`;
         }).join("");
 
+        const canvas = document.getElementById("floorCanvas");
+        const inset = (canvas && canvas.offsetTop > 0)
+            ? canvas.offsetTop
+            : (window.innerWidth <= 640 ? 36 : 52);
+        const pad = inset / 2;
+
         lblWrap.innerHTML = data.sectors.map(s => {
             const c = EL_COLORS[s.el] || EL_COLORS["el-kim"];
             const colorStyle = s.is_facing ? "" : `color:${c.text};`;
-            const lx = (50 + (s.lx - 50) * 1.08).toFixed(2);
-            const ly = (50 + (s.ly - 50) * 1.08).toFixed(2);
-            return `<span class="son-lbl-tag ${s.is_facing ? 'is-facing' : ''}" style="left:${lx}%; top:${ly}%; ${colorStyle}">${s.son}</span>`;
+
+            const x = Number(s.lx);
+            const y = Number(s.ly);
+            const dTop = y;
+            const dBot = 100 - y;
+            const dLeft = x;
+            const dRight = 100 - x;
+            const minD = Math.min(dTop, dBot, dLeft, dRight);
+
+            let leftStyle = `${x.toFixed(2)}%`;
+            let topStyle = `${y.toFixed(2)}%`;
+
+            if (minD === dTop) {
+                topStyle = `${pad}px`;
+            } else if (minD === dBot) {
+                topStyle = `calc(100% - ${pad}px)`;
+            } else if (minD === dLeft) {
+                leftStyle = `${pad}px`;
+            } else {
+                leftStyle = `calc(100% - ${pad}px)`;
+            }
+
+            return `<span class="son-lbl-tag ${s.is_facing ? 'is-facing' : ''}" style="left:${leftStyle}; top:${topStyle}; ${colorStyle}">${s.son}</span>`;
         }).join("");
     } catch (e) {
         console.error("Không tải được layout 24 Sơn:", e);
