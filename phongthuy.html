@@ -350,6 +350,12 @@
             flex-direction: row;
         }
 
+        .cell-mid-row {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+
         .cell-body {
             flex: 1;
             padding: 8px 10px;
@@ -384,7 +390,7 @@
         .st-p { color: #9a7b38; } /* Vận tinh */
         .st-f { color: #b91c1c; } /* Hướng tinh */
 
-        /* Dải 24 Sơn bám sát mép ngoài */
+        /* Dải 24 Sơn bám sát mép ngoài (cột dọc giữ mảnh 42px) */
         .son-strip {
             display: flex;
             background: #edf2ee;
@@ -401,7 +407,7 @@
         }
         .son-strip.vertical {
             flex-direction: column;
-            width: 70px;
+            width: 42px;
             flex-shrink: 0;
         }
         .son-strip.left { border-right: 1px solid #d5e0d7; }
@@ -426,37 +432,48 @@
             font-weight: 700;
         }
 
-        /* 4 ô góc ôm chữ L theo 2 mép ngoài */
-        .cell.corner-tl,
-        .cell.corner-tr,
-        .cell.corner-br,
-        .cell.corner-bl {
-            display: grid;
+        /* 4 ô góc: Ghép liền khối chữ L, cột dọc vẫn mảnh 42px */
+        .cell.is-corner-cell .son-strip {
+            padding: 0;
+            gap: 0;
+            background: #ffffff;
         }
-        .cell.corner-tl { grid-template-columns: 70px 1fr; grid-template-rows: 32px 1fr; }
-        .cell.corner-tr { grid-template-columns: 1fr 70px; grid-template-rows: 32px 1fr; }
-        .cell.corner-br { grid-template-columns: 1fr 70px; grid-template-rows: 1fr 32px; }
-        .cell.corner-bl { grid-template-columns: 70px 1fr; grid-template-rows: 1fr 32px; }
+        .cell.is-corner-cell .son-chip {
+            border-radius: 0;
+        }
 
-        .son-edge {
-            background: #edf2ee;
-            padding: 2px;
-            display: flex;
-        }
-        .son-edge.top    { border-bottom: 1px solid #d5e0d7; }
-        .son-edge.bottom { border-top: 1px solid #d5e0d7; }
-        .son-edge.left   { border-right: 1px solid #d5e0d7; }
-        .son-edge.right  { border-left: 1px solid #d5e0d7; }
-        .son-edge.corner {
-            background: #e2ebe4;
-            border: 1px solid #d5e0d7;
-            border-top: none;
-            border-left: none;
-        }
-        .son-edge.corner .son-chip {
+        .son-chip.corner-main {
+            flex: none;
+            width: 90px;
             font-weight: 700;
             color: var(--primary);
+            background: #eef6f0;
         }
+        .son-chip.corner-stub {
+            flex: none;
+            height: 32px;
+            background: #eef6f0;
+        }
+        .son-chip.corner-main.is-facing,
+        .son-chip.corner-stub.is-facing {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .b-right { border-right: 1px solid #d5e0d7; }
+        .b-left  { border-left: 1px solid #d5e0d7; }
+        .b-top   { border-top: 1px solid #d5e0d7; }
+        .b-bot   { border-bottom: 1px solid #d5e0d7; }
+
+        .cell.corner-tl .son-strip.top,
+        .cell.corner-tr .son-strip.top { border-bottom: none; }
+        .cell.corner-tl .son-edge-rest,
+        .cell.corner-tr .son-edge-rest { border-bottom: 1px solid #d5e0d7; }
+
+        .cell.corner-br .son-strip.bottom,
+        .cell.corner-bl .son-strip.bottom { border-top: none; }
+        .cell.corner-br .son-edge-rest,
+        .cell.corner-bl .son-edge-rest { border-top: 1px solid #d5e0d7; }
 
         .cell-zones {
             display: flex;
@@ -601,20 +618,11 @@
             .grid-3x3 { gap: 6px; }
             .cell { min-height: 122px; padding: 0; }
             .cell-body { padding: 6px; }
-            .son-strip.top, .son-strip.bottom { height: 38px; }
-            .son-strip.vertical { width: 60px; }
-            
-            .cell.corner-tl { grid-template-columns: 60px 1fr; grid-template-rows: 38px 1fr; }
-            .cell.corner-tr { grid-template-columns: 1fr 60px; grid-template-rows: 38px 1fr; }
-            .cell.corner-br { grid-template-columns: 1fr 60px; grid-template-rows: 1fr 38px; }
-            .cell.corner-bl { grid-template-columns: 60px 1fr; grid-template-rows: 1fr 38px; }
-            
-            .son-edge.corner .son-chip {
-                font-size: 0.86rem;
-                font-weight: 700;
-                color: var(--primary);
-                background: #eef6f0;
-            }
+            .son-strip.top, .son-strip.bottom { height: 26px; }
+            .son-strip.vertical { width: 32px; }
+            .son-chip { font-size: 0.66rem; }
+            .son-chip.corner-main { width: 58px; }
+            .son-chip.corner-stub { height: 26px; }
         }
 </style>
 </head>
@@ -1104,6 +1112,12 @@ function renderGrid() {
 
     const sonChip = (s) =>
         `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+    const cornerMain = (s, borderCls) =>
+        `<span class="son-chip corner-main ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+    const cornerStub = (s, borderCls) =>
+        `<span class="son-chip corner-stub ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}"></span>`;
+    const edgeRest = (s) =>
+        `<span class="son-chip son-edge-rest ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
 
     grid.innerHTML = rotated.map((p, idx) => {
         const items = state.placements.filter(
@@ -1138,37 +1152,41 @@ function renderGrid() {
             </div>
         `;
 
-        // 4 Ô GÓC: Ôm chữ L theo 2 mép ngoài
+        // 4 Ô GÓC: Khối chữ L liền mạch, cột dọc giữ mảnh 42px
         if (idx === 0) {
-            return `<div class="cell corner-tl" onclick="openCellModal(${p.id})">
-                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
-                <div class="son-edge top">${sonChip(p.sons[2])}</div>
-                <div class="son-edge left">${sonChip(p.sons[0])}</div>
-                ${bodyHtml}
+            return `<div class="cell is-corner-cell corner-tl" onclick="openCellModal(${p.id})">
+                <div class="son-strip top">${cornerMain(p.sons[1], 'b-right')}${edgeRest(p.sons[2])}</div>
+                <div class="cell-mid-row">
+                    <div class="son-strip vertical left">${cornerStub(p.sons[1], 'b-bot')}${sonChip(p.sons[0])}</div>
+                    ${bodyHtml}
+                </div>
             </div>`;
         }
         if (idx === 2) {
-            return `<div class="cell corner-tr" onclick="openCellModal(${p.id})">
-                <div class="son-edge top">${sonChip(p.sons[0])}</div>
-                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
-                ${bodyHtml}
-                <div class="son-edge right">${sonChip(p.sons[2])}</div>
+            return `<div class="cell is-corner-cell corner-tr" onclick="openCellModal(${p.id})">
+                <div class="son-strip top">${edgeRest(p.sons[0])}${cornerMain(p.sons[1], 'b-left')}</div>
+                <div class="cell-mid-row">
+                    ${bodyHtml}
+                    <div class="son-strip vertical right">${cornerStub(p.sons[1], 'b-bot')}${sonChip(p.sons[2])}</div>
+                </div>
             </div>`;
         }
         if (idx === 8) {
-            return `<div class="cell corner-br" onclick="openCellModal(${p.id})">
-                ${bodyHtml}
-                <div class="son-edge right">${sonChip(p.sons[0])}</div>
-                <div class="son-edge bottom">${sonChip(p.sons[2])}</div>
-                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
+            return `<div class="cell is-corner-cell corner-br" onclick="openCellModal(${p.id})">
+                <div class="cell-mid-row">
+                    ${bodyHtml}
+                    <div class="son-strip vertical right">${sonChip(p.sons[0])}${cornerStub(p.sons[1], 'b-top')}</div>
+                </div>
+                <div class="son-strip bottom">${edgeRest(p.sons[2])}${cornerMain(p.sons[1], 'b-left')}</div>
             </div>`;
         }
         if (idx === 6) {
-            return `<div class="cell corner-bl" onclick="openCellModal(${p.id})">
-                <div class="son-edge left">${sonChip(p.sons[2])}</div>
-                ${bodyHtml}
-                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
-                <div class="son-edge bottom">${sonChip(p.sons[0])}</div>
+            return `<div class="cell is-corner-cell corner-bl" onclick="openCellModal(${p.id})">
+                <div class="cell-mid-row">
+                    <div class="son-strip vertical left">${sonChip(p.sons[2])}${cornerStub(p.sons[1], 'b-top')}</div>
+                    ${bodyHtml}
+                </div>
+                <div class="son-strip bottom">${cornerMain(p.sons[1], 'b-right')}${edgeRest(p.sons[0])}</div>
             </div>`;
         }
 
