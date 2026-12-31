@@ -390,92 +390,91 @@
         .st-p { color: #9a7b38; } /* Vận tinh */
         .st-f { color: #b91c1c; } /* Hướng tinh */
 
-        /* Dải 24 Sơn bám sát mép ngoài (cột dọc giữ mảnh 42px) */
+        /* Dải 24 Sơn bám sát mép ngoài (kẻ vạch sắc nét) */
         .son-strip {
             display: flex;
-            background: #edf2ee;
-            gap: 2px;
-            padding: 3px;
+            background: #ffffff;
+            gap: 0;
+            padding: 0;
         }
         .son-strip.top {
             height: 32px;
-            border-bottom: 1px solid #d5e0d7;
+            border-bottom: 1px solid #94a3b8;
         }
         .son-strip.bottom {
             height: 32px;
-            border-top: 1px solid #d5e0d7;
+            border-top: 1px solid #94a3b8;
         }
         .son-strip.vertical {
             flex-direction: column;
             width: 42px;
             flex-shrink: 0;
         }
-        .son-strip.left { border-right: 1px solid #d5e0d7; }
-        .son-strip.right { border-left: 1px solid #d5e0d7; }
+        .son-strip.left { border-right: 1px solid #94a3b8; }
+        .son-strip.right { border-left: 1px solid #94a3b8; }
+
+        /* Kẻ vạch phân tách rõ giữa 3 Sơn (Quý-Tý-Nhâm, Bính-Ngọ-Đinh...) */
+        .cell:not(.is-corner-cell) .son-strip.top .son-chip + .son-chip,
+        .cell:not(.is-corner-cell) .son-strip.bottom .son-chip + .son-chip {
+            border-left: 1px solid rgba(15, 23, 42, 0.25);
+        }
+        .cell:not(.is-corner-cell) .son-strip.vertical .son-chip + .son-chip {
+            border-top: 1px solid rgba(15, 23, 42, 0.25);
+        }
 
         .son-chip {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             padding: 2px 3px;
-            border-radius: 3px;
+            border-radius: 0;
             background: #ffffff;
-            color: #475569;
-            font-weight: 600;
+            color: #334155;
+            font-weight: 700;
             line-height: 1.1;
         }
-        .son-chip.is-facing {
-            background: var(--primary);
-            color: #ffffff;
-            font-weight: 700;
-        }
 
-        /* Màu Ngũ Hành cho 24 Sơn */
-        .son-chip.el-moc  { background: #e8f5e9; color: #1b5e20; }
-        .son-chip.el-hoa  { background: #fdecec; color: #b91c1c; }
-        .son-chip.el-tho  { background: #fef7e0; color: #92400e; }
-        .son-chip.el-kim  { background: #f1f5f9; color: #475569; }
-        .son-chip.el-thuy { background: #e0f2fe; color: #0369a1; }
-        
-        /* Khi là Sơn chính hướng (Hướng nhà) thì bôi đậm nổi bật */
-        .son-chip.el-moc.is-facing  { background: #1e4d2b; color: #ffffff; }
-        .son-chip.el-hoa.is-facing  { background: #b91c1c; color: #ffffff; }
+        /* Màu Ngũ Hành đậm & nổi bật cho 24 Sơn */
+        .son-chip.el-moc  { background: #bbf7d0; color: #14532d; }
+        .son-chip.el-hoa  { background: #fecaca; color: #991b1b; }
+        .son-chip.el-tho  { background: #fde68a; color: #78350f; }
+        .son-chip.el-kim  { background: #e2e8f0; color: #1e293b; }
+        .son-chip.el-thuy { background: #bae6fd; color: #0c4a6e; }
+
+        /* Sơn chính hướng (Hướng nhà) bôi đậm hẳn */
+        .son-chip.el-moc.is-facing  { background: #15803d; color: #ffffff; }
+        .son-chip.el-hoa.is-facing  { background: #dc2626; color: #ffffff; }
         .son-chip.el-tho.is-facing  { background: #b45309; color: #ffffff; }
-        .son-chip.el-kim.is-facing  { background: #475569; color: #ffffff; }
+        .son-chip.el-kim.is-facing  { background: #334155; color: #ffffff; }
         .son-chip.el-thuy.is-facing { background: #0369a1; color: #ffffff; }
 
         /* 4 ô góc: Ghép liền khối chữ L, cột dọc vẫn mảnh 42px */
-        .cell.is-corner-cell .son-strip {
-            padding: 0;
-            gap: 0;
-            background: #ffffff;
-        }
-        .cell.is-corner-cell .son-chip {
-            border-radius: 0;
-        }
-
         .son-chip.corner-main {
             flex: none;
             width: 90px;
             font-weight: 700;
-            color: var(--primary);
         }
         .son-chip.corner-stub {
             flex: none;
             height: 32px;
         }
-        .son-chip.corner-main.is-facing,
-        .son-chip.corner-stub.is-facing {
-            background: var(--primary);
-            color: #ffffff;
-        }
 
-        .b-right { border-right: 1px solid #d5e0d7; }
-        .b-left  { border-left: 1px solid #d5e0d7; }
-        .b-top   { border-top: 1px solid #d5e0d7; }
-        .b-bot   { border-bottom: 1px solid #d5e0d7; }
+        .b-right { border-right: 1px solid #94a3b8; }
+        .b-left  { border-left: 1px solid #94a3b8; }
+        .b-top   { border-top: 1px solid #94a3b8; }
+        .b-bot   { border-bottom: 1px solid #94a3b8; }
+
+        .cell.corner-tl .son-strip.top,
+        .cell.corner-tr .son-strip.top { border-bottom: none; }
+        .cell.corner-tl .son-edge-rest,
+        .cell.corner-tr .son-edge-rest { border-bottom: 1px solid #94a3b8; }
+
+        .cell.corner-br .son-strip.bottom,
+        .cell.corner-bl .son-strip.bottom { border-top: none; }
+        .cell.corner-br .son-edge-rest,
+        .cell.corner-bl .son-edge-rest { border-top: 1px solid #94a3b8; }
 
         .cell.corner-tl .son-strip.top,
         .cell.corner-tr .son-strip.top { border-bottom: none; }
