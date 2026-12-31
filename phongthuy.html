@@ -355,7 +355,7 @@
             box-shadow: 0 2px 6px rgba(30, 77, 43, 0.25);
         }
 
-        /* --- KHUNG MẶT BẰNG NHÀ TỰ CO GIÃN + LỚP 24 SƠN --- */
+        /* --- KHUNG VUÔNG LỚN + VIỀN 24 SƠN ÔM XUNG QUANH --- */
         .floorplan-stage {
             display: flex;
             flex-direction: column;
@@ -407,19 +407,32 @@
         }
         .side-axis-lbl.left { transform: rotate(180deg); }
 
-        .floor-canvas {
+        .compass-frame {
             position: relative;
-            background: #ffffff;
-            border: 3px solid var(--primary);
-            border-radius: 6px;
+            width: 700px;
+            height: 700px;
+            max-width: calc(100vw - 84px);
+            aspect-ratio: 1 / 1;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            overflow: hidden;
             box-shadow: 0 8px 24px rgba(30, 77, 43, 0.1);
+            background: #ffffff;
+        }
+
+        .floor-canvas {
+            position: absolute;
+            inset: 52px;
+            background: #ffffff;
+            border: 2.5px solid var(--primary);
+            border-radius: 4px;
             cursor: crosshair;
             overflow: hidden;
-            transition: width 0.2s, height 0.2s, background 0.15s;
+            z-index: 5;
         }
         .floor-canvas.drag-over {
+            background: #eef6f0;
             border-style: dashed;
-            box-shadow: 0 0 0 4px rgba(30, 77, 43, 0.18);
         }
 
         /* Lớp 24 Sơn từ Backend */
@@ -438,7 +451,7 @@
         .son-lbl-tag {
             position: absolute;
             transform: translate(-50%, -50%);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             line-height: 1;
             user-select: none;
@@ -446,7 +459,7 @@
         }
         .son-lbl-tag.is-facing {
             color: #ffffff;
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
         }
 
@@ -459,7 +472,7 @@
         .guide-v1, .guide-v2 {
             position: absolute;
             top: 0; bottom: 0;
-            border-left: 1px dashed rgba(30, 77, 43, 0.28);
+            border-left: 1px dashed rgba(30, 77, 43, 0.25);
         }
         .guide-v1 { left: 33.333%; }
         .guide-v2 { left: 66.666%; }
@@ -467,7 +480,7 @@
         .guide-h1, .guide-h2 {
             position: absolute;
             left: 0; right: 0;
-            border-top: 1px dashed rgba(30, 77, 43, 0.28);
+            border-top: 1px dashed rgba(30, 77, 43, 0.25);
         }
         .guide-h1 { top: 33.333%; }
         .guide-h2 { top: 66.666%; }
@@ -528,15 +541,14 @@
             position: absolute;
             left: 50%; top: 50%;
             transform: translate(-50%, -50%);
-            font-size: 0.86rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            color: #334155;
-            background: rgba(255, 255, 255, 0.88);
-            padding: 6px 12px;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 8px 14px;
             border-radius: 8px;
             text-align: center;
             pointer-events: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
         /* --- KẾT QUẢ PHÂN TÍCH --- */
@@ -588,6 +600,8 @@
             .form-grid { grid-template-columns: 1fr; }
             .palette-chip { font-size: 0.78rem; padding: 5px 9px; }
             .placed-pin { font-size: 0.74rem; padding: 3px 6px; }
+            .compass-frame { width: 100%; height: auto; }
+            .floor-canvas { inset: 36px; }
             .son-lbl-tag { font-size: 0.68rem; }
         }
     </style>
@@ -679,7 +693,7 @@
         <div id="msgHouse" class="msg-box"></div>
     </section>
 
-    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ TỰ DO + 24 SƠN TỪ BACKEND -->
+    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + VIỀN 24 SƠN -->
     <section id="stepGrid" class="page-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -692,7 +706,7 @@
         <div id="floorTabs" class="floor-tabs"></div>
 
         <div class="grid-hint">
-            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Nhập đúng kích thước nhà để 24 Sơn tự co giãn chuẩn theo tỷ lệ thực tế.
+            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Nhập đúng kích thước nhà để hệ thống tự tính chuẩn vị trí 24 Sơn theo tỷ lệ thực tế.
         </div>
 
         <div class="frontage-bar">
@@ -715,21 +729,23 @@
             <div id="axisFront" class="axis-label axis-front-lbl">🚪 MẶT TIỀN</div>
             <div class="canvas-row">
                 <div class="side-axis-lbl left">Trái (Thanh Long)</div>
-                <div id="floorCanvas" class="floor-canvas"
-                     onclick="onCanvasClick(event)"
-                     ondragover="onCanvasDragOver(event)"
-                     ondragleave="onCanvasDragLeave(event)"
-                     ondrop="onCanvasDrop(event)">
+                <div id="compassFrame" class="compass-frame">
                     <svg id="svg24SonLayer" class="svg-24son-layer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
                     <div id="sonLabelsLayer" class="son-labels-layer"></div>
-                    <div class="canvas-guides">
-                        <div class="guide-v1"></div>
-                        <div class="guide-v2"></div>
-                        <div class="guide-h1"></div>
-                        <div class="guide-h2"></div>
-                        <div class="guide-center"></div>
+                    <div id="floorCanvas" class="floor-canvas"
+                         onclick="onCanvasClick(event)"
+                         ondragover="onCanvasDragOver(event)"
+                         ondragleave="onCanvasDragLeave(event)"
+                         ondrop="onCanvasDrop(event)">
+                        <div class="canvas-guides">
+                            <div class="guide-v1"></div>
+                            <div class="guide-v2"></div>
+                            <div class="guide-h1"></div>
+                            <div class="guide-h2"></div>
+                            <div class="guide-center"></div>
+                        </div>
+                        <div id="canvasPins"></div>
                     </div>
-                    <div id="canvasPins"></div>
                 </div>
                 <div class="side-axis-lbl right">Phải (Bạch Hổ)</div>
             </div>
@@ -1028,7 +1044,7 @@ function backToHouseStep() {
     renderExistingHouses();
 }
 
-// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + 24 SƠN TỪ BACKEND ---
+// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + VIỀN 24 SƠN ---
 function openGridStep() {
     document.getElementById("stepHouse").classList.add("hidden");
     document.getElementById("stepResult").classList.add("hidden");
@@ -1173,26 +1189,28 @@ function removePin(event, globalIdx) {
     renderFloorPlan();
 }
 
-async function fetchAndDraw24Son(w, d, facingDeg) {
+async function fetchAndDraw24Son(facingDeg) {
     const svg = document.getElementById("svg24SonLayer");
     const lblWrap = document.getElementById("sonLabelsLayer");
     if (!svg || !lblWrap) return;
 
     try {
-        const res = await fetch(`${API_BASE}/layout-24son?width_m=${w}&depth_m=${d}&facing_degree=${facingDeg}`);
+        const res = await fetch(`${API_BASE}/layout-24son?width_m=1&depth_m=1&facing_degree=${facingDeg}`);
         if (!res.ok) return;
         const data = await res.json();
 
         svg.innerHTML = data.sectors.map(s => {
             const c = EL_COLORS[s.el] || EL_COLORS["el-kim"];
             const fill = s.is_facing ? c.active : c.fill;
-            return `<polygon points="${s.points}" fill="${fill}" fill-opacity="${s.is_facing ? 0.85 : 0.65}" stroke="#64748b" stroke-width="0.4" vector-effect="non-scaling-stroke" />`;
+            return `<polygon points="${s.points}" fill="${fill}" fill-opacity="${s.is_facing ? 0.92 : 0.8}" stroke="#64748b" stroke-width="0.35" vector-effect="non-scaling-stroke" />`;
         }).join("");
 
         lblWrap.innerHTML = data.sectors.map(s => {
             const c = EL_COLORS[s.el] || EL_COLORS["el-kim"];
             const colorStyle = s.is_facing ? "" : `color:${c.text};`;
-            return `<span class="son-lbl-tag ${s.is_facing ? 'is-facing' : ''}" style="left:${s.lx}%; top:${s.ly}%; ${colorStyle}">${s.son}</span>`;
+            const lx = (50 + (s.lx - 50) * 1.08).toFixed(2);
+            const ly = (50 + (s.ly - 50) * 1.08).toFixed(2);
+            return `<span class="son-lbl-tag ${s.is_facing ? 'is-facing' : ''}" style="left:${lx}%; top:${ly}%; ${colorStyle}">${s.son}</span>`;
         }).join("");
     } catch (e) {
         console.error("Không tải được layout 24 Sơn:", e);
@@ -1208,7 +1226,7 @@ function renderFloorPlan() {
     const backDir = getDirectionName((h.facing_degree + 180) % 360);
 
     document.getElementById("axisFront").textContent =
-        `🚪 MẶT TIỀN (${w}m) — HƯỚNG ${frontDir.toUpperCase()} (${h.facing_degree}°)`;
+        `🚪 MẶT TIỀN (${w}m × ${d}m) — HƯỚNG ${frontDir.toUpperCase()} (${h.facing_degree}°)`;
     document.getElementById("axisBack").textContent =
         `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backDir.toUpperCase()}`;
 
@@ -1216,16 +1234,6 @@ function renderFloorPlan() {
     if (scaleEl) {
         scaleEl.textContent = `(Diện tích sàn ≈ ${(w * d).toFixed(1)} m²)`;
     }
-
-    // Giữ đúng tỷ lệ thực w : d và phóng to hết cỡ trong khung cho phép
-    const isMobile = window.innerWidth <= 640;
-    const maxW = isMobile ? Math.max(260, window.innerWidth - 84) : 700;
-    const maxH = isMobile ? 560 : 750;
-    const scale = Math.min(maxW / w, maxH / d);
-
-    const canvas = document.getElementById("floorCanvas");
-    canvas.style.width = `${Math.round(w * scale)}px`;
-    canvas.style.height = `${Math.round(d * scale)}px`;
 
     const pinsWrap = document.getElementById("canvasPins");
     const floorItems = state.placements
@@ -1254,7 +1262,7 @@ function renderFloorPlan() {
         }).join("");
     }
 
-    fetchAndDraw24Son(w, d, h.facing_degree);
+    fetchAndDraw24Son(h.facing_degree);
 }
 
 // --- BƯỚC 4: LƯU & PHÂN TÍCH ---
