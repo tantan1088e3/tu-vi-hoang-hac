@@ -7,7 +7,7 @@
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-4381901857564159">
     <title>Phong Thủy Huyền Không Phi Tinh - Hoàng Hạc Các</title>
-    <meta name="description" content="Công cụ lập tinh bàn Huyền Không Phi Tinh đa tầng, chia 24 Sơn hướng, kiểm tra lỗi Nội - Ngoại Loan Đầu, đè tầng và hóa giải thực tế tại Hoàng Hạc Các.">
+    <meta name="description" content="Công cụ lập tinh bàn Huyền Không Phi Tinh đa tầng, chia 24 Sơn hướng, bố trí sơ đồ nhà trực quan và gợi ý hóa giải thực tế tại Hoàng Hạc Các.">
     <link rel="canonical" href="https://tuvihoanghac.id.vn/phongthuy.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,7 +263,7 @@
         .house-item strong { color: var(--primary); font-size: 1rem; }
         .house-meta { font-size: 0.85rem; color: var(--text-muted); }
 
-        /* --- TẦNG & LƯỚI 3x3 XOAY THEO HƯỚNG NHÀ --- */
+        /* --- TẦNG & THANH ICON KÉO THẢ --- */
         .floor-tabs {
             display: flex;
             gap: 8px;
@@ -296,6 +296,54 @@
             border-radius: 0 6px 6px 0;
         }
 
+        .palette-wrap {
+            background: #f8faf8;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .palette-title {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .zone-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .palette-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 20px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: grab;
+            user-select: none;
+            transition: 0.15s;
+        }
+        .palette-chip:hover {
+            border-color: var(--primary);
+            background: #eef6f0;
+        }
+        .palette-chip:active {
+            cursor: grabbing;
+        }
+        .palette-chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(30, 77, 43, 0.25);
+        }
+
+        /* --- LƯỚI 3x3 XOAY THEO HƯỚNG NHÀ --- */
         .house-axis-bar {
             text-align: center;
             font-size: 0.84rem;
@@ -328,7 +376,7 @@
             background: #fbfdfb;
             border: 1px solid #b8c9bc;
             border-radius: 8px;
-            min-height: 148px;
+            min-height: 152px;
             padding: 0;
             cursor: pointer;
             display: flex;
@@ -339,7 +387,10 @@
         .cell:hover {
             border-color: var(--primary);
             box-shadow: 0 4px 12px rgba(30, 77, 43, 0.12);
-            transform: translateY(-1px);
+        }
+        .cell.drag-over {
+            border: 2px dashed var(--primary) !important;
+            background: #eef6f0 !important;
         }
         .cell.center-cell {
             background: #fdfaf3;
@@ -476,16 +527,7 @@
         .cell.corner-br .son-edge-rest,
         .cell.corner-bl .son-edge-rest { border-top: 1px solid #94a3b8; }
 
-        .cell.corner-tl .son-strip.top,
-        .cell.corner-tr .son-strip.top { border-bottom: none; }
-        .cell.corner-tl .son-edge-rest,
-        .cell.corner-tr .son-edge-rest { border-bottom: 1px solid #d5e0d7; }
-
-        .cell.corner-br .son-strip.bottom,
-        .cell.corner-bl .son-strip.bottom { border-top: none; }
-        .cell.corner-br .son-edge-rest,
-        .cell.corner-bl .son-edge-rest { border-top: 1px solid #d5e0d7; }
-
+        /* Đồ vật đã đặt trong ô */
         .cell-zones {
             display: flex;
             flex-wrap: wrap;
@@ -493,91 +535,42 @@
             margin-top: 8px;
         }
         .zone-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             font-size: 0.76rem;
             font-weight: 600;
             background: #e6f2ea;
             color: var(--primary);
             border: 1px solid #b6d6c0;
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 4px;
         }
-        .zone-pill.has-tag {
-            background: var(--warn-bg);
-            color: var(--warn);
-            border-color: #fcd34d;
+        .pill-del {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(185, 28, 28, 0.12);
+            color: var(--danger);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .pill-del:hover {
+            background: var(--danger);
+            color: #ffffff;
         }
         .cell-add-hint {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #94a3b8;
             text-align: center;
             margin-top: auto;
             padding-top: 6px;
         }
-
-        /* --- MODAL CHỌN ĐỒ VẬT, 24 SƠN & LOAN ĐẦU --- */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 18, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 999;
-        }
-        .modal {
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            max-width: 540px;
-            width: 100%;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 24px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 14px;
-        }
-        .modal-header h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary);
-            font-size: 1.2rem;
-        }
-        .placed-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 10px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            font-size: 0.88rem;
-        }
-        .tag-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .tag-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
-            padding: 8px 10px;
-            background: #fdfaf3;
-            border: 1px solid #e5d8b8;
-            border-radius: 6px;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-        .tag-item input { margin-top: 4px; cursor: pointer; }
 
         /* --- KẾT QUẢ PHÂN TÍCH --- */
         .summary-banner {
@@ -627,15 +620,16 @@
             .page-card { padding: 20px 14px; }
             .form-grid { grid-template-columns: 1fr; }
             .grid-3x3 { gap: 6px; }
-            .cell { min-height: 122px; padding: 0; }
+            .cell { min-height: 126px; padding: 0; }
             .cell-body { padding: 6px; }
             .son-strip.top, .son-strip.bottom { height: 26px; }
             .son-strip.vertical { width: 32px; }
             .son-chip { font-size: 0.66rem; }
             .son-chip.corner-main { width: 58px; }
             .son-chip.corner-stub { height: 26px; }
+            .palette-chip { font-size: 0.78rem; padding: 5px 9px; }
         }
-</style>
+    </style>
 </head>
 <body>
 
@@ -685,7 +679,6 @@
     </section>
 
     <!-- BƯỚC 2: CHỌN NHÀ HOẶC TẠO KHUNG NHÀ MỚI -->
-    <!-- BƯỚC 2: CHỌN NHÀ HOẶC TẠO KHUNG NHÀ MỚI -->
     <section id="stepHouse" class="page-card hidden">
         <h2 class="section-title">2. Thông Tin Khung Nhà &amp; Lập Tinh Bàn</h2>
         <p class="section-sub" id="lblHouseStepSub">Chọn căn nhà đã lưu bên dưới để xem lại sơ đồ.</p>
@@ -725,7 +718,7 @@
         <div id="msgHouse" class="msg-box"></div>
     </section>
 
-    <!-- BƯỚC 3: SƠ ĐỒ 9 CUNG ĐA TẦNG (XOAY THEO HƯỚNG NHÀ + 24 SƠN) -->
+    <!-- BƯỚC 3: SƠ ĐỒ 9 CUNG ĐA TẦNG (KÉO THẢ ICON + 24 SƠN NGŨ HÀNH) -->
     <section id="stepGrid" class="page-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -738,8 +731,13 @@
         <div id="floorTabs" class="floor-tabs"></div>
 
         <div class="grid-hint">
-            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Chạm vào từng ô để đặt đồ vật và chọn Sơn cụ thể.
+            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ).
             <br><small>Chú thích số sao trong ô: <strong class="st-m">Sơn tinh (trái)</strong> • <strong class="st-p">Vận tinh (giữa)</strong> • <strong class="st-f">Hướng tinh (phải)</strong>.</small>
+        </div>
+
+        <div class="palette-wrap">
+            <div class="palette-title">Kéo thả (hoặc chạm chọn) khu vực bên dưới rồi đặt vào ô tương ứng trên sơ đồ:</div>
+            <div id="zonePalette" class="zone-palette"></div>
         </div>
 
         <div id="axisFront" class="house-axis-bar axis-front">🚪 MẶT TIỀN (HƯỚNG NHÀ)</div>
@@ -767,40 +765,6 @@
     </section>
 
 </main>
-
-<!-- MODAL THÊM ĐỒ VẬT, CHỌN 24 SƠN & TICK LỖI LOAN ĐẦU -->
-<div id="cellModal" class="modal-backdrop hidden">
-    <div class="modal">
-        <div class="modal-header">
-            <h3 id="modalTitle">Cung vị</h3>
-            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.82rem;" onclick="closeModal()">Đóng</button>
-        </div>
-
-        <div id="modalPlacedWrap" style="margin-bottom:16px;">
-            <div style="font-weight:600; font-size:0.88rem; margin-bottom:6px; color:var(--primary);">Đồ vật đang đặt tại ô này:</div>
-            <div id="modalPlacedList"></div>
-        </div>
-
-        <div style="border-top:1px dashed var(--border-color); padding-top:14px;">
-            <div class="form-group">
-                <label for="selZone">Thêm khu vực / đồ vật mới</label>
-                <select id="selZone" onchange="renderZoneTags()"></select>
-            </div>
-            <div class="form-group" id="sonSelectGroup" style="margin-top: 10px;">
-                <label for="selSon">Vị trí Sơn cụ thể (24 Sơn — tùy chọn)</label>
-                <select id="selSon"></select>
-            </div>
-            <div id="modalTagsWrap" class="hidden" style="margin-top:12px;">
-                <label style="font-weight:600; font-size:0.86rem; color:var(--warn);">Đánh dấu tình trạng thực tế (Loan Đầu) nếu có:</label>
-                <div id="modalTagList" class="tag-list"></div>
-            </div>
-            <div class="btn-row">
-                <button class="btn btn-primary" onclick="addZoneToCell()">+ Thêm vào ô này</button>
-                <button class="btn btn-outline" onclick="closeModal()">Xong</button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <footer class="site-footer" style="text-align: center; padding: 3rem 1.5rem; background: #1a1a1a; color: #888; border-top: 4px solid var(--accent); margin-top: 40px; font-size: 0.9rem; line-height: 1.6;">
     <p style="font-size: 1.05rem; font-weight: bold; color: #aaa; margin-bottom: 15px;">
@@ -833,6 +797,14 @@ const PALACE_RING = [
 ];
 const CENTER_PALACE = { id: 5, name: "Trung Cung", dir: "Trung Tâm", sons: [] };
 
+const SON_ELEMENT = {
+    "Giáp": "el-moc",  "Mão": "el-moc",  "Ất": "el-moc",   "Dần": "el-moc",  "Tốn": "el-moc",
+    "Bính": "el-hoa",  "Ngọ": "el-hoa",  "Đinh": "el-hoa", "Tỵ": "el-hoa",
+    "Sửu": "el-tho",   "Cấn": "el-tho",  "Thìn": "el-tho", "Mùi": "el-tho",  "Khôn": "el-tho", "Tuất": "el-tho",
+    "Canh": "el-kim",  "Dậu": "el-kim",  "Tân": "el-kim",  "Thân": "el-kim", "Càn": "el-kim",
+    "Nhâm": "el-thuy", "Tý": "el-thuy",  "Quý": "el-thuy", "Hợi": "el-thuy"
+};
+
 let state = {
     profileKey: null,
     houses: [],
@@ -840,7 +812,7 @@ let state = {
     activeHouse: null,
     currentFloor: 1,
     placements: [],
-    editingCellIndex: null
+    selectedZoneId: null
 };
 
 // --- TIỆN ÍCH ---
@@ -857,9 +829,18 @@ function clearMsg(elId) {
 function getZoneById(id) {
     return state.configZones.find(z => z.id === Number(id));
 }
-function getPalaceMeta(id) {
-    if (id === 5) return CENTER_PALACE;
-    return PALACE_RING.find(p => p.id === id);
+function getZoneIcon(name) {
+    const n = (name || "").toLowerCase();
+    if (n.includes("cửa")) return "🚪";
+    if (n.includes("bếp")) return "🔥";
+    if (n.includes("ngủ") || n.includes("giường")) return "🛏️";
+    if (n.includes("thờ")) return "🙏";
+    if (n.includes("vệ sinh") || n.includes("wc") || n.includes("toilet")) return "🚽";
+    if (n.includes("cầu thang")) return "🪜";
+    if (n.includes("làm việc") || n.includes("bàn học")) return "💼";
+    if (n.includes("nước") || n.includes("hồ") || n.includes("bể")) return "💧";
+    if (n.includes("khách") || n.includes("sofa")) return "🛋️";
+    return "📍";
 }
 
 // Xoay lưới 3x3 đưa Mặt tiền (Hướng nhà) lên cạnh trên cùng
@@ -881,24 +862,10 @@ async function loadConfig() {
         const res = await fetch(`${API_BASE}/config`);
         const data = await res.json();
         state.configZones = data.zones || [];
-        populateZoneSelect();
+        renderZonePalette();
     } catch (e) {
         console.error("Không tải được config:", e);
     }
-}
-
-function populateZoneSelect() {
-    const sel = document.getElementById("selZone");
-    const core = state.configZones.filter(z => z.zone_group === "core");
-    const ext = state.configZones.filter(z => z.zone_group !== "core");
-    sel.innerHTML = `
-        <optgroup label="Khu vực cốt lõi">
-            ${core.map(z => `<option value="${z.id}">${z.name}</option>`).join("")}
-        </optgroup>
-        <optgroup label="Khu vực mở rộng">
-            ${ext.map(z => `<option value="${z.id}">${z.name}</option>`).join("")}
-        </optgroup>
-    `;
 }
 
 // --- BƯỚC 1: ĐỊNH DANH ---
@@ -942,6 +909,7 @@ function logoutProfile() {
     state.profileKey = null;
     state.activeHouse = null;
     state.placements = [];
+    state.selectedZoneId = null;
     document.getElementById("profileStatusBar").classList.add("hidden");
     document.getElementById("stepHouse").classList.add("hidden");
     document.getElementById("stepGrid").classList.add("hidden");
@@ -963,7 +931,6 @@ function renderExistingHouses() {
     const sub = document.getElementById("lblHouseStepSub");
 
     if (!state.houses.length) {
-        // Hồ sơ chưa có nhà nào -> hiện form lập tinh bàn
         wrap.classList.add("hidden");
         formWrap.classList.remove("hidden");
         document.getElementById("btnCancelCreateHouse").classList.add("hidden");
@@ -971,7 +938,6 @@ function renderExistingHouses() {
         return;
     }
 
-    // Hồ sơ đã có nhà -> chỉ hiện danh sách nhà, ẩn form lập tinh bàn
     wrap.classList.remove("hidden");
     formWrap.classList.add("hidden");
     btnShow.classList.remove("hidden");
@@ -1054,7 +1020,7 @@ async function createHouse() {
             return;
         }
 
-        state.activeHouse = {
+        const newHouse = {
             id: data.house_id,
             name: data.name,
             build_year: payload.build_year,
@@ -1064,6 +1030,8 @@ async function createHouse() {
             mountain_24: data.base_chart.facing_mountain,
             base_chart: data.base_chart
         };
+        state.houses.unshift(newHouse);
+        state.activeHouse = newHouse;
         state.placements = [];
         state.currentFloor = 1;
         openGridStep();
@@ -1076,9 +1044,10 @@ function backToHouseStep() {
     document.getElementById("stepGrid").classList.add("hidden");
     document.getElementById("stepResult").classList.add("hidden");
     document.getElementById("stepHouse").classList.remove("hidden");
+    renderExistingHouses();
 }
 
-// --- BƯỚC 3: LƯỚI 3x3 ĐA TẦNG ---
+// --- BƯỚC 3: KÉO THẢ ICON & LƯỚI 3x3 ĐA TẦNG ---
 function openGridStep() {
     document.getElementById("stepHouse").classList.add("hidden");
     document.getElementById("stepResult").classList.add("hidden");
@@ -1090,6 +1059,7 @@ function openGridStep() {
         `Năm xây: ${h.build_year} (Vận ${h.period}) • Hướng ${h.facing_degree}° (Sơn ${h.mountain_24}) • ${h.total_floors} tầng`;
 
     renderFloorTabs();
+    renderZonePalette();
     renderGrid();
 }
 
@@ -1108,6 +1078,88 @@ function switchFloor(f) {
     renderGrid();
 }
 
+function renderZonePalette() {
+    const wrap = document.getElementById("zonePalette");
+    if (!wrap) return;
+    // Ưu tiên đưa các khu vực cốt lõi (Cửa chính, Bếp, Giường, Bàn thờ, WC...) lên trước
+    const sortedZones = [...state.configZones].sort((a, b) => {
+        const ga = a.zone_group === "core" ? 0 : 1;
+        const gb = b.zone_group === "core" ? 0 : 1;
+        return ga - gb;
+    });
+
+    wrap.innerHTML = sortedZones.map(z => `
+        <div class="palette-chip ${state.selectedZoneId === z.id ? 'active' : ''}"
+             draggable="true"
+             ondragstart="onDragZoneStart(event, ${z.id})"
+             onclick="toggleSelectZone(${z.id})">
+            <span>${getZoneIcon(z.name)}</span>
+            <span>${z.name}</span>
+        </div>
+    `).join("");
+}
+
+function toggleSelectZone(zoneId) {
+    state.selectedZoneId = (state.selectedZoneId === zoneId) ? null : zoneId;
+    renderZonePalette();
+}
+
+function onDragZoneStart(event, zoneId) {
+    event.dataTransfer.setData("text/plain", String(zoneId));
+    state.selectedZoneId = zoneId;
+}
+
+function onCellDragOver(event) {
+    event.preventDefault();
+    event.currentTarget.classList.add("drag-over");
+}
+
+function onCellDragLeave(event) {
+    event.currentTarget.classList.remove("drag-over");
+}
+
+function onCellDrop(event, cellId) {
+    event.preventDefault();
+    event.currentTarget.classList.remove("drag-over");
+    const zoneId = Number(event.dataTransfer.getData("text/plain")) || state.selectedZoneId;
+    if (zoneId) placeZoneInCell(cellId, zoneId);
+}
+
+function onCellClickPlace(cellId) {
+    if (!state.selectedZoneId) return;
+    placeZoneInCell(cellId, state.selectedZoneId);
+}
+
+function placeZoneInCell(cellId, zoneId) {
+    const exists = state.placements.some(
+        x => x.floor === state.currentFloor && x.cell_index === cellId && x.zone_id === zoneId
+    );
+    if (!exists) {
+        state.placements.push({
+            floor: state.currentFloor,
+            cell_index: cellId,
+            zone_id: zoneId,
+            selected_tag_ids: [],
+            note: null
+        });
+        renderGrid();
+    }
+}
+
+function removePlacedItem(event, cellId, zoneId, note) {
+    event.stopPropagation();
+    const idx = state.placements.findIndex(
+        x => x.floor === state.currentFloor &&
+             x.cell_index === cellId &&
+             x.zone_id === zoneId &&
+             (x.note || "") === (note || "")
+    );
+    if (idx !== -1) {
+        state.placements.splice(idx, 1);
+        renderGrid();
+    }
+}
+
 function renderGrid() {
     const grid = document.getElementById("grid3x3");
     const h = state.activeHouse;
@@ -1120,14 +1172,6 @@ function renderGrid() {
         `🚪 MẶT TIỀN — HƯỚNG ${frontPalace.dir.toUpperCase()} (${h.facing_degree}° • Sơn ${h.mountain_24 || ''})`;
     document.getElementById("axisBack").textContent =
         `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
-
-    const SON_ELEMENT = {
-        "Giáp": "el-moc",  "Mão": "el-moc",  "Ất": "el-moc",   "Dần": "el-moc",  "Tốn": "el-moc",
-        "Bính": "el-hoa",  "Ngọ": "el-hoa",  "Đinh": "el-hoa", "Tỵ": "el-hoa",
-        "Sửu": "el-tho",   "Cấn": "el-tho",  "Thìn": "el-tho", "Mùi": "el-tho",  "Khôn": "el-tho", "Tuất": "el-tho",
-        "Canh": "el-kim",  "Dậu": "el-kim",  "Tân": "el-kim",  "Thân": "el-kim", "Càn": "el-kim",
-        "Nhâm": "el-thuy", "Tý": "el-thuy",  "Quý": "el-thuy", "Hợi": "el-thuy"
-    };
 
     const elCls = (s) => SON_ELEMENT[s] || "";
     const sonChip = (s) =>
@@ -1156,9 +1200,13 @@ function renderGrid() {
 
         const pillsHtml = items.map(it => {
             const z = getZoneById(it.zone_id);
-            const hasTag = it.selected_tag_ids && it.selected_tag_ids.length > 0;
+            const zName = z ? z.name : 'Khu vực';
             const sonLabel = it.note ? ` (${it.note})` : "";
-            return `<span class="zone-pill ${hasTag ? 'has-tag' : ''}">${z ? z.name : 'Khu vực'}${sonLabel}${hasTag ? ' ⚠' : ''}</span>`;
+            const safeNote = (it.note || "").replace(/'/g, "\\'");
+            return `<span class="zone-pill">
+                ${getZoneIcon(zName)} ${zName}${sonLabel}
+                <span class="pill-del" title="Xóa" onclick="removePlacedItem(event, ${p.id}, ${it.zone_id}, '${safeNote}')">×</span>
+            </span>`;
         }).join("");
 
         const bodyHtml = `
@@ -1168,12 +1216,14 @@ function renderGrid() {
                     ${starHtml}
                 </div>
                 <div class="cell-zones">${pillsHtml}</div>
-                <div class="cell-add-hint">${items.length ? '+ Sửa / Thêm' : '+ Chạm để đặt đồ'}</div>
+                <div class="cell-add-hint">${items.length ? '' : 'Kéo đồ vào đây'}</div>
             </div>
         `;
 
+        const cellEvents = `onclick="onCellClickPlace(${p.id})" ondragover="onCellDragOver(event)" ondragleave="onCellDragLeave(event)" ondrop="onCellDrop(event, ${p.id})"`;
+
         if (idx === 0) {
-            return `<div class="cell is-corner-cell corner-tl" onclick="openCellModal(${p.id})">
+            return `<div class="cell is-corner-cell corner-tl" ${cellEvents}>
                 <div class="son-strip top">${cornerMain(p.sons[1], 'b-right')}${edgeRest(p.sons[2])}</div>
                 <div class="cell-mid-row">
                     <div class="son-strip vertical left">${cornerStub(p.sons[1], 'b-bot')}${sonChip(p.sons[0])}</div>
@@ -1182,7 +1232,7 @@ function renderGrid() {
             </div>`;
         }
         if (idx === 2) {
-            return `<div class="cell is-corner-cell corner-tr" onclick="openCellModal(${p.id})">
+            return `<div class="cell is-corner-cell corner-tr" ${cellEvents}>
                 <div class="son-strip top">${edgeRest(p.sons[0])}${cornerMain(p.sons[1], 'b-left')}</div>
                 <div class="cell-mid-row">
                     ${bodyHtml}
@@ -1191,7 +1241,7 @@ function renderGrid() {
             </div>`;
         }
         if (idx === 8) {
-            return `<div class="cell is-corner-cell corner-br" onclick="openCellModal(${p.id})">
+            return `<div class="cell is-corner-cell corner-br" ${cellEvents}>
                 <div class="cell-mid-row">
                     ${bodyHtml}
                     <div class="son-strip vertical right">${sonChip(p.sons[0])}${cornerStub(p.sons[1], 'b-top')}</div>
@@ -1200,7 +1250,7 @@ function renderGrid() {
             </div>`;
         }
         if (idx === 6) {
-            return `<div class="cell is-corner-cell corner-bl" onclick="openCellModal(${p.id})">
+            return `<div class="cell is-corner-cell corner-bl" ${cellEvents}>
                 <div class="cell-mid-row">
                     <div class="son-strip vertical left">${sonChip(p.sons[2])}${cornerStub(p.sons[1], 'b-top')}</div>
                     ${bodyHtml}
@@ -1210,139 +1260,39 @@ function renderGrid() {
         }
 
         if (idx === 1) {
-            return `<div class="cell pos-top" onclick="openCellModal(${p.id})">
+            return `<div class="cell pos-top" ${cellEvents}>
                 <div class="son-strip top">${p.sons.map(sonChip).join("")}</div>
                 ${bodyHtml}
             </div>`;
         }
         if (idx === 5) {
-            return `<div class="cell pos-right" onclick="openCellModal(${p.id})">
+            return `<div class="cell pos-right" ${cellEvents}>
                 ${bodyHtml}
                 <div class="son-strip vertical right">${p.sons.map(sonChip).join("")}</div>
             </div>`;
         }
         if (idx === 7) {
-            return `<div class="cell pos-bottom" onclick="openCellModal(${p.id})">
+            return `<div class="cell pos-bottom" ${cellEvents}>
                 ${bodyHtml}
                 <div class="son-strip bottom">${[...p.sons].reverse().map(sonChip).join("")}</div>
             </div>`;
         }
         if (idx === 3) {
-            return `<div class="cell pos-left" onclick="openCellModal(${p.id})">
+            return `<div class="cell pos-left" ${cellEvents}>
                 <div class="son-strip vertical left">${[...p.sons].reverse().map(sonChip).join("")}</div>
                 ${bodyHtml}
             </div>`;
         }
 
-        return `<div class="cell center-cell" onclick="openCellModal(${p.id})">${bodyHtml}</div>`;
+        return `<div class="cell center-cell" ${cellEvents}>${bodyHtml}</div>`;
     }).join("");
-}
-
-// --- MODAL CHỌN ĐỒ, 24 SƠN & LOAN ĐẦU ---
-function openCellModal(cellIndex) {
-    state.editingCellIndex = cellIndex;
-    const p = getPalaceMeta(cellIndex);
-    document.getElementById("modalTitle").textContent = `Tầng ${state.currentFloor} — ${p.dir} (${p.name})`;
-
-    const sonGroup = document.getElementById("sonSelectGroup");
-    const selSon = document.getElementById("selSon");
-    if (p.sons && p.sons.length) {
-        sonGroup.classList.remove("hidden");
-        selSon.innerHTML = `<option value="">-- Cả cung ${p.name} --</option>` +
-            p.sons.map(s => `<option value="Sơn ${s}">Sơn ${s}</option>`).join("");
-    } else {
-        sonGroup.classList.add("hidden");
-        selSon.innerHTML = `<option value=""></option>`;
-    }
-
-    renderModalPlacedList();
-    renderZoneTags();
-    document.getElementById("cellModal").classList.remove("hidden");
-}
-
-function closeModal() {
-    document.getElementById("cellModal").classList.add("hidden");
-    state.editingCellIndex = null;
-}
-
-function renderModalPlacedList() {
-    const list = document.getElementById("modalPlacedList");
-    const items = state.placements
-        .map((it, idx) => ({ ...it, _idx: idx }))
-        .filter(x => x.floor === state.currentFloor && x.cell_index === state.editingCellIndex);
-
-    if (!items.length) {
-        list.innerHTML = `<div style="font-size:0.86rem; color:#888; font-style:italic;">Chưa đặt đồ vật nào ở ô này.</div>`;
-        return;
-    }
-
-    list.innerHTML = items.map(it => {
-        const z = getZoneById(it.zone_id);
-        const tagCount = it.selected_tag_ids.length;
-        const sonText = it.note ? ` • ${it.note}` : "";
-        return `
-            <div class="placed-row">
-                <div>
-                    <strong>${z ? z.name : 'Khu vực'}</strong><span style="color:var(--primary); font-size:0.82rem;">${sonText}</span>
-                    ${tagCount ? `<span style="color:var(--warn); font-size:0.8rem;"> (${tagCount} lỗi Loan Đầu)</span>` : ''}
-                </div>
-                <button class="btn-danger-sm" onclick="removePlacement(${it._idx})">Xóa</button>
-            </div>
-        `;
-    }).join("");
-}
-
-function renderZoneTags() {
-    const zoneId = Number(document.getElementById("selZone").value);
-    const z = getZoneById(zoneId);
-    const wrap = document.getElementById("modalTagsWrap");
-    const list = document.getElementById("modalTagList");
-
-    if (!z || !z.tags || !z.tags.length) {
-        wrap.classList.add("hidden");
-        list.innerHTML = "";
-        return;
-    }
-
-    wrap.classList.remove("hidden");
-    list.innerHTML = z.tags.map(t => `
-        <label class="tag-item">
-            <input type="checkbox" name="zoneTag" value="${t.id}">
-            <span>${t.label}</span>
-        </label>
-    `).join("");
-}
-
-function addZoneToCell() {
-    const zoneId = Number(document.getElementById("selZone").value);
-    const sonNote = document.getElementById("selSon").value || null;
-    const checkedTags = Array.from(document.querySelectorAll('input[name="zoneTag"]:checked'))
-        .map(el => Number(el.value));
-
-    state.placements.push({
-        floor: state.currentFloor,
-        cell_index: state.editingCellIndex,
-        zone_id: zoneId,
-        selected_tag_ids: checkedTags,
-        note: sonNote
-    });
-
-    document.querySelectorAll('input[name="zoneTag"]').forEach(el => el.checked = false);
-    renderModalPlacedList();
-    renderGrid();
-}
-
-function removePlacement(idx) {
-    state.placements.splice(idx, 1);
-    renderModalPlacedList();
-    renderGrid();
 }
 
 // --- BƯỚC 4: LƯU & PHÂN TÍCH ---
 async function saveAndAnalyze() {
     clearMsg("msgGrid");
     if (!state.placements.length) {
-        showMsg("msgGrid", "Bạn hãy đặt ít nhất 1 khu vực (Cửa chính, Giường, Bếp...) lên lưới trước khi phân tích.");
+        showMsg("msgGrid", "Bạn hãy kéo hoặc đặt ít nhất 1 khu vực (Cửa chính, Giường, Bếp...) lên lưới trước khi phân tích.");
         return;
     }
 
@@ -1390,7 +1340,7 @@ function renderAnalysisResult(res) {
     if (!res.findings.length) {
         wrap.innerHTML = `<div class="finding good">
             <div class="finding-title">Bố cục hiện tại khá hài hòa</div>
-            <div class="finding-detail">Chưa ghi nhận tổ hợp sao hung nặng, lỗi Loan Đầu nghiêm trọng hay lỗi đè tầng nào trong các vị trí bạn đã nhập.</div>
+            <div class="finding-detail">Chưa ghi nhận tổ hợp sao hung nặng hay lỗi đè tầng nào trong các vị trí bạn đã nhập.</div>
         </div>`;
     } else {
         wrap.innerHTML = res.findings.map(f => {
