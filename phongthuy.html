@@ -432,6 +432,20 @@
             font-weight: 700;
         }
 
+        /* Màu Ngũ Hành cho 24 Sơn */
+        .son-chip.el-moc  { background: #e8f5e9; color: #1b5e20; }
+        .son-chip.el-hoa  { background: #fdecec; color: #b91c1c; }
+        .son-chip.el-tho  { background: #fef7e0; color: #92400e; }
+        .son-chip.el-kim  { background: #f1f5f9; color: #475569; }
+        .son-chip.el-thuy { background: #e0f2fe; color: #0369a1; }
+        
+        /* Khi là Sơn chính hướng (Hướng nhà) thì bôi đậm nổi bật */
+        .son-chip.el-moc.is-facing  { background: #1e4d2b; color: #ffffff; }
+        .son-chip.el-hoa.is-facing  { background: #b91c1c; color: #ffffff; }
+        .son-chip.el-tho.is-facing  { background: #b45309; color: #ffffff; }
+        .son-chip.el-kim.is-facing  { background: #475569; color: #ffffff; }
+        .son-chip.el-thuy.is-facing { background: #0369a1; color: #ffffff; }
+
         /* 4 ô góc: Ghép liền khối chữ L, cột dọc vẫn mảnh 42px */
         .cell.is-corner-cell .son-strip {
             padding: 0;
@@ -447,12 +461,10 @@
             width: 90px;
             font-weight: 700;
             color: var(--primary);
-            background: #eef6f0;
         }
         .son-chip.corner-stub {
             flex: none;
             height: 32px;
-            background: #eef6f0;
         }
         .son-chip.corner-main.is-facing,
         .son-chip.corner-stub.is-facing {
@@ -1098,6 +1110,25 @@ function switchFloor(f) {
 }
 
 function renderGrid() {
+
+    const SON_ELEMENT = {
+        "Giáp": "el-moc",  "Mão": "el-moc",  "Ất": "el-moc",   "Dần": "el-moc",  "Tốn": "el-moc",
+        "Bính": "el-hoa",  "Ngọ": "el-hoa",  "Đinh": "el-hoa", "Tỵ": "el-hoa",
+        "Sửu": "el-tho",   "Cấn": "el-tho",  "Thìn": "el-tho", "Mùi": "el-tho",  "Khôn": "el-tho", "Tuất": "el-tho",
+        "Canh": "el-kim",  "Dậu": "el-kim",  "Tân": "el-kim",  "Thân": "el-kim", "Càn": "el-kim",
+        "Nhâm": "el-thuy", "Tý": "el-thuy",  "Quý": "el-thuy", "Hợi": "el-thuy"
+    };
+
+    const elCls = (s) => SON_ELEMENT[s] || "";
+    const sonChip = (s) =>
+        `<span class="son-chip ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+    const cornerMain = (s, borderCls) =>
+        `<span class="son-chip corner-main ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+    const cornerStub = (s, borderCls) =>
+        `<span class="son-chip corner-stub ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}"></span>`;
+    const edgeRest = (s) =>
+        `<span class="son-chip son-edge-rest ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+    
     const grid = document.getElementById("grid3x3");
     const h = state.activeHouse;
     const chartPalaces = h.base_chart ? h.base_chart.palaces : null;
