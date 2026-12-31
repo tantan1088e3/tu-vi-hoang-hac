@@ -355,7 +355,7 @@
             box-shadow: 0 2px 6px rgba(30, 77, 43, 0.25);
         }
 
-        /* --- KHUNG MẶT BẰNG NHÀ TỰ CO GIÃN --- */
+        /* --- KHUNG MẶT BẰNG NHÀ TỰ CO GIÃN + LỚP 24 SƠN --- */
         .floorplan-stage {
             display: flex;
             flex-direction: column;
@@ -363,42 +363,42 @@
             background: #f8faf8;
             border: 1px solid #d5e0d7;
             border-radius: 10px;
-            padding: 18px 12px;
+            padding: 20px 12px;
         }
 
         .axis-label {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 700;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            padding: 5px 14px;
+            padding: 6px 16px;
             border-radius: 20px;
         }
         .axis-front-lbl {
             background: #e6f2ea;
             color: var(--primary);
             border: 1px solid #b6d6c0;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         .axis-back-lbl {
             background: #f1f5f9;
             color: #475569;
             border: 1px solid #cbd5e1;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         .canvas-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
         }
 
         .side-axis-lbl {
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            color: #64748b;
+            color: #475569;
             writing-mode: vertical-rl;
             text-orientation: mixed;
             letter-spacing: 1px;
@@ -412,17 +412,45 @@
             background: #ffffff;
             border: 3px solid var(--primary);
             border-radius: 6px;
-            box-shadow: 0 6px 20px rgba(30, 77, 43, 0.08);
+            box-shadow: 0 8px 24px rgba(30, 77, 43, 0.1);
             cursor: crosshair;
             overflow: hidden;
             transition: width 0.2s, height 0.2s, background 0.15s;
         }
         .floor-canvas.drag-over {
-            background: #eef6f0;
             border-style: dashed;
+            box-shadow: 0 0 0 4px rgba(30, 77, 43, 0.18);
         }
 
-        /* Lưới căn mờ 3x3 giúp khách dễ ước lượng */
+        /* Lớp 24 Sơn từ Backend */
+        .svg-24son-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .son-labels-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .son-lbl-tag {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1;
+            user-select: none;
+            text-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+        }
+        .son-lbl-tag.is-facing {
+            color: #ffffff;
+            font-size: 0.84rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Lưới căn mờ 3x3 */
         .canvas-guides {
             position: absolute;
             inset: 0;
@@ -431,7 +459,7 @@
         .guide-v1, .guide-v2 {
             position: absolute;
             top: 0; bottom: 0;
-            border-left: 1px dashed #cbd5e1;
+            border-left: 1px dashed rgba(30, 77, 43, 0.28);
         }
         .guide-v1 { left: 33.333%; }
         .guide-v2 { left: 66.666%; }
@@ -439,7 +467,7 @@
         .guide-h1, .guide-h2 {
             position: absolute;
             left: 0; right: 0;
-            border-top: 1px dashed #cbd5e1;
+            border-top: 1px dashed rgba(30, 77, 43, 0.28);
         }
         .guide-h1 { top: 33.333%; }
         .guide-h2 { top: 66.666%; }
@@ -447,11 +475,12 @@
         .guide-center {
             position: absolute;
             left: 50%; top: 50%;
-            width: 8px; height: 8px;
-            background: var(--accent);
+            width: 9px; height: 9px;
+            background: var(--primary);
+            border: 2px solid #ffffff;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            opacity: 0.7;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
 
         /* Icon đã ghim trên mặt bằng */
@@ -461,14 +490,14 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 4px 8px;
+            padding: 5px 9px;
             background: #ffffff;
             border: 1.5px solid var(--primary);
             border-radius: 16px;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: var(--primary);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
             cursor: grab;
             user-select: none;
             white-space: nowrap;
@@ -479,12 +508,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 16px;
-            height: 16px;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
             background: rgba(185, 28, 28, 0.12);
             color: var(--danger);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             line-height: 1;
@@ -499,11 +528,15 @@
             position: absolute;
             left: 50%; top: 50%;
             transform: translate(-50%, -50%);
-            font-size: 0.84rem;
-            color: #94a3b8;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #334155;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 6px 12px;
+            border-radius: 8px;
             text-align: center;
             pointer-events: none;
-            padding: 0 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
         /* --- KẾT QUẢ PHÂN TÍCH --- */
@@ -554,7 +587,8 @@
             .page-card { padding: 20px 14px; }
             .form-grid { grid-template-columns: 1fr; }
             .palette-chip { font-size: 0.78rem; padding: 5px 9px; }
-            .placed-pin { font-size: 0.72rem; padding: 3px 6px; }
+            .placed-pin { font-size: 0.74rem; padding: 3px 6px; }
+            .son-lbl-tag { font-size: 0.68rem; }
         }
     </style>
 </head>
@@ -645,7 +679,7 @@
         <div id="msgHouse" class="msg-box"></div>
     </section>
 
-    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ TỰ DO -->
+    <!-- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ TỰ DO + 24 SƠN TỪ BACKEND -->
     <section id="stepGrid" class="page-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -658,7 +692,7 @@
         <div id="floorTabs" class="floor-tabs"></div>
 
         <div class="grid-hint">
-            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Nhập đúng kích thước nhà để hệ thống tự tính chính xác vị trí các cung.
+            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Nhập đúng kích thước nhà để 24 Sơn tự co giãn chuẩn theo tỷ lệ thực tế.
         </div>
 
         <div class="frontage-bar">
@@ -686,6 +720,8 @@
                      ondragover="onCanvasDragOver(event)"
                      ondragleave="onCanvasDragLeave(event)"
                      ondrop="onCanvasDrop(event)">
+                    <svg id="svg24SonLayer" class="svg-24son-layer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                    <div id="sonLabelsLayer" class="son-labels-layer"></div>
                     <div class="canvas-guides">
                         <div class="guide-v1"></div>
                         <div class="guide-v2"></div>
@@ -739,6 +775,14 @@
 
 <script>
 const API_BASE = "https://api.tuvihoanghac.id.vn/api/v1/fengshui";
+
+const EL_COLORS = {
+    "el-moc":  { fill: "#bbf7d0", text: "#14532d", active: "#15803d" },
+    "el-hoa":  { fill: "#fecaca", text: "#991b1b", active: "#dc2626" },
+    "el-tho":  { fill: "#fde68a", text: "#78350f", active: "#b45309" },
+    "el-kim":  { fill: "#e2e8f0", text: "#1e293b", active: "#334155" },
+    "el-thuy": { fill: "#bae6fd", text: "#0c4a6e", active: "#0369a1" }
+};
 
 let state = {
     profileKey: null,
@@ -905,7 +949,6 @@ async function selectExistingHouse(houseId) {
             mountain_24: data.mountain_24,
             base_chart: data.base_chart
         };
-        // Đảm bảo dữ liệu cũ (chưa có x_ratio, y_ratio) vẫn hiện được ở giữa nhà
         state.placements = (data.placements || []).map(p => ({
             ...p,
             x_ratio: p.x_ratio != null ? p.x_ratio : 0.5,
@@ -985,7 +1028,7 @@ function backToHouseStep() {
     renderExistingHouses();
 }
 
-// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ TỰ DO ---
+// --- BƯỚC 3: MẶT BẰNG NHÀ KÉO THẢ + 24 SƠN TỪ BACKEND ---
 function openGridStep() {
     document.getElementById("stepHouse").classList.add("hidden");
     document.getElementById("stepResult").classList.add("hidden");
@@ -1130,6 +1173,32 @@ function removePin(event, globalIdx) {
     renderFloorPlan();
 }
 
+async function fetchAndDraw24Son(w, d, facingDeg) {
+    const svg = document.getElementById("svg24SonLayer");
+    const lblWrap = document.getElementById("sonLabelsLayer");
+    if (!svg || !lblWrap) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/layout-24son?width_m=${w}&depth_m=${d}&facing_degree=${facingDeg}`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        svg.innerHTML = data.sectors.map(s => {
+            const c = EL_COLORS[s.el] || EL_COLORS["el-kim"];
+            const fill = s.is_facing ? c.active : c.fill;
+            return `<polygon points="${s.points}" fill="${fill}" fill-opacity="${s.is_facing ? 0.85 : 0.65}" stroke="#64748b" stroke-width="0.4" vector-effect="non-scaling-stroke" />`;
+        }).join("");
+
+        lblWrap.innerHTML = data.sectors.map(s => {
+            const c = EL_COLORS[s.el] || EL_COLORS["el-kim"];
+            const colorStyle = s.is_facing ? "" : `color:${c.text};`;
+            return `<span class="son-lbl-tag ${s.is_facing ? 'is-facing' : ''}" style="left:${s.lx}%; top:${s.ly}%; ${colorStyle}">${s.son}</span>`;
+        }).join("");
+    } catch (e) {
+        console.error("Không tải được layout 24 Sơn:", e);
+    }
+}
+
 function renderFloorPlan() {
     const h = state.activeHouse;
     const w = Math.max(1, parseFloat(document.getElementById("inpFrontageWidth").value) || 4);
@@ -1148,12 +1217,13 @@ function renderFloorPlan() {
         scaleEl.textContent = `(Diện tích sàn ≈ ${(w * d).toFixed(1)} m²)`;
     }
 
-    // Co giãn khung mặt bằng đúng tỷ lệ w : d (giới hạn vừa mắt trên cả PC và Mobile)
-    const maxW = Math.min(520, window.innerWidth - 110);
-    const maxH = 440;
+    // Phóng to khung mặt bằng cho dễ nhìn (kể cả nhà ống hẹp như 2m x 5m)
+    const isMobile = window.innerWidth <= 640;
+    const maxW = Math.min(isMobile ? window.innerWidth - 90 : 680, window.innerWidth - 90);
+    const maxH = isMobile ? 460 : 600;
     const scale = Math.min(maxW / w, maxH / d);
-    const pxW = Math.max(150, Math.round(w * scale));
-    const pxH = Math.max(170, Math.round(d * scale));
+    const pxW = Math.max(isMobile ? 200 : 260, Math.round(w * scale));
+    const pxH = Math.max(isMobile ? 220 : 280, Math.round(d * scale));
 
     const canvas = document.getElementById("floorCanvas");
     canvas.style.width = `${pxW}px`;
@@ -1166,26 +1236,27 @@ function renderFloorPlan() {
 
     if (!floorItems.length) {
         pinsWrap.innerHTML = `<div class="canvas-empty-hint">Kéo icon từ phía trên thả vào đúng vị trí trong nhà</div>`;
-        return;
+    } else {
+        pinsWrap.innerHTML = floorItems.map(it => {
+            const z = getZoneById(it.zone_id);
+            const zName = z ? z.name : "Khu vực";
+            const leftPct = (it.x_ratio * 100).toFixed(2);
+            const topPct = (it.y_ratio * 100).toFixed(2);
+            return `
+                <div class="placed-pin"
+                     style="left:${leftPct}%; top:${topPct}%;"
+                     draggable="true"
+                     ondragstart="onPinDragStart(event, ${it._globalIdx})"
+                     onclick="event.stopPropagation()"
+                     title="Kéo để di chuyển vị trí">
+                    <span>${getZoneIcon(zName)} ${zName}</span>
+                    <span class="pin-del" title="Xóa" onclick="removePin(event, ${it._globalIdx})">×</span>
+                </div>
+            `;
+        }).join("");
     }
 
-    pinsWrap.innerHTML = floorItems.map(it => {
-        const z = getZoneById(it.zone_id);
-        const zName = z ? z.name : "Khu vực";
-        const leftPct = (it.x_ratio * 100).toFixed(2);
-        const topPct = (it.y_ratio * 100).toFixed(2);
-        return `
-            <div class="placed-pin"
-                 style="left:${leftPct}%; top:${topPct}%;"
-                 draggable="true"
-                 ondragstart="onPinDragStart(event, ${it._globalIdx})"
-                 onclick="event.stopPropagation()"
-                 title="Kéo để di chuyển vị trí">
-                <span>${getZoneIcon(zName)} ${zName}</span>
-                <span class="pin-del" title="Xóa" onclick="removePin(event, ${it._globalIdx})">×</span>
-            </div>
-        `;
-    }).join("");
+    fetchAndDraw24Son(w, d, h.facing_degree);
 }
 
 // --- BƯỚC 4: LƯU & PHÂN TÍCH ---
