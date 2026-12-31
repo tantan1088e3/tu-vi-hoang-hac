@@ -409,15 +409,15 @@
 
         .compass-frame {
             position: relative;
-            width: 700px;
+            width: 560px;
             height: 700px;
             max-width: calc(100vw - 84px);
-            aspect-ratio: 1 / 1;
             border: 2px solid var(--primary);
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 8px 24px rgba(30, 77, 43, 0.1);
             background: #ffffff;
+            transition: width 0.2s ease, height 0.2s ease;
         }
 
         .floor-canvas {
@@ -1408,6 +1408,29 @@ function renderFloorPlan() {
         scaleEl.textContent = `(Diện tích sàn ≈ ${(w * d).toFixed(1)} m²)`;
     }
 
+    // Tự co giãn khung theo tỷ lệ Mặt tiền / Chiều sâu (có giới hạn để không quá hẹp)
+    const frame = document.getElementById("compassFrame");
+    if (frame) {
+        const ratio = clamp(w / d, 0.45, 1.8);
+        const maxW = Math.min(700, window.innerWidth - 84);
+        const maxH = 740;
+
+        let fw, fh;
+        if (ratio <= 1) {
+            // Nhà sâu hơn mặt tiền (nhà ống)
+            fh = maxH;
+            fw = Math.round(fh * ratio);
+            if (fw > maxW) { fw = maxW; fh = Math.round(fw / ratio); }
+        } else {
+            // Nhà ngang rộng hơn chiều sâu
+            fw = maxW;
+            fh = Math.round(fw / ratio);
+            if (fh > maxH) { fh = maxH; fw = Math.round(fh * ratio); }
+        }
+        frame.style.width = `${Math.max(300, fw)}px`;
+        frame.style.height = `${Math.max(300, fh)}px`;
+    }
+    
     renderFloorPins();
     fetchAndDraw24Son(w, d, h.facing_degree);
 }
