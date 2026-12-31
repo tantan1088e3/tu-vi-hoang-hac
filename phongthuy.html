@@ -512,6 +512,12 @@
             height: 32px;
         }
 
+        .son-chip.drag-over {
+            outline: 2px dashed var(--primary);
+            outline-offset: -2px;
+            filter: brightness(0.92);
+        }
+
         .b-right { border-right: 1px solid #94a3b8; }
         .b-left  { border-left: 1px solid #94a3b8; }
         .b-top   { border-top: 1px solid #94a3b8; }
@@ -1122,17 +1128,45 @@ function onCellDrop(event, cellId) {
     event.preventDefault();
     event.currentTarget.classList.remove("drag-over");
     const zoneId = Number(event.dataTransfer.getData("text/plain")) || state.selectedZoneId;
-    if (zoneId) placeZoneInCell(cellId, zoneId);
+    if (zoneId) placeZoneInCell(cellId, zoneId, null);
 }
 
 function onCellClickPlace(cellId) {
     if (!state.selectedZoneId) return;
-    placeZoneInCell(cellId, state.selectedZoneId);
+    placeZoneInCell(cellId, state.selectedZoneId, null);
 }
 
-function placeZoneInCell(cellId, zoneId) {
+function onSonDragOver(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.classList.add("drag-over");
+}
+
+function onSonDragLeave(event) {
+    event.stopPropagation();
+    event.currentTarget.classList.remove("drag-over");
+}
+
+function onSonDrop(event, cellId, sonName) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.classList.remove("drag-over");
+    const zoneId = Number(event.dataTransfer.getData("text/plain")) || state.selectedZoneId;
+    if (zoneId) placeZoneInCell(cellId, zoneId, `Sơn ${sonName}`);
+}
+
+function onSonClickPlace(event, cellId, sonName) {
+    if (!state.selectedZoneId) return;
+    event.stopPropagation();
+    placeZoneInCell(cellId, state.selectedZoneId, `Sơn ${sonName}`);
+}
+
+function placeZoneInCell(cellId, zoneId, sonNote = null) {
     const exists = state.placements.some(
-        x => x.floor === state.currentFloor && x.cell_index === cellId && x.zone_id === zoneId
+        x => x.floor === state.currentFloor &&
+             x.cell_index === cellId &&
+             x.zone_id === zoneId &&
+             (x.note || "") === (sonNote || "")
     );
     if (!exists) {
         state.placements.push({
@@ -1140,7 +1174,7 @@ function placeZoneInCell(cellId, zoneId) {
             cell_index: cellId,
             zone_id: zoneId,
             selected_tag_ids: [],
-            note: null
+            note: sonNote
         });
         renderGrid();
     }
@@ -1174,19 +1208,23 @@ function renderGrid() {
         `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
 
     const elCls = (s) => SON_ELEMENT[s] || "";
-    const sonChip = (s) =>
-        `<span class="son-chip ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
-    const cornerMain = (s, borderCls) =>
-        `<span class="son-chip corner-main ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
-    const cornerStub = (s, borderCls) =>
-        `<span class="son-chip corner-stub ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}"></span>`;
-    const edgeRest = (s) =>
-        `<span class="son-chip son-edge-rest ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
 
     grid.innerHTML = rotated.map((p, idx) => {
         const items = state.placements.filter(
             x => x.floor === state.currentFloor && x.cell_index === p.id
         );
+
+        const sonEvents = (s) =>
+            `onclick="onSonClickPlace(event, ${p.id}, '${s}')" ondragover="onSonDragOver(event)" ondragleave="onSonDragLeave(event)" ondrop="onSonDrop(event, ${p.id}, '${s}')" title="Thả hoặc chạm để đặt vào Sơn ${s}"`;
+
+        const sonChip = (s) =>
+            `<span class="son-chip ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}" ${sonEvents(s)}>${s}</span>`;
+        const cornerMain = (s, borderCls) =>
+            `<span class="son-chip corner-main ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}" ${sonEvents(s)}>${s}</span>`;
+        const cornerStub = (s, borderCls) =>
+            `<span class="son-chip corner-stub ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}" ${sonEvents(s)}></span>`;
+        const edgeRest = (s) =>
+            `<span class="son-chip son-edge-rest ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}" ${sonEvents(s)}>${s}</span>`;
 
         let starHtml = "";
         if (chartPalaces && chartPalaces[String(p.id)]) {
