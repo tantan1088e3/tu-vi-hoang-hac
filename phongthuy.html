@@ -1409,26 +1409,15 @@ function renderFloorPlan() {
     }
 
     // Tự co giãn khung theo tỷ lệ Mặt tiền / Chiều sâu (có giới hạn để không quá hẹp)
+    // Chiều rộng luôn full theo khung bao ngoài, chiều cao tự giãn theo tỷ lệ nhà
     const frame = document.getElementById("compassFrame");
-    if (frame) {
-        const ratio = clamp(w / d, 0.45, 1.8);
-        const maxW = Math.min(700, window.innerWidth - 84);
-        const maxH = 740;
+    const row = frame ? frame.parentElement : null;
+    if (frame && row) {
+        const availW = Math.max(300, row.clientWidth - 56); // Trừ chỗ cho 2 chữ Thanh Long / Bạch Hổ
+        const ratio = clamp(w / d, 0.5, 1.8);               // Giới hạn tỷ lệ để nhà siêu dài không bị kéo quá sâu
 
-        let fw, fh;
-        if (ratio <= 1) {
-            // Nhà sâu hơn mặt tiền (nhà ống)
-            fh = maxH;
-            fw = Math.round(fh * ratio);
-            if (fw > maxW) { fw = maxW; fh = Math.round(fw / ratio); }
-        } else {
-            // Nhà ngang rộng hơn chiều sâu
-            fw = maxW;
-            fh = Math.round(fw / ratio);
-            if (fh > maxH) { fh = maxH; fw = Math.round(fh * ratio); }
-        }
-        frame.style.width = `${Math.max(300, fw)}px`;
-        frame.style.height = `${Math.max(300, fh)}px`;
+        frame.style.width = `${availW}px`;
+        frame.style.height = `${Math.round(availW / ratio)}px`;
     }
     
     renderFloorPins();
