@@ -395,6 +395,34 @@
         font-weight: 700;
     }
 
+      /* 4 ô góc ôm chữ L theo 2 mép ngoài */
+.cell.corner-tl,
+.cell.corner-tr,
+.cell.corner-br,
+.cell.corner-bl {
+    display: grid;
+}
+.cell.corner-tl { grid-template-columns: 34px 1fr; grid-template-rows: 26px 1fr; }
+.cell.corner-tr { grid-template-columns: 1fr 34px; grid-template-rows: 26px 1fr; }
+.cell.corner-br { grid-template-columns: 1fr 34px; grid-template-rows: 1fr 26px; }
+.cell.corner-bl { grid-template-columns: 34px 1fr; grid-template-rows: 1fr 26px; }
+
+.son-edge {
+    background: #edf2ee;
+    padding: 2px;
+    display: flex;
+}
+.son-edge.top    { border-bottom: 1px solid #d5e0d7; }
+.son-edge.bottom { border-top: 1px solid #d5e0d7; }
+.son-edge.left   { border-right: 1px solid #d5e0d7; }
+.son-edge.right  { border-left: 1px solid #d5e0d7; }
+.son-edge.corner {
+    background: #e2ebe4;
+    border: 1px solid #d5e0d7;
+    border-top: none;
+    border-left: none;
+}  
+
         .cell-zones {
             display: flex;
             flex-wrap: wrap;
@@ -973,6 +1001,9 @@ function renderGrid() {
     document.getElementById("axisBack").textContent =
         `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
 
+    const sonChip = (s) =>
+        `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
+
     grid.innerHTML = rotated.map((p, idx) => {
         const items = state.placements.filter(
             x => x.floor === state.currentFloor && x.cell_index === p.id
@@ -995,40 +1026,6 @@ function renderGrid() {
             return `<span class="zone-pill ${hasTag ? 'has-tag' : ''}">${z ? z.name : 'Khu vực'}${sonLabel}${hasTag ? ' ⚠' : ''}</span>`;
         }).join("");
 
-        // Xác định vị trí dải Sơn & thứ tự thuận chiều kim đồng hồ theo 9 ô
-        let posClass = "";
-        let stripHtml = "";
-        if (p.sons && p.sons.length) {
-            let orderedSons = [...p.sons];
-            let stripClass = "";
-
-            if (idx === 0 || idx === 1 || idx === 2) {
-                // Hàng trên: sát mép trên (Trái -> Phải)
-                posClass = "pos-top";
-                stripClass = "son-strip top";
-            } else if (idx === 5) {
-                // Giữa phải: sát mép phải, xoay dọc (Trên -> Dưới)
-                posClass = "pos-right";
-                stripClass = "son-strip vertical right";
-            } else if (idx === 6 || idx === 7 || idx === 8) {
-                // Hàng dưới: sát mép dưới, đảo chiều (Phải -> Trái) để liền mạch kim đồng hồ
-                posClass = "pos-bottom";
-                stripClass = "son-strip bottom";
-                orderedSons.reverse();
-            } else if (idx === 3) {
-                // Giữa trái: sát mép trái, xoay dọc, đảo chiều (Dưới -> Trên)
-                posClass = "pos-left";
-                stripClass = "son-strip vertical left";
-                orderedSons.reverse();
-            }
-
-            stripHtml = `
-                <div class="${stripClass}">
-                    ${orderedSons.map(s => `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`).join("")}
-                </div>
-            `;
-        }
-
         const bodyHtml = `
             <div class="cell-body">
                 <div class="cell-top">
@@ -1040,16 +1037,68 @@ function renderGrid() {
             </div>
         `;
 
-        // Ghép dải Sơn đúng mép (trên/trái đặt trước, dưới/phải đặt sau)
-        const innerHtml = (posClass === "pos-top" || posClass === "pos-left")
-            ? stripHtml + bodyHtml
-            : bodyHtml + stripHtml;
+        // 4 Ô GÓC: Ôm chữ L theo 2 mép ngoài
+        if (idx === 0) {
+            return `<div class="cell corner-tl" onclick="openCellModal(${p.id})">
+                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
+                <div class="son-edge top">${sonChip(p.sons[2])}</div>
+                <div class="son-edge left">${sonChip(p.sons[0])}</div>
+                ${bodyHtml}
+            </div>`;
+        }
+        if (idx === 2) {
+            return `<div class="cell corner-tr" onclick="openCellModal(${p.id})">
+                <div class="son-edge top">${sonChip(p.sons[0])}</div>
+                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
+                ${bodyHtml}
+                <div class="son-edge right">${sonChip(p.sons[2])}</div>
+            </div>`;
+        }
+        if (idx === 8) {
+            return `<div class="cell corner-br" onclick="openCellModal(${p.id})">
+                ${bodyHtml}
+                <div class="son-edge right">${sonChip(p.sons[0])}</div>
+                <div class="son-edge bottom">${sonChip(p.sons[2])}</div>
+                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
+            </div>`;
+        }
+        if (idx === 6) {
+            return `<div class="cell corner-bl" onclick="openCellModal(${p.id})">
+                <div class="son-edge left">${sonChip(p.sons[2])}</div>
+                ${bodyHtml}
+                <div class="son-edge corner">${sonChip(p.sons[1])}</div>
+                <div class="son-edge bottom">${sonChip(p.sons[0])}</div>
+            </div>`;
+        }
 
-        return `
-            <div class="cell ${p.id === 5 ? 'center-cell' : ''} ${posClass}" onclick="openCellModal(${p.id})">
-                ${innerHtml}
-            </div>
-        `;
+        // 4 Ô CHÍNH GIỮA CÁC CẠNH (1: Trên, 5: Phải, 7: Dưới, 3: Trái)
+        if (idx === 1) {
+            return `<div class="cell pos-top" onclick="openCellModal(${p.id})">
+                <div class="son-strip top">${p.sons.map(sonChip).join("")}</div>
+                ${bodyHtml}
+            </div>`;
+        }
+        if (idx === 5) {
+            return `<div class="cell pos-right" onclick="openCellModal(${p.id})">
+                ${bodyHtml}
+                <div class="son-strip vertical right">${p.sons.map(sonChip).join("")}</div>
+            </div>`;
+        }
+        if (idx === 7) {
+            return `<div class="cell pos-bottom" onclick="openCellModal(${p.id})">
+                ${bodyHtml}
+                <div class="son-strip bottom">${[...p.sons].reverse().map(sonChip).join("")}</div>
+            </div>`;
+        }
+        if (idx === 3) {
+            return `<div class="cell pos-left" onclick="openCellModal(${p.id})">
+                <div class="son-strip vertical left">${[...p.sons].reverse().map(sonChip).join("")}</div>
+                ${bodyHtml}
+            </div>`;
+        }
+
+        // TRUNG CUNG (idx === 4)
+        return `<div class="cell center-cell" onclick="openCellModal(${p.id})">${bodyHtml}</div>`;
     }).join("");
 }
 
