@@ -324,104 +324,139 @@
             gap: 10px;
         }
 
-   .cell {
-    background: #fbfdfb;
-    border: 1px solid #b8c9bc;
-    border-radius: 8px;
-    min-height: 142px;
-    padding: 0;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: all 0.2s;
-    }
-    .cell:hover {
-        border-color: var(--primary);
-        box-shadow: 0 4px 12px rgba(30, 77, 43, 0.12);
-        transform: translateY(-1px);
-    }
-    .cell.center-cell {
-        background: #fdfaf3;
-        border-color: var(--accent);
-    }
-    .cell.pos-left,
-    .cell.pos-right {
-        flex-direction: row;
-    }
-    
-    .cell-body {
-        flex: 1;
-        padding: 8px 10px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-width: 0;
-    }
-    
-    /* Dải 3 Sơn bám sát mép ngoài */
-    .son-strip {
-        display: flex;
-        background: #edf2ee;
-        gap: 2px;
-        padding: 3px;
-    }
-    .son-strip.top { border-bottom: 1px solid #d5e0d7; }
-    .son-strip.bottom { border-top: 1px solid #d5e0d7; }
-    .son-strip.vertical {
-        flex-direction: column;
-        width: 34px;
-        flex-shrink: 0;
-    }
-    .son-strip.left { border-right: 1px solid #d5e0d7; }
-    .son-strip.right { border-left: 1px solid #d5e0d7; }
-    
-    .son-chip {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.72rem;
-        padding: 2px 1px;
-        border-radius: 3px;
-        background: #ffffff;
-        color: #475569;
-        font-weight: 600;
-        line-height: 1.1;
-    }
-    .son-chip.is-facing {
-        background: var(--primary);
-        color: #ffffff;
-        font-weight: 700;
-    }
+        .cell {
+            background: #fbfdfb;
+            border: 1px solid #b8c9bc;
+            border-radius: 8px;
+            min-height: 148px;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .cell:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(30, 77, 43, 0.12);
+            transform: translateY(-1px);
+        }
+        .cell.center-cell {
+            background: #fdfaf3;
+            border-color: var(--accent);
+        }
+        .cell.pos-left,
+        .cell.pos-right {
+            flex-direction: row;
+        }
 
-      /* 4 ô góc ôm chữ L theo 2 mép ngoài */
-.cell.corner-tl,
-.cell.corner-tr,
-.cell.corner-br,
-.cell.corner-bl {
-    display: grid;
-}
-.cell.corner-tl { grid-template-columns: 34px 1fr; grid-template-rows: 26px 1fr; }
-.cell.corner-tr { grid-template-columns: 1fr 34px; grid-template-rows: 26px 1fr; }
-.cell.corner-br { grid-template-columns: 1fr 34px; grid-template-rows: 1fr 26px; }
-.cell.corner-bl { grid-template-columns: 34px 1fr; grid-template-rows: 1fr 26px; }
+        .cell-body {
+            flex: 1;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
 
-.son-edge {
-    background: #edf2ee;
-    padding: 2px;
-    display: flex;
-}
-.son-edge.top    { border-bottom: 1px solid #d5e0d7; }
-.son-edge.bottom { border-top: 1px solid #d5e0d7; }
-.son-edge.left   { border-right: 1px solid #d5e0d7; }
-.son-edge.right  { border-left: 1px solid #d5e0d7; }
-.son-edge.corner {
-    background: #e2ebe4;
-    border: 1px solid #d5e0d7;
-    border-top: none;
-    border-left: none;
-}  
+        .cell-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 4px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 5px;
+        }
+        .cell-dir {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .star-badges {
+            display: flex;
+            gap: 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .st-m { color: #1e4d2b; } /* Sơn tinh */
+        .st-p { color: #9a7b38; } /* Vận tinh */
+        .st-f { color: #b91c1c; } /* Hướng tinh */
+
+        /* Dải 24 Sơn bám sát mép ngoài */
+        .son-strip {
+            display: flex;
+            background: #edf2ee;
+            gap: 2px;
+            padding: 3px;
+        }
+        .son-strip.top {
+            height: 32px;
+            border-bottom: 1px solid #d5e0d7;
+        }
+        .son-strip.bottom {
+            height: 32px;
+            border-top: 1px solid #d5e0d7;
+        }
+        .son-strip.vertical {
+            flex-direction: column;
+            width: 46px;
+            flex-shrink: 0;
+        }
+        .son-strip.left { border-right: 1px solid #d5e0d7; }
+        .son-strip.right { border-left: 1px solid #d5e0d7; }
+
+        .son-chip {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            padding: 2px 3px;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+        .son-chip.is-facing {
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* 4 ô góc ôm chữ L theo 2 mép ngoài */
+        .cell.corner-tl,
+        .cell.corner-tr,
+        .cell.corner-br,
+        .cell.corner-bl {
+            display: grid;
+        }
+        .cell.corner-tl { grid-template-columns: 46px 1fr; grid-template-rows: 32px 1fr; }
+        .cell.corner-tr { grid-template-columns: 1fr 46px; grid-template-rows: 32px 1fr; }
+        .cell.corner-br { grid-template-columns: 1fr 46px; grid-template-rows: 1fr 32px; }
+        .cell.corner-bl { grid-template-columns: 46px 1fr; grid-template-rows: 1fr 32px; }
+
+        .son-edge {
+            background: #edf2ee;
+            padding: 2px;
+            display: flex;
+        }
+        .son-edge.top    { border-bottom: 1px solid #d5e0d7; }
+        .son-edge.bottom { border-top: 1px solid #d5e0d7; }
+        .son-edge.left   { border-right: 1px solid #d5e0d7; }
+        .son-edge.right  { border-left: 1px solid #d5e0d7; }
+        .son-edge.corner {
+            background: #e2ebe4;
+            border: 1px solid #d5e0d7;
+            border-top: none;
+            border-left: none;
+        }
+        .son-edge.corner .son-chip {
+            font-weight: 700;
+            color: var(--primary);
+        }
 
         .cell-zones {
             display: flex;
@@ -564,10 +599,17 @@
             .page-card { padding: 20px 14px; }
             .form-grid { grid-template-columns: 1fr; }
             .grid-3x3 { gap: 6px; }
-            .cell { min-height: 118px; padding: 7px; }
+            .cell { min-height: 122px; padding: 0; }
+            .cell-body { padding: 6px; }
+            .son-strip.top, .son-strip.bottom { height: 26px; }
+            .son-strip.vertical { width: 34px; }
+            .cell.corner-tl { grid-template-columns: 34px 1fr; grid-template-rows: 26px 1fr; }
+            .cell.corner-tr { grid-template-columns: 1fr 34px; grid-template-rows: 26px 1fr; }
+            .cell.corner-br { grid-template-columns: 1fr 34px; grid-template-rows: 1fr 26px; }
+            .cell.corner-bl { grid-template-columns: 34px 1fr; grid-template-rows: 1fr 26px; }
             .son-chip { font-size: 0.66rem; }
         }
-    </style>
+</style>
 </head>
 <body>
 
