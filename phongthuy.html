@@ -1110,6 +1110,17 @@ function switchFloor(f) {
 }
 
 function renderGrid() {
+    const grid = document.getElementById("grid3x3");
+    const h = state.activeHouse;
+    const chartPalaces = h.base_chart ? h.base_chart.palaces : null;
+    const rotated = getRotatedGrid(h.facing_degree);
+
+    const frontPalace = rotated[1];
+    const backPalace = rotated[7];
+    document.getElementById("axisFront").textContent =
+        `🚪 MẶT TIỀN — HƯỚNG ${frontPalace.dir.toUpperCase()} (${h.facing_degree}° • Sơn ${h.mountain_24 || ''})`;
+    document.getElementById("axisBack").textContent =
+        `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
 
     const SON_ELEMENT = {
         "Giáp": "el-moc",  "Mão": "el-moc",  "Ất": "el-moc",   "Dần": "el-moc",  "Tốn": "el-moc",
@@ -1128,27 +1139,6 @@ function renderGrid() {
         `<span class="son-chip corner-stub ${elCls(s)} ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}"></span>`;
     const edgeRest = (s) =>
         `<span class="son-chip son-edge-rest ${elCls(s)} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
-    
-    const grid = document.getElementById("grid3x3");
-    const h = state.activeHouse;
-    const chartPalaces = h.base_chart ? h.base_chart.palaces : null;
-    const rotated = getRotatedGrid(h.facing_degree);
-
-    const frontPalace = rotated[1];
-    const backPalace = rotated[7];
-    document.getElementById("axisFront").textContent =
-        `🚪 MẶT TIỀN — HƯỚNG ${frontPalace.dir.toUpperCase()} (${h.facing_degree}° • Sơn ${h.mountain_24 || ''})`;
-    document.getElementById("axisBack").textContent =
-        `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
-
-    const sonChip = (s) =>
-        `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
-    const cornerMain = (s, borderCls) =>
-        `<span class="son-chip corner-main ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
-    const cornerStub = (s, borderCls) =>
-        `<span class="son-chip corner-stub ${borderCls} ${s === h.mountain_24 ? 'is-facing' : ''}"></span>`;
-    const edgeRest = (s) =>
-        `<span class="son-chip son-edge-rest ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`;
 
     grid.innerHTML = rotated.map((p, idx) => {
         const items = state.placements.filter(
@@ -1183,7 +1173,6 @@ function renderGrid() {
             </div>
         `;
 
-        // 4 Ô GÓC: Khối chữ L liền mạch, cột dọc giữ mảnh 42px
         if (idx === 0) {
             return `<div class="cell is-corner-cell corner-tl" onclick="openCellModal(${p.id})">
                 <div class="son-strip top">${cornerMain(p.sons[1], 'b-right')}${edgeRest(p.sons[2])}</div>
@@ -1221,7 +1210,6 @@ function renderGrid() {
             </div>`;
         }
 
-        // 4 Ô CHÍNH GIỮA CÁC CẠNH (1: Trên, 5: Phải, 7: Dưới, 3: Trái)
         if (idx === 1) {
             return `<div class="cell pos-top" onclick="openCellModal(${p.id})">
                 <div class="son-strip top">${p.sons.map(sonChip).join("")}</div>
@@ -1247,7 +1235,6 @@ function renderGrid() {
             </div>`;
         }
 
-        // TRUNG CUNG (idx === 4)
         return `<div class="cell center-cell" onclick="openCellModal(${p.id})">${bodyHtml}</div>`;
     }).join("");
 }
