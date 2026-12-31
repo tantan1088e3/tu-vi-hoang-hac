@@ -324,70 +324,76 @@
             gap: 10px;
         }
 
-        .cell {
-            background: #fbfdfb;
-            border: 1px solid #b8c9bc;
-            border-radius: 8px;
-            min-height: 138px;
-            padding: 10px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.2s;
-        }
-        .cell:hover {
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(30, 77, 43, 0.12);
-            transform: translateY(-1px);
-        }
-        .cell.center-cell {
-            background: #fdfaf3;
-            border-color: var(--accent);
-        }
-        .cell-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            border-bottom: 1px dashed #e2e8f0;
-            padding-bottom: 5px;
-        }
-        .cell-dir { font-weight: 700; color: var(--primary); }
-        .star-badges {
-            display: flex;
-            gap: 4px;
-            font-size: 0.76rem;
-            font-weight: 700;
-        }
-        .st-m { color: #1e4d2b; } /* Sơn tinh */
-        .st-p { color: #9a7b38; } /* Vận tinh */
-        .st-f { color: #b91c1c; } /* Hướng tinh */
-
-        /* Thanh 3 Sơn trong mỗi ô */
-        .son-strip {
-            display: flex;
-            gap: 4px;
-            margin-top: 6px;
-        }
-        .son-chip {
-            flex: 1;
-            text-align: center;
-            font-size: 0.72rem;
-            padding: 2px 0;
-            border-radius: 4px;
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #e2e8f0;
-            font-weight: 500;
-        }
-        .son-chip.is-facing {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            font-weight: 700;
-        }
+   .cell {
+    background: #fbfdfb;
+    border: 1px solid #b8c9bc;
+    border-radius: 8px;
+    min-height: 142px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.2s;
+    }
+    .cell:hover {
+        border-color: var(--primary);
+        box-shadow: 0 4px 12px rgba(30, 77, 43, 0.12);
+        transform: translateY(-1px);
+    }
+    .cell.center-cell {
+        background: #fdfaf3;
+        border-color: var(--accent);
+    }
+    .cell.pos-left,
+    .cell.pos-right {
+        flex-direction: row;
+    }
+    
+    .cell-body {
+        flex: 1;
+        padding: 8px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+    }
+    
+    /* Dải 3 Sơn bám sát mép ngoài */
+    .son-strip {
+        display: flex;
+        background: #edf2ee;
+        gap: 2px;
+        padding: 3px;
+    }
+    .son-strip.top { border-bottom: 1px solid #d5e0d7; }
+    .son-strip.bottom { border-top: 1px solid #d5e0d7; }
+    .son-strip.vertical {
+        flex-direction: column;
+        width: 34px;
+        flex-shrink: 0;
+    }
+    .son-strip.left { border-right: 1px solid #d5e0d7; }
+    .son-strip.right { border-left: 1px solid #d5e0d7; }
+    
+    .son-chip {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        padding: 2px 1px;
+        border-radius: 3px;
+        background: #ffffff;
+        color: #475569;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+    .son-chip.is-facing {
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 700;
+    }
 
         .cell-zones {
             display: flex;
@@ -967,7 +973,7 @@ function renderGrid() {
     document.getElementById("axisBack").textContent =
         `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
 
-    grid.innerHTML = rotated.map(p => {
+    grid.innerHTML = rotated.map((p, idx) => {
         const items = state.placements.filter(
             x => x.floor === state.currentFloor && x.cell_index === p.id
         );
@@ -982,12 +988,6 @@ function renderGrid() {
             </div>`;
         }
 
-        const sonStripHtml = p.sons.length ? `
-            <div class="son-strip">
-                ${p.sons.map(s => `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`).join("")}
-            </div>
-        ` : "";
-
         const pillsHtml = items.map(it => {
             const z = getZoneById(it.zone_id);
             const hasTag = it.selected_tag_ids && it.selected_tag_ids.length > 0;
@@ -995,17 +995,59 @@ function renderGrid() {
             return `<span class="zone-pill ${hasTag ? 'has-tag' : ''}">${z ? z.name : 'Khu vực'}${sonLabel}${hasTag ? ' ⚠' : ''}</span>`;
         }).join("");
 
-        return `
-            <div class="cell ${p.id === 5 ? 'center-cell' : ''}" onclick="openCellModal(${p.id})">
-                <div>
-                    <div class="cell-top">
-                        <span class="cell-dir">${p.dir} (${p.name})</span>
-                        ${starHtml}
-                    </div>
-                    ${sonStripHtml}
+        // Xác định vị trí dải Sơn & thứ tự thuận chiều kim đồng hồ theo 9 ô
+        let posClass = "";
+        let stripHtml = "";
+        if (p.sons && p.sons.length) {
+            let orderedSons = [...p.sons];
+            let stripClass = "";
+
+            if (idx === 0 || idx === 1 || idx === 2) {
+                // Hàng trên: sát mép trên (Trái -> Phải)
+                posClass = "pos-top";
+                stripClass = "son-strip top";
+            } else if (idx === 5) {
+                // Giữa phải: sát mép phải, xoay dọc (Trên -> Dưới)
+                posClass = "pos-right";
+                stripClass = "son-strip vertical right";
+            } else if (idx === 6 || idx === 7 || idx === 8) {
+                // Hàng dưới: sát mép dưới, đảo chiều (Phải -> Trái) để liền mạch kim đồng hồ
+                posClass = "pos-bottom";
+                stripClass = "son-strip bottom";
+                orderedSons.reverse();
+            } else if (idx === 3) {
+                // Giữa trái: sát mép trái, xoay dọc, đảo chiều (Dưới -> Trên)
+                posClass = "pos-left";
+                stripClass = "son-strip vertical left";
+                orderedSons.reverse();
+            }
+
+            stripHtml = `
+                <div class="${stripClass}">
+                    ${orderedSons.map(s => `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`).join("")}
+                </div>
+            `;
+        }
+
+        const bodyHtml = `
+            <div class="cell-body">
+                <div class="cell-top">
+                    <span class="cell-dir">${p.dir} (${p.name})</span>
+                    ${starHtml}
                 </div>
                 <div class="cell-zones">${pillsHtml}</div>
                 <div class="cell-add-hint">${items.length ? '+ Sửa / Thêm' : '+ Chạm để đặt đồ'}</div>
+            </div>
+        `;
+
+        // Ghép dải Sơn đúng mép (trên/trái đặt trước, dưới/phải đặt sau)
+        const innerHtml = (posClass === "pos-top" || posClass === "pos-left")
+            ? stripHtml + bodyHtml
+            : bodyHtml + stripHtml;
+
+        return `
+            <div class="cell ${p.id === 5 ? 'center-cell' : ''} ${posClass}" onclick="openCellModal(${p.id})">
+                ${innerHtml}
             </div>
         `;
     }).join("");
