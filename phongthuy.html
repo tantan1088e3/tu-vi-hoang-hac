@@ -666,35 +666,42 @@
     </section>
 
     <!-- BƯỚC 2: CHỌN NHÀ HOẶC TẠO KHUNG NHÀ MỚI -->
+    <!-- BƯỚC 2: CHỌN NHÀ HOẶC TẠO KHUNG NHÀ MỚI -->
     <section id="stepHouse" class="page-card hidden">
         <h2 class="section-title">2. Thông Tin Khung Nhà &amp; Lập Tinh Bàn</h2>
-        <p class="section-sub">Chọn căn nhà đã lưu bên dưới hoặc nhập thông số để lập tinh bàn Huyền Không Phi Tinh mới.</p>
+        <p class="section-sub" id="lblHouseStepSub">Chọn căn nhà đã lưu bên dưới để xem lại sơ đồ.</p>
 
-        <div id="existingHousesWrap" class="hidden" style="margin-bottom: 22px;">
+        <div id="existingHousesWrap" class="hidden" style="margin-bottom: 16px;">
             <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--primary);">Nhà đã lưu trong hồ sơ:</label>
             <div id="existingHousesList"></div>
+            <button id="btnShowCreateHouse" class="btn btn-outline" style="margin-top: 8px; font-size: 0.86rem; padding: 7px 14px;" onclick="toggleCreateHouseForm(true)">
+                + Thêm căn nhà khác
+            </button>
         </div>
 
-        <div class="form-grid">
-            <div class="form-group">
-                <label for="inpHouseName">Tên gọi ngôi nhà</label>
-                <input id="inpHouseName" type="text" value="Nhà chính" placeholder="VD: Nhà chính, Văn phòng...">
+        <div id="createHouseFormWrap">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="inpHouseName">Tên gọi ngôi nhà</label>
+                    <input id="inpHouseName" type="text" value="Nhà chính" placeholder="VD: Nhà chính, Văn phòng...">
+                </div>
+                <div class="form-group">
+                    <label for="inpBuildYear">Năm xây dựng / đại tu gần nhất</label>
+                    <input id="inpBuildYear" type="number" value="2020" min="1900" max="2100">
+                </div>
+                <div class="form-group">
+                    <label for="inpFacingDeg">Hướng nhà (Số độ la bàn 0° – 359°)</label>
+                    <input id="inpFacingDeg" type="number" step="0.5" value="90" min="0" max="359.9">
+                </div>
+                <div class="form-group">
+                    <label for="inpTotalFloors">Tổng số tầng</label>
+                    <input id="inpTotalFloors" type="number" value="3" min="1" max="20">
+                </div>
             </div>
-            <div class="form-group">
-                <label for="inpBuildYear">Năm xây dựng / đại tu gần nhất</label>
-                <input id="inpBuildYear" type="number" value="2020" min="1900" max="2100">
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="createHouse()">Lập Tinh Bàn &amp; Tiếp Tục →</button>
+                <button id="btnCancelCreateHouse" class="btn btn-outline hidden" onclick="toggleCreateHouseForm(false)">Hủy</button>
             </div>
-            <div class="form-group">
-                <label for="inpFacingDeg">Hướng nhà (Số độ la bàn 0° – 359°)</label>
-                <input id="inpFacingDeg" type="number" step="0.5" value="90" min="0" max="359.9">
-            </div>
-            <div class="form-group">
-                <label for="inpTotalFloors">Tổng số tầng</label>
-                <input id="inpTotalFloors" type="number" value="3" min="1" max="20">
-            </div>
-        </div>
-        <div class="btn-row">
-            <button class="btn btn-primary" onclick="createHouse()">Lập Tinh Bàn &amp; Tiếp Tục →</button>
         </div>
         <div id="msgHouse" class="msg-box"></div>
     </section>
@@ -923,14 +930,34 @@ function logoutProfile() {
     document.getElementById("stepProfile").classList.remove("hidden");
 }
 
+function toggleCreateHouseForm(show) {
+    document.getElementById("createHouseFormWrap").classList.toggle("hidden", !show);
+    document.getElementById("btnShowCreateHouse").classList.toggle("hidden", show);
+    document.getElementById("btnCancelCreateHouse").classList.toggle("hidden", !state.houses.length);
+}
+
 function renderExistingHouses() {
     const wrap = document.getElementById("existingHousesWrap");
     const list = document.getElementById("existingHousesList");
+    const formWrap = document.getElementById("createHouseFormWrap");
+    const btnShow = document.getElementById("btnShowCreateHouse");
+    const sub = document.getElementById("lblHouseStepSub");
+
     if (!state.houses.length) {
+        // Hồ sơ chưa có nhà nào -> hiện form lập tinh bàn
         wrap.classList.add("hidden");
+        formWrap.classList.remove("hidden");
+        document.getElementById("btnCancelCreateHouse").classList.add("hidden");
+        sub.textContent = "Nhập thông số ngôi nhà để lập tinh bàn Huyền Không Phi Tinh.";
         return;
     }
+
+    // Hồ sơ đã có nhà -> chỉ hiện danh sách nhà, ẩn form lập tinh bàn
     wrap.classList.remove("hidden");
+    formWrap.classList.add("hidden");
+    btnShow.classList.remove("hidden");
+    sub.textContent = "Chọn căn nhà đã lưu bên dưới để mở lại tinh bàn và sơ đồ.";
+
     list.innerHTML = state.houses.map(h => `
         <div class="house-item">
             <div>
