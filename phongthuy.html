@@ -7,7 +7,7 @@
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-4381901857564159">
     <title>Phong Thủy Huyền Không Phi Tinh - Hoàng Hạc Các</title>
-    <meta name="description" content="Công cụ lập tinh bàn Huyền Không Phi Tinh đa tầng, kiểm tra lỗi Nội - Ngoại Loan Đầu, đè tầng và hóa giải thực tế tại Hoàng Hạc Các.">
+    <meta name="description" content="Công cụ lập tinh bàn Huyền Không Phi Tinh đa tầng, chia 24 Sơn hướng, kiểm tra lỗi Nội - Ngoại Loan Đầu, đè tầng và hóa giải thực tế tại Hoàng Hạc Các.">
     <link rel="canonical" href="https://tuvihoanghac.id.vn/phongthuy.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- HEADER & MENU (ĐỒNG BỘ HOÀNG HẠC CÁC) --- */
+        /* --- HEADER & MENU --- */
         header {
             background: linear-gradient(135deg, #1e4d2b 0%, #0f2615 100%);
             color: var(--accent);
@@ -263,7 +263,7 @@
         .house-item strong { color: var(--primary); font-size: 1rem; }
         .house-meta { font-size: 0.85rem; color: var(--text-muted); }
 
-        /* --- TẦNG & LƯỚI 3x3 LẠC THƯ --- */
+        /* --- TẦNG & LƯỚI 3x3 XOAY THEO HƯỚNG NHÀ --- */
         .floor-tabs {
             display: flex;
             gap: 8px;
@@ -289,11 +289,33 @@
         .grid-hint {
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             background: #fdfaf3;
             border-left: 3px solid var(--accent);
             padding: 8px 12px;
             border-radius: 0 6px 6px 0;
+        }
+
+        .house-axis-bar {
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .axis-front {
+            background: #e6f2ea;
+            color: var(--primary);
+            border: 1px solid #b6d6c0;
+            margin-bottom: 8px;
+        }
+        .axis-back {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            margin-top: 8px;
         }
 
         .grid-3x3 {
@@ -306,7 +328,7 @@
             background: #fbfdfb;
             border: 1px solid #b8c9bc;
             border-radius: 8px;
-            min-height: 128px;
+            min-height: 138px;
             padding: 10px;
             cursor: pointer;
             display: flex;
@@ -343,6 +365,30 @@
         .st-p { color: #9a7b38; } /* Vận tinh */
         .st-f { color: #b91c1c; } /* Hướng tinh */
 
+        /* Thanh 3 Sơn trong mỗi ô */
+        .son-strip {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .son-chip {
+            flex: 1;
+            text-align: center;
+            font-size: 0.72rem;
+            padding: 2px 0;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+        .son-chip.is-facing {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
         .cell-zones {
             display: flex;
             flex-wrap: wrap;
@@ -350,12 +396,12 @@
             margin-top: 8px;
         }
         .zone-pill {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             background: #e6f2ea;
             color: var(--primary);
             border: 1px solid #b6d6c0;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 4px;
         }
         .zone-pill.has-tag {
@@ -371,7 +417,7 @@
             padding-top: 6px;
         }
 
-        /* --- MODAL CHỌN ĐỒ VẬT & LOAN ĐẦU --- */
+        /* --- MODAL CHỌN ĐỒ VẬT, 24 SƠN & LOAN ĐẦU --- */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -484,7 +530,8 @@
             .page-card { padding: 20px 14px; }
             .form-grid { grid-template-columns: 1fr; }
             .grid-3x3 { gap: 6px; }
-            .cell { min-height: 108px; padding: 7px; }
+            .cell { min-height: 118px; padding: 7px; }
+            .son-chip { font-size: 0.66rem; }
         }
     </style>
 </head>
@@ -499,7 +546,7 @@
     <div class="main-menu-list">
         <a class="main-tab" href="/">LẬP LÁ SỐ</a>
         <a class="main-tab active" href="/phongthuy.html">PHONG THỦY</a>
-        <a class="main-tab" href="/#kienthuc">KIẾN THỨC</a>
+        <a class="main-tab" href="/#kienthuc">TẢN MẠN</a>
         <a class="main-tab" href="/#app">TẢI APP</a>
         <a class="main-tab" href="/contact.html">TƯ VẤN ★</a>
     </div>
@@ -569,7 +616,7 @@
         <div id="msgHouse" class="msg-box"></div>
     </section>
 
-    <!-- BƯỚC 3: SƠ ĐỒ 9 CUNG ĐA TẦNG -->
+    <!-- BƯỚC 3: SƠ ĐỒ 9 CUNG ĐA TẦNG (XOAY THEO HƯỚNG NHÀ + 24 SƠN) -->
     <section id="stepGrid" class="page-card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -582,11 +629,13 @@
         <div id="floorTabs" class="floor-tabs"></div>
 
         <div class="grid-hint">
-            Chạm vào từng ô cung vị để thêm đồ vật (Cửa, Giường, Bếp, Bàn thờ, WC...) và đánh dấu các lỗi Loan Đầu nếu có.
-            <br><small>Chú thích số sao trong ô (nếu đã lập tinh bàn): <strong class="st-m">Sơn tinh (trái)</strong> • <strong class="st-p">Vận tinh (giữa)</strong> • <strong class="st-f">Hướng tinh (phải)</strong>.</small>
+            Góc nhìn đứng từ <strong>trong nhà nhìn ra cửa</strong> (Mặt tiền ở trên, Lưng nhà ở dưới, Trái Thanh Long, Phải Bạch Hổ). Chạm vào từng ô để đặt đồ vật và chọn Sơn cụ thể.
+            <br><small>Chú thích số sao trong ô: <strong class="st-m">Sơn tinh (trái)</strong> • <strong class="st-p">Vận tinh (giữa)</strong> • <strong class="st-f">Hướng tinh (phải)</strong>.</small>
         </div>
 
+        <div id="axisFront" class="house-axis-bar axis-front">🚪 MẶT TIỀN (HƯỚNG NHÀ)</div>
         <div id="grid3x3" class="grid-3x3"></div>
+        <div id="axisBack" class="house-axis-bar axis-back">⛰️ LƯNG NHÀ (TỌA)</div>
 
         <div class="btn-row" style="align-items:center; margin-top:20px;">
             <div style="display:flex; align-items:center; gap:8px;">
@@ -610,7 +659,7 @@
 
 </main>
 
-<!-- MODAL THÊM ĐỒ VẬT & TICK LỖI LOAN ĐẦU -->
+<!-- MODAL THÊM ĐỒ VẬT, CHỌN 24 SƠN & TICK LỖI LOAN ĐẦU -->
 <div id="cellModal" class="modal-backdrop hidden">
     <div class="modal">
         <div class="modal-header">
@@ -627,6 +676,10 @@
             <div class="form-group">
                 <label for="selZone">Thêm khu vực / đồ vật mới</label>
                 <select id="selZone" onchange="renderZoneTags()"></select>
+            </div>
+            <div class="form-group" id="sonSelectGroup" style="margin-top: 10px;">
+                <label for="selSon">Vị trí Sơn cụ thể (24 Sơn — tùy chọn)</label>
+                <select id="selSon"></select>
             </div>
             <div id="modalTagsWrap" class="hidden" style="margin-top:12px;">
                 <label style="font-weight:600; font-size:0.86rem; color:var(--warn);">Đánh dấu tình trạng thực tế (Loan Đầu) nếu có:</label>
@@ -658,26 +711,26 @@
 <script>
 const API_BASE = "https://api.tuvihoanghac.id.vn/api/v1/fengshui";
 
-// Thứ tự 9 ô chuẩn Lạc Thư (Nam ở trên, Bắc ở dưới)
-const LUOSHU_GRID = [
-    { id: 4, name: "Tốn",        dir: "Đông Nam" },
-    { id: 9, name: "Ly",         dir: "Nam" },
-    { id: 2, name: "Khôn",       dir: "Tây Nam" },
-    { id: 3, name: "Chấn",       dir: "Đông" },
-    { id: 5, name: "Trung Cung", dir: "Trung Tâm" },
-    { id: 7, name: "Đoài",       dir: "Tây" },
-    { id: 8, name: "Cấn",        dir: "Đông Bắc" },
-    { id: 1, name: "Khảm",       dir: "Bắc" },
-    { id: 6, name: "Càn",        dir: "Tây Bắc" }
+// 8 cung ngoại vi theo vòng tròn thuận chiều kim đồng hồ từ Bắc (0°)
+const PALACE_RING = [
+    { id: 1, name: "Khảm", dir: "Bắc",      sons: ["Nhâm", "Tý", "Quý"] },
+    { id: 8, name: "Cấn",  dir: "Đông Bắc", sons: ["Sửu", "Cấn", "Dần"] },
+    { id: 3, name: "Chấn", dir: "Đông",     sons: ["Giáp", "Mão", "Ất"] },
+    { id: 4, name: "Tốn",  dir: "Đông Nam", sons: ["Thìn", "Tốn", "Tỵ"] },
+    { id: 9, name: "Ly",   dir: "Nam",      sons: ["Bính", "Ngọ", "Đinh"] },
+    { id: 2, name: "Khôn", dir: "Tây Nam",  sons: ["Mùi", "Khôn", "Thân"] },
+    { id: 7, name: "Đoài", dir: "Tây",      sons: ["Canh", "Dậu", "Tân"] },
+    { id: 6, name: "Càn",  dir: "Tây Bắc",  sons: ["Tuất", "Càn", "Hợi"] }
 ];
+const CENTER_PALACE = { id: 5, name: "Trung Cung", dir: "Trung Tâm", sons: [] };
 
 let state = {
     profileKey: null,
     houses: [],
     configZones: [],
-    activeHouse: null,      // { id, name, build_year, facing_degree, total_floors, base_chart }
+    activeHouse: null,
     currentFloor: 1,
-    placements: [],         // [{ floor, cell_index, zone_id, selected_tag_ids }]
+    placements: [],
     editingCellIndex: null
 };
 
@@ -694,6 +747,23 @@ function clearMsg(elId) {
 }
 function getZoneById(id) {
     return state.configZones.find(z => z.id === Number(id));
+}
+function getPalaceMeta(id) {
+    if (id === 5) return CENTER_PALACE;
+    return PALACE_RING.find(p => p.id === id);
+}
+
+// Xoay lưới 3x3 đưa Mặt tiền (Hướng nhà) lên cạnh trên cùng
+function getRotatedGrid(facingDegree) {
+    const deg = ((facingDegree || 0) % 360 + 360) % 360;
+    const f = Math.floor(((deg + 22.5) % 360) / 45);
+    const at = (offset) => PALACE_RING[(f + offset + 8) % 8];
+
+    return [
+        at(-1), at(0),  at(1),        // Hàng trên: Trái - Mặt tiền - Phải
+        at(-2), CENTER_PALACE, at(2), // Hàng giữa: Thanh Long - Trung Cung - Bạch Hổ
+        at(-3), at(4),  at(3)         // Hàng dưới: Hậu trái - Lưng nhà (Tọa) - Hậu phải
+    ];
 }
 
 // Tải config từ Backend ngay khi mở trang
@@ -886,12 +956,22 @@ function switchFloor(f) {
 
 function renderGrid() {
     const grid = document.getElementById("grid3x3");
-    const chartPalaces = state.activeHouse.base_chart ? state.activeHouse.base_chart.palaces : null;
+    const h = state.activeHouse;
+    const chartPalaces = h.base_chart ? h.base_chart.palaces : null;
+    const rotated = getRotatedGrid(h.facing_degree);
 
-    grid.innerHTML = LUOSHU_GRID.map(p => {
+    const frontPalace = rotated[1];
+    const backPalace = rotated[7];
+    document.getElementById("axisFront").textContent =
+        `🚪 MẶT TIỀN — HƯỚNG ${frontPalace.dir.toUpperCase()} (${h.facing_degree}° • Sơn ${h.mountain_24 || ''})`;
+    document.getElementById("axisBack").textContent =
+        `⛰️ LƯNG NHÀ (TỌA) — PHÍA ${backPalace.dir.toUpperCase()}`;
+
+    grid.innerHTML = rotated.map(p => {
         const items = state.placements.filter(
             x => x.floor === state.currentFloor && x.cell_index === p.id
         );
+
         let starHtml = "";
         if (chartPalaces && chartPalaces[String(p.id)]) {
             const st = chartPalaces[String(p.id)];
@@ -902,17 +982,27 @@ function renderGrid() {
             </div>`;
         }
 
+        const sonStripHtml = p.sons.length ? `
+            <div class="son-strip">
+                ${p.sons.map(s => `<span class="son-chip ${s === h.mountain_24 ? 'is-facing' : ''}">${s}</span>`).join("")}
+            </div>
+        ` : "";
+
         const pillsHtml = items.map(it => {
             const z = getZoneById(it.zone_id);
             const hasTag = it.selected_tag_ids && it.selected_tag_ids.length > 0;
-            return `<span class="zone-pill ${hasTag ? 'has-tag' : ''}">${z ? z.name : 'Khu vực'}${hasTag ? ' ⚠' : ''}</span>`;
+            const sonLabel = it.note ? ` (${it.note})` : "";
+            return `<span class="zone-pill ${hasTag ? 'has-tag' : ''}">${z ? z.name : 'Khu vực'}${sonLabel}${hasTag ? ' ⚠' : ''}</span>`;
         }).join("");
 
         return `
             <div class="cell ${p.id === 5 ? 'center-cell' : ''}" onclick="openCellModal(${p.id})">
-                <div class="cell-top">
-                    <span class="cell-dir">${p.dir} (${p.name})</span>
-                    ${starHtml}
+                <div>
+                    <div class="cell-top">
+                        <span class="cell-dir">${p.dir} (${p.name})</span>
+                        ${starHtml}
+                    </div>
+                    ${sonStripHtml}
                 </div>
                 <div class="cell-zones">${pillsHtml}</div>
                 <div class="cell-add-hint">${items.length ? '+ Sửa / Thêm' : '+ Chạm để đặt đồ'}</div>
@@ -921,11 +1011,23 @@ function renderGrid() {
     }).join("");
 }
 
-// --- MODAL CHỌN ĐỒ & LOAN ĐẦU ---
+// --- MODAL CHỌN ĐỒ, 24 SƠN & LOAN ĐẦU ---
 function openCellModal(cellIndex) {
     state.editingCellIndex = cellIndex;
-    const p = LUOSHU_GRID.find(x => x.id === cellIndex);
+    const p = getPalaceMeta(cellIndex);
     document.getElementById("modalTitle").textContent = `Tầng ${state.currentFloor} — ${p.dir} (${p.name})`;
+
+    const sonGroup = document.getElementById("sonSelectGroup");
+    const selSon = document.getElementById("selSon");
+    if (p.sons && p.sons.length) {
+        sonGroup.classList.remove("hidden");
+        selSon.innerHTML = `<option value="">-- Cả cung ${p.name} --</option>` +
+            p.sons.map(s => `<option value="Sơn ${s}">Sơn ${s}</option>`).join("");
+    } else {
+        sonGroup.classList.add("hidden");
+        selSon.innerHTML = `<option value=""></option>`;
+    }
+
     renderModalPlacedList();
     renderZoneTags();
     document.getElementById("cellModal").classList.remove("hidden");
@@ -950,10 +1052,11 @@ function renderModalPlacedList() {
     list.innerHTML = items.map(it => {
         const z = getZoneById(it.zone_id);
         const tagCount = it.selected_tag_ids.length;
+        const sonText = it.note ? ` • ${it.note}` : "";
         return `
             <div class="placed-row">
                 <div>
-                    <strong>${z ? z.name : 'Khu vực'}</strong>
+                    <strong>${z ? z.name : 'Khu vực'}</strong><span style="color:var(--primary); font-size:0.82rem;">${sonText}</span>
                     ${tagCount ? `<span style="color:var(--warn); font-size:0.8rem;"> (${tagCount} lỗi Loan Đầu)</span>` : ''}
                 </div>
                 <button class="btn-danger-sm" onclick="removePlacement(${it._idx})">Xóa</button>
@@ -985,6 +1088,7 @@ function renderZoneTags() {
 
 function addZoneToCell() {
     const zoneId = Number(document.getElementById("selZone").value);
+    const sonNote = document.getElementById("selSon").value || null;
     const checkedTags = Array.from(document.querySelectorAll('input[name="zoneTag"]:checked'))
         .map(el => Number(el.value));
 
@@ -992,10 +1096,10 @@ function addZoneToCell() {
         floor: state.currentFloor,
         cell_index: state.editingCellIndex,
         zone_id: zoneId,
-        selected_tag_ids: checkedTags
+        selected_tag_ids: checkedTags,
+        note: sonNote
     });
 
-    // Bỏ tick sau khi thêm
     document.querySelectorAll('input[name="zoneTag"]').forEach(el => el.checked = false);
     renderModalPlacedList();
     renderGrid();
@@ -1019,7 +1123,6 @@ async function saveAndAnalyze() {
     const targetYear = parseInt(document.getElementById("inpTargetYear").value, 10) || new Date().getFullYear();
 
     try {
-        // 1. Lưu bố cục đồ vật
         const saveRes = await fetch(`${API_BASE}/houses/${houseId}/placements`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1030,7 +1133,6 @@ async function saveAndAnalyze() {
             return;
         }
 
-        // 2. Gọi API phân tích tổng hợp
         const analyzeRes = await fetch(`${API_BASE}/houses/${houseId}/analyze?year=${targetYear}`);
         const result = await analyzeRes.json();
         if (!analyzeRes.ok) {
