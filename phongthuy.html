@@ -930,27 +930,52 @@ function renderExistingHouses() {
                 <strong>${h.name}</strong>
                 <div class="house-meta">Xây năm ${h.build_year} (Vận ${h.period}) • Hướng ${h.facing_degree}° (${h.mountain_24}) • ${h.total_floors} tầng</div>
             </div>
-            <button class="btn btn-outline" style="padding:6px 14px;" onclick="selectExistingHouse(${h.id})">Mở</button>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline" style="padding:6px 14px;" onclick="selectExistingHouse(${h.id})">Mở</button>
+                <button class="btn-danger-sm" onclick="deleteExistingHouse(${h.id})">Xóa</button>
+            </div>
         </div>
     `).join("");
 }
 
-function selectExistingHouse(houseId) {
-    const h = state.houses.find(x => x.id === houseId);
-    if (!h) return;
-    state.activeHouse = {
-        id: h.id,
-        name: h.name,
-        build_year: h.build_year,
-        facing_degree: h.facing_degree,
-        total_floors: h.total_floors || 1,
-        period: h.period,
-        mountain_24: h.mountain_24,
-        base_chart: null
-    };
-    state.placements = [];
-    state.currentFloor = 1;
-    openGridStep();
+async function selectExistingHouse(houseId) {
+    clearMsg("msgHouse");
+    try {
+        const res = await fetch(`${API_BASE}/houses/${houseId}`);
+        const data = await res.json();
+        if (!res.ok) {
+            showMsg("msgHouse", data.detail || "Không tải được dữ liệu nhà.");
+            return;
+        }
+        state.activeHouse = {
+            id: data.id,
+            name: data.name,
+            build_year: data.build_year,
+            facing_degree: data.facing_degree,
+            total_floors: data.total_floors || 1,
+            period: data.period,
+            mountain_24: data.mountain_24,
+            base_chart: data.base_chart
+        };
+        state.placements = data.placements || [];
+        state.currentFloor = 1;
+        openGridStep();
+    } catch (err) {
+        showMsg("msgHouse", "Lỗi kết nối máy chủ khi mở hồ sơ nhà.");
+    }
+}
+
+async function deleteExistingHouse(houseId) {
+    if (!confirm("Bạn có chắc muốn xóa căn nhà này không?")) return;
+    try {
+        const res = await fetch(`${API_BASE}/houses/${houseId}`, { method: "DELETE" });
+        if (res.ok) {
+            state.houses = state.houses.filter(h => h.id !== houseId);
+            renderExistingHouses();
+        }
+    } catch (err) {
+        showMsg("msgHouse", "Không thể xóa căn nhà này.");
+    }
 }
 
 // --- BƯỚC 2: TẠO NHÀ & LẬP TINH BÀN ---
